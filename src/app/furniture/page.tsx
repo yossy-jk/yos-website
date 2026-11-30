@@ -176,6 +176,7 @@ export default function FurniturePage() {
     <BlogTopicGuides clusterId="office-furniture-newcastle" />
     <div id="furniture-faq" style={{ scrollMarginTop: 136 }}><ServiceFaq items={FAQS} /></div>
     <section className="bg-teal" style={SEC}><div className={`${WRAP} text-center`} style={PAD}><DiscoveryBooking /><h2 className="text-near-black mb-6" style={{ fontSize: 'clamp(2rem,4vw,4rem)' }}>Tell us what the workplace needs.</h2><div className="flex flex-col sm:flex-row justify-center gap-4"><Button href={FURNITURE_STORE_URL} variant="dark" size="lg">Shop furniture online</Button><Button href="/contact?service=furniture#contact-enquiry" variant="dark" size="lg">Enquire about a project</Button></div></div></section>
+  <section className="bg-light-teal" style={SEC}><div className={WRAP} style={PAD}><h2 className="text-near-black text-3xl mb-6">Planning furniture for a 2027 design project?</h2><p className="text-charcoal leading-relaxed mb-5">Custom powder coating at no extra cost on all workstation frames and table frames. Made to order, allow 10 to 12 weeks. Colour, finish and the delivery program are confirmed in the project quote.</p><Link href="/designer-furniture" className="text-dark-teal font-semibold underline underline-offset-4">Architects and designers: explore the frame finish offer</Link></div></section>
   <FurniturePlanningGuides />
       </main><Footer /></>
 }
