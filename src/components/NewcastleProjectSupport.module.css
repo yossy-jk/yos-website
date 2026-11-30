@@ -1,0 +1,19 @@
+.section{padding:clamp(3rem,6vw,6rem) clamp(1.25rem,3vw,2rem);background:#eef8f6;color:#191919}
+.inner{max-width:1280px;margin:0 auto}
+.label{color:#00796d;font-weight:700;font-size:.85rem;letter-spacing:.08em;margin:0 0 1rem}
+.inner h2{font-size:clamp(1.9rem,4vw,3.3rem);line-height:1.12;max-width:1000px;margin:0 0 1.5rem}
+.intro{max-width:900px;line-height:1.8;margin-bottom:2rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.card{padding:clamp(1.25rem,3vw,2rem);background:white;border:1px solid #c9dfdb;border-radius:1rem;min-width:0}
+.card h3{font-size:1.35rem;line-height:1.35;margin:0 0 1.25rem}
+.card p{line-height:1.75;margin:0 0 1rem}
+.strong{font-weight:600}
+.card .note{border-top:1px solid #d5e6e2;padding-top:1rem;margin-bottom:0}
+.actions{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;margin-top:2rem}
+.actions a,.questions a{color:#00796d;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.actions .primary{display:inline-flex;align-items:center;justify-content:center;background:#007f74;color:white;min-height:48px;padding:1rem 1.5rem;border-radius:.5rem;text-align:center;text-decoration:none;line-height:1.5}
+.questions{margin-top:2rem;padding-top:2rem;border-top:1px solid #b9d6d0}
+.questions h3{font-size:1.4rem;margin:0 0 1rem}
+.questions p{line-height:1.8;max-width:980px}
+.actions a:focus-visible,.questions a:focus-visible{outline:3px solid #191919;outline-offset:4px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.actions{align-items:stretch}.actions .primary{width:100%}}

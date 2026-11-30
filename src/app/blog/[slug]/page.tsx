@@ -5,6 +5,7 @@ import { articleInlineTokens } from '@/lib/article-inline'
 import { articleEnquiry } from '@/lib/article-enquiry'
 import { EDITORIAL_AUTHORS } from '@/lib/editorial-authors'
 import PreferredSource from '@/components/PreferredSource'
+import ArticleProjectRoutes from '@/components/ArticleProjectRoutes'
 import ArticleNextSteps from '@/components/ArticleNextSteps'
 import BlogVideo from '@/components/BlogVideo'
 import { safeContentDate } from '@/lib/sitemap-content'
@@ -409,6 +410,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               {!post.exactCopy && <p style={{ fontSize: 'clamp(1.1rem,2vw,1.3rem)', color: '#374151', lineHeight: 1.8, fontWeight: 300, marginBottom: '3rem', paddingBottom: '3rem', borderBottom: '1px solid #F3F4F6' }}>
                 {post.excerpt}
               </p>}
+
+              {!post.exactCopy && <ArticleProjectRoutes slug={post.slug} />}
 
               {/* Body */}
               <div style={{ maxWidth: '68ch' }}>
