@@ -14,5 +14,23 @@
   "division": "furniture",
   "author": "Your Office Space",
   "date": "2026-10-13",
-  "updatedDate": "2026-11-30"
+  "updatedDate": "2026-11-30",
+  "faqs": [
+    {
+      "question": "Does office furniture delivery include assembly in Newcastle?",
+      "answer": "Only if agreed in the proposal. Confirm assembly, placement, access, packaging and any separate charges for the actual site."
+    },
+    {
+      "question": "Can installation happen while the office is occupied?",
+      "answer": "It may be possible with an appropriate staged plan. Agree access, work areas, operational restrictions and timing with the responsible parties before booking."
+    },
+    {
+      "question": "Who connects equipment after the desks are installed?",
+      "answer": "Allocate IT and trade tasks separately. Ask the appropriate provider to confirm what work is needed and who is authorised to perform it."
+    },
+    {
+      "question": "Is furniture handover the same as permission to occupy?",
+      "answer": "No. Applicable approvals, services and occupation requirements depend on the project. Furniture handover is one workstream within that wider process."
+    }
+  ]
 }

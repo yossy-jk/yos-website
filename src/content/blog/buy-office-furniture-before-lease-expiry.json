@@ -13,5 +13,23 @@
     "office furniture relocation",
     "commercial lease expiry",
     "furniture purchase planning"
+  ],
+  "faqs": [
+    {
+      "question": "Should we wait until the new lease is signed to buy furniture?",
+      "answer": "Not for every item. Assess immediate needs and whether a purchase remains suitable across realistic outcomes. Confirm the property and layout before committing to expensive premises-specific furniture."
+    },
+    {
+      "question": "Is 12 months before expiry the correct time to start?",
+      "answer": "It is a useful planning prompt, not a fixed rule. Lease option windows, approvals, supplier lead times and project complexity determine your actual program and can require earlier action."
+    },
+    {
+      "question": "Can we take existing workstations to another office?",
+      "answer": "Possibly. Check ownership, condition, dimensions, dismantling requirements, access and compatibility with the new layout. Obtain moving and installation quotes before relying on reuse."
+    },
+    {
+      "question": "Will furniture purchases reduce our make-good obligations?",
+      "answer": "Do not assume so. Removal and reinstatement obligations depend on your lease, alterations and any agreed arrangements. Have the relevant terms reviewed before planning handback."
+    }
   ]
 }

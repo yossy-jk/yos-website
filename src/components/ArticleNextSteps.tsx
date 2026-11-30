@@ -1,9 +1,10 @@
 import Link from 'next/link'
+import { articleEnquiry } from '@/lib/article-enquiry'
 import type { Division } from '@/lib/blog'
 
 export default function ArticleNextSteps({ slug, division }: { slug: string; division: Division }) {
-  const construction = /construction/.test(slug)
-  const fitout = /fitout|handover/.test(slug)
+  const fitout = articleEnquiry(slug, division).service === 'FitOut'
+  const construction = fitout && /construction/.test(slug)
   const items = construction
     ? [{ href: '/commercial-construction', title: 'Client-side construction project management', text: 'Clarify the client brief, appointments and coordination responsibilities.' }, { href: '/office-fitout', title: 'Plan your office fit out', text: 'Connect workplace scope, budget and handover requirements.' }, { href: '/commercial-construction#construction-enquiry', title: 'Discuss your construction project', text: 'Share your site, project stage and timing through the construction project enquiry form.' }]
     : fitout
