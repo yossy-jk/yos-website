@@ -12,17 +12,19 @@ function load(relativePath, dependencies, globals = {}) {
   return exports
 }
 
-test('conversion measurement rejects missing/declined consent, excludes private paths and strips query data', () => {
-  let consent = null
+test('conversion measurement is on by default, honours opt-out and Global Privacy Control, excludes private paths and strips query data', () => {
+  let consent = 'declined'
   const calls = []
   const window = { location: { pathname: '/contact', origin: 'https://www.yourofficespace.au' }, gtag: (...args) => calls.push(args) }
   const analytics = load('src/lib/analytics.ts', { './analytics-consent': { getAnalyticsConsent: () => consent } }, { window, process: { env: { NEXT_PUBLIC_GA_ID: 'G-FIXTURE' } } })
   analytics.trackConversion('generate_lead')
-  consent = 'declined'; analytics.trackConversion('generate_lead')
   assert.equal(calls.length, 0)
-  consent = 'accepted'; analytics.trackConversion('generate_lead', { service: 'Furniture', form_name: 'contact_enquiry' })
+  consent = null; window.navigator = { globalPrivacyControl: true }; analytics.trackConversion('generate_lead')
+  assert.equal(calls.length, 0)
+  delete window.navigator; analytics.trackConversion('generate_lead', { service: 'Furniture', form_name: 'contact_enquiry' })
   assert.equal(calls.length, 1)
   assert.equal(calls[0][2].page_location, 'https://www.yourofficespace.au/contact')
+  consent = 'accepted'; analytics.trackConversion('generate_lead'); assert.equal(calls.length, 2); calls.pop()
   window.location.pathname = '/tenant-rep/brief/private-token'
   analytics.trackConversion('phone_click'); assert.equal(calls.length, 1)
   assert.equal(analytics.publicAnalyticsPath('/contact?email=private@example.invalid'), '/contact')
@@ -105,7 +107,7 @@ test('store destination matching rejects lookalike domains, credentials and othe
 })
 
 test('homepage service choices respect consent and origin, use fixed labels and clean up listeners', () => {
-  let consent = null, cleanup
+  let consent = 'declined', cleanup
   const calls = [], listeners = new Set()
   const window = { location: { pathname: '/', origin: 'https://www.yourofficespace.au' }, gtag: (...args) => calls.push(args) }
   const analytics = load('src/lib/analytics.ts', { './analytics-consent': { getAnalyticsConsent: () => consent } }, { window, process: { env: { NEXT_PUBLIC_GA_ID: 'G-FIXTURE' } } })
@@ -114,7 +116,7 @@ test('homepage service choices respect consent and origin, use fixed labels and 
   const tracking = load('src/components/ServiceChoiceTracking.tsx', { react: { useEffect: fn => { cleanup = fn() } }, '@/lib/analytics': analytics }, { URL, Element, document, window })
   const link = { href: 'https://www.yourofficespace.au/furniture?email=private@example.invalid#private', matches: selector => selector === '.home-service-card' }
   const click = () => { for (const listener of listeners) listener({ target: new Element(link) }) }
-  tracking.default(); click(); consent = 'declined'; click(); assert.equal(calls.length, 0)
+  tracking.default(); click(); assert.equal(calls.length, 0)
   consent = 'accepted'; click(); assert.equal(calls.length, 1)
   assert.equal(calls[0][1], 'service_select'); assert.equal(calls[0][2].service, 'Furniture'); assert.equal(calls[0][2].link_location, 'home_service_card')
   assert.doesNotMatch(JSON.stringify(calls), /private|email|generate_lead|purchase/)

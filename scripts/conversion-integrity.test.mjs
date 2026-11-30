@@ -22,9 +22,11 @@ test('lead magnets and gated tools emit conversion events only after their succe
   assert.match(tools, /email_delivery: leadResult\.ok/)
 })
 
-test('optional analytics remains consent gated globally', () => {
+test('analytics is opt-out, honours Global Privacy Control and never loads on payment receipts', () => {
   const consent = read('src/components/AnalyticsConsent.tsx')
-  assert.match(consent, /consent === 'accepted' && !paymentReceipt && <OptionalAnalytics \/>/)
+  assert.match(consent, /consent !== 'declined' && measurementPermitted && !paymentReceipt && <OptionalAnalytics \/>/)
+  assert.match(read('src/lib/analytics.ts'), /globalPrivacyControl/)
+  assert.match(read('src/components/GoogleAnalytics.tsx'), /ad_storage: 'denied'/)
   assert.match(consent, /pathname === '\/tenant-rep\/payment'/)
   assert.match(consent, /GoogleAnalytics/)
   assert.doesNotMatch(consent, /hs-script-loader|hs-scripts\.com/)

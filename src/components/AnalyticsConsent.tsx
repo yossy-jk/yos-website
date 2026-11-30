@@ -6,10 +6,12 @@ import { usePathname } from 'next/navigation'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
 
 import { type Consent, STORAGE_KEY, CONSENT_EVENT, getAnalyticsConsent as getConsentSnapshot, setMemoryConsent } from '@/lib/analytics-consent'
-import { discardQueuedConversions } from '@/lib/analytics'
+import { analyticsAllowed, discardQueuedConversions } from '@/lib/analytics'
 import PhoneClickTracking from '@/components/PhoneClickTracking'
 import FurnitureStoreTracking from '@/components/FurnitureStoreTracking'
 import ServiceChoiceTracking from '@/components/ServiceChoiceTracking'
+
+function subscribeToNothing() { return () => {} }
 
 function subscribeToConsent(onStoreChange: () => void) {
   window.addEventListener(CONSENT_EVENT, onStoreChange)
@@ -51,6 +53,9 @@ export default function AnalyticsConsent() {
   const paymentReceipt = pathname === '/tenant-rep/payment' || pathname === '/checklist-unsubscribe'
   const consent = useSyncExternalStore(subscribeToConsent, getConsentSnapshot, () => null)
   const [preferencesOpen, setPreferencesOpen] = useState(false)
+  // False on the server and during hydration, so both render the same markup.
+  const hydrated = useSyncExternalStore(subscribeToNothing, () => true, () => false)
+  const measurementPermitted = hydrated && consent !== 'declined' && analyticsAllowed()
   useEffect(() => {
     const open = () => setPreferencesOpen(true)
     window.addEventListener('yos-open-privacy-choices', open)
@@ -58,7 +63,7 @@ export default function AnalyticsConsent() {
   }, [])
 
   function saveConsent(next: Consent) {
-    const withdrawing = consent === 'accepted' && next === 'declined'
+    const withdrawing = consent !== 'declined' && next === 'declined'
     window.gtag?.('consent', 'update', { analytics_storage: next === 'accepted' ? 'granted' : 'denied' })
     setMemoryConsent(next)
     try {
@@ -76,7 +81,8 @@ export default function AnalyticsConsent() {
 
   return (
     <>
-      {consent === 'accepted' && !paymentReceipt && <OptionalAnalytics />}
+      {/* Analytics is on by default (opt-out). It stays off when declined or when the browser sends Global Privacy Control. */}
+      {consent !== 'declined' && measurementPermitted && !paymentReceipt && <OptionalAnalytics />}
 
       {showPanel ? (
         <section
@@ -87,7 +93,7 @@ export default function AnalyticsConsent() {
         >
           <h2 className="font-bold mb-2" style={{ fontSize: '1.1rem' }}>Your privacy choices</h2>
           <p className="text-white/65 font-light mb-5" style={{ fontSize: '0.86rem', lineHeight: 1.7 }}>
-            We use essential storage for security and site functions. With your permission, Google Analytics helps us understand site usage. Optional analytics is off unless you accept it.
+            We use Google Analytics to see which pages help people, so we can keep improving the site. It counts pages viewed, device type and approximate location. No advertising, and we never sell your data. Analytics stays off automatically if your browser sends a Global Privacy Control signal.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
             <button
@@ -96,7 +102,7 @@ export default function AnalyticsConsent() {
               className="bg-teal text-white font-bold rounded-sm hover:bg-dark-teal transition-colors"
               style={{ padding: '0.8rem 1.1rem', fontSize: '0.82rem' }}
             >
-              Accept analytics
+              Keep analytics on
             </button>
             <button
               type="button"
@@ -104,7 +110,7 @@ export default function AnalyticsConsent() {
               className="border border-white/25 text-white font-semibold rounded-sm hover:border-white/50 transition-colors"
               style={{ padding: '0.8rem 1.1rem', fontSize: '0.82rem' }}
             >
-              Essential only
+              Turn analytics off
             </button>
             <Link href="/privacy" className="text-teal hover:underline sm:ml-auto" style={{ fontSize: '0.8rem' }}>
               Read our privacy policy
