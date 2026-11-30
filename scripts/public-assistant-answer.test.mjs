@@ -64,6 +64,7 @@ test('website fallback is client-facing and avoids unrelated fitout advice for f
     assert.doesNotMatch(publicAssistantFallback(question).answer, /Do not promise|Do not claim/)
   }
   const response = publicAssistantFallback('Can Your Office Furniture deliver to Darwin?')
-  assert.match(response.answer, /Northern Territory.*excluded/)
+  assert.match(response.answer, /Darwin, the Northern Territory, Hobart and Tasmania need individually assessed project quotes/)
+  assert.match(response.answer, /does not establish online checkout coverage/)
   assert.doesNotMatch(response.answer, /client-side FitOut/)
 })
