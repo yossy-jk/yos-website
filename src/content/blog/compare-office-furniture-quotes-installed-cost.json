@@ -13,5 +13,23 @@
     "office furniture quotes",
     "installed furniture cost",
     "commercial furniture procurement"
+  ],
+  "faqs": [
+    {
+      "question": "Should I compare furniture quotes including or excluding GST?",
+      "answer": "Use the same basis for every proposal and record both the excluding-GST and including-GST totals where applicable. Ask the supplier to clarify tax treatment. Whether your business can claim a GST credit is a separate accounting question."
+    },
+    {
+      "question": "Does furniture delivery normally include installation?",
+      "answer": "Do not assume it does. Delivery, assembly, placement and packaging removal can be separate services. Ask each supplier to identify what is included for your site."
+    },
+    {
+      "question": "Can I compare different furniture brands?",
+      "answer": "Yes, but first document material differences in dimensions, features, configuration, warranty and support. Compare suitability for the workplace alongside the total rather than treating different products as identical."
+    },
+    {
+      "question": "What if a quote says installation is to be confirmed?",
+      "answer": "Treat it as an incomplete installed price. Obtain a site-specific installation scope and figure before comparing final totals or approving the order."
+    }
   ]
 }

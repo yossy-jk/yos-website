@@ -14,5 +14,23 @@
   "division": "furniture",
   "author": "Your Office Space",
   "date": "2026-10-13",
-  "updatedDate": "2026-10-19"
+  "updatedDate": "2026-10-19",
+  "faqs": [
+    {
+      "question": "How much should a Newcastle office allow per staff member?",
+      "answer": "Use staff count to develop the brief, then price the actual settings and shared spaces. A single per-person allowance can hide differences in desk use, product specification and installation. The example above is a calculation demonstration, not a local price benchmark."
+    },
+    {
+      "question": "Does a furniture package include installation?",
+      "answer": "Only if the proposal says so. Confirm delivery, assembly, placement, packaging removal and access assumptions in writing."
+    },
+    {
+      "question": "Can we use a furniture budget as our complete FitOut budget?",
+      "answer": "No. Building work and specialist services require separate scopes and costs. Check what the project includes before approving the total."
+    },
+    {
+      "question": "Can YOS help with a small Newcastle office as well as a larger package?",
+      "answer": "YOS assesses furniture requirements around the brief, quantities, location, budget and program. Send your plan and requirements so the appropriate scope can be confirmed."
+    }
+  ]
 }
