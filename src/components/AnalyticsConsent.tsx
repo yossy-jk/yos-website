@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
 
 import { type Consent, STORAGE_KEY, CONSENT_EVENT, getAnalyticsConsent as getConsentSnapshot, setMemoryConsent } from '@/lib/analytics-consent'
-import { analyticsAllowed, discardQueuedConversions } from '@/lib/analytics'
+import { analyticsAllowed, discardQueuedConversions, publicAnalyticsPath } from '@/lib/analytics'
 import PhoneClickTracking from '@/components/PhoneClickTracking'
 import FurnitureStoreTracking from '@/components/FurnitureStoreTracking'
 import ServiceChoiceTracking from '@/components/ServiceChoiceTracking'
@@ -50,7 +50,8 @@ function OptionalAnalytics() {
 
 export default function AnalyticsConsent() {
   const pathname = usePathname()
-  const paymentReceipt = pathname === '/tenant-rep/payment' || pathname === '/checklist-unsubscribe'
+  // Private pages (payments, unsubscribe, briefs, dashboard, API) never load analytics.
+  const paymentReceipt = pathname === '/tenant-rep/payment' || pathname === '/checklist-unsubscribe' || !publicAnalyticsPath(pathname || '/')
   const consent = useSyncExternalStore(subscribeToConsent, getConsentSnapshot, () => null)
   const [preferencesOpen, setPreferencesOpen] = useState(false)
   // False on the server and during hydration, so both render the same markup.
