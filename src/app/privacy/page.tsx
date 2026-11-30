@@ -71,7 +71,7 @@ export default function PrivacyPage() {
           </FadeIn>
           <FadeIn delay={220}>
             <p className="text-white/25 font-light mt-6" style={{ fontSize: '0.82rem' }}>
-              Last updated: 26 October 2026
+              Last updated: 30 November 2026
             </p>
           </FadeIn>
         </div>
@@ -114,7 +114,7 @@ export default function PrivacyPage() {
                 <li><strong>Request source and consent records</strong>, campaign labels, the landing page, and the marketing choice, wording and time recorded when you submit.</li>
                 <li><strong>Payment details</strong>, when you choose a paid service. Card processing is handled by Stripe; we do not store card numbers.</li>
                 <li><strong>IP address</strong>, collected automatically for rate limiting purposes (see Third Parties below). Not linked to your identity.</li>
-                <li><strong>Basic browser/device and usage information</strong>, standard server logs used for security and performance monitoring. If you accept optional analytics, Google Analytics also process information about pages viewed, device/browser type and approximate location.</li>
+                <li><strong>Basic browser/device and usage information</strong>, standard server logs used for security and performance monitoring. Unless you turn analytics off, Google Analytics also processes information about pages viewed, device/browser type and approximate location.</li>
               </ul>
               <p>We do not collect sensitive information (health, financial records, government IDs) unless you voluntarily include it in an enquiry message or optional lease attachment.</p>
             </PrivacySection>
@@ -147,12 +147,7 @@ export default function PrivacyPage() {
                 />
                 <ThirdParty
                   name="Google Analytics"
-                  role="Optional website analytics, helps us understand aggregate site usage. It only loads after you accept optional analytics, with IP anonymisation enabled."
-                  link="https://policies.google.com/privacy"
-                />
-                <ThirdParty
-                  name="Google Tag Manager"
-                  role="The homepage loads the Google Tag Manager container with analytics and advertising storage denied by default. Optional Google Analytics remains separately controlled by your analytics preference."
+                  role="Website analytics, helps us understand aggregate site usage. Advertising features and Google signals are off. You can turn it off at any time under Privacy settings, and it stays off if your browser sends a Global Privacy Control signal."
                   link="https://policies.google.com/privacy"
                 />
                 <ThirdParty
@@ -188,10 +183,10 @@ export default function PrivacyPage() {
             <PrivacySection title="Cookies">
               <p>Checklist offers use browser local storage to avoid repeating an offer for seven days. A marker for a successful checklist request, enquiry or payment also prevents further offers in that browser; it remains until browser storage is cleared. These markers do not contain your email address. If storage is unavailable, repeat-offer suppression may be limited to the current page.</p>
               <p>
-                Essential session and security storage is used where required for the site to function. Optional Google Analytics is disabled by default and only loads after you select <strong>Accept analytics</strong>.
+                Essential session and security storage is used where required for the site to function. Google Analytics sets first-party cookies (such as <code>_ga</code>) to count visits. Advertising storage is always off.
               </p>
               <p>
-                We do not use analytics for advertising. You can choose <strong>Essential only</strong> or use <strong>Privacy settings</strong> in the footer at any time to change your preference. You can also disable cookies in your browser settings, though some site functionality may be affected.
+                We do not use analytics for advertising. Choose <strong>Turn analytics off</strong> under <strong>Privacy settings</strong> in the footer at any time; this removes the analytics cookies. If your browser sends a Global Privacy Control signal, analytics stays off automatically. You can also disable cookies in your browser settings, though some site functionality may be affected.
               </p>
             </PrivacySection>
 
