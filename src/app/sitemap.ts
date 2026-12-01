@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Static lastModified dates reflect documented meaningful page releases; never the build date.
   return [
     { url: `${BASE}/free-space-plan`, lastModified: '2026-11-25', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/designer-furniture`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.75 },
     ...tenantRoutes,
     { url: `${BASE}/office-fitout-central-coast`, lastModified: '2026-11-17', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/office-furniture-central-coast`, lastModified: '2026-11-30', changeFrequency: 'monthly', priority: 0.8 },
