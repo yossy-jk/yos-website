@@ -5,7 +5,7 @@ const GUIDE_GROUPS = [
   { title: 'Plan the brief and installed budget', description: 'Start with room requirements, quantities and comparable quote inclusions.', slugs: ['office-furniture-newcastle', 'office-furniture-budget-newcastle', 'compare-office-furniture-quotes-installed-cost'] },
   { title: 'Choose the right desks, chairs and rooms', description: 'Compare dimensions, adjustments, meeting requirements and custom options.', slugs: ['office-desks-newcastle', 'office-chairs-newcastle', 'boardroom-office-furniture-newcastle', 'standard-modified-custom-office-furniture-newcastle'] },
   { title: 'Reuse furniture and plan for growth', description: 'Review what can stay and what must adapt before replacing the whole workplace.', slugs: ['office-furniture-reuse-audit-newcastle', 'adaptable-office-furniture-growth-relocation', 'buy-office-furniture-before-lease-expiry'] },
-  { title: 'Compare suppliers and organise installation', description: 'Use workplace examples, delivery checks and a written scope to prepare the handover.', slugs: ['commercial-furniture-supplier-guide-australia', 'newcastle-office-furniture-workplace-examples', 'office-furniture-installation-checklist-newcastle', 'office-furniture-delivery-installation-australia'] },
+  { title: 'Compare suppliers and organise installation', description: 'Use workplace examples, delivery checks and a written scope to prepare the handover.', slugs: ['diy-office-furniture-pickup-assembly-newcastle', 'commercial-furniture-supplier-guide-australia', 'newcastle-office-furniture-workplace-examples', 'office-furniture-installation-checklist-newcastle', 'office-furniture-delivery-installation-australia'] },
 ] as const
 
 export default function FurniturePlanningGuides() {

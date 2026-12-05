@@ -6,6 +6,7 @@ const COLLECTIONS = {
     "Plan your next lease",
     "From the first brief to the renewal decision, build a clear Newcastle and NSW leasing plan.",
     [
+      "diy-commercial-lease-vs-tenant-representative-newcastle",
       "commercial-lease-renewal-newcastle-timeline",
       "tenant-representation-brief-newcastle",
       "how-to-compare-commercial-leases",
