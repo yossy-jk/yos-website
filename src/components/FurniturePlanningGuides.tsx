@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { getPostBySlug } from '@/lib/blog'
 
 const GUIDE_GROUPS = [
+  { title: 'Plan workplace acoustics with the furniture', description: 'Explore wall panels, desk screens and overhead treatment against the actual room and installation brief.', slugs: ['workplace-acoustics-newcastle', 'acoustic-wall-panels-newcastle', 'acoustic-desk-screens-newcastle', 'hanging-acoustic-ceiling-panels-newcastle'] },
   { title: 'Plan the brief and installed budget', description: 'Start with room requirements, quantities and comparable quote inclusions.', slugs: ['office-furniture-newcastle', 'office-furniture-budget-newcastle', 'compare-office-furniture-quotes-installed-cost'] },
   { title: 'Choose the right desks, chairs and rooms', description: 'Compare dimensions, adjustments, meeting requirements and custom options.', slugs: ['office-desks-newcastle', 'office-chairs-newcastle', 'boardroom-office-furniture-newcastle', 'standard-modified-custom-office-furniture-newcastle'] },
   { title: 'Reuse furniture and plan for growth', description: 'Review what can stay and what must adapt before replacing the whole workplace.', slugs: ['office-furniture-reuse-audit-newcastle', 'adaptable-office-furniture-growth-relocation', 'buy-office-furniture-before-lease-expiry'] },

@@ -23,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/office-furniture-central-coast`, lastModified: '2026-11-30', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/videos`, lastModified: '2026-11-21', changeFrequency: 'monthly', priority: 0.7 },
     ...getVideoResources().map(video => ({ url: `${BASE}${video.href}`, lastModified: video.video.uploadDate, changeFrequency: 'monthly' as const, priority: 0.65 })),
-    ...CATALOGUES.map(item => ({ url: `${BASE}/catalogues/${item.id}`, changeFrequency: 'yearly' as const, priority: 0.6, lastModified: '2026-11-25' })),
+    ...CATALOGUES.map(item => ({ url: `${BASE}/catalogues/${item.id}`, changeFrequency: 'yearly' as const, priority: 0.6, lastModified: item.id === 'acoustics' ? '2026-12-05' : '2026-11-25' })),
     { url: BASE, lastModified: '2026-11-25',              changeFrequency: 'weekly',  priority: 1.0 },
     { url: `${BASE}/business-communications-newcastle`, lastModified: '2026-11-25', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/buyers-agency`, lastModified: '2026-11-25', changeFrequency: 'monthly', priority: 0.9 },
