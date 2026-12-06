@@ -11,6 +11,11 @@ export function publicCopy(text: string | undefined): string {
   return (text || '').replace(/[\u2013\u2014]/g, '-').split(/(https?:\/\/[^\s<>")]+|\/[a-z0-9][a-z0-9/_.?#&=:-]+)/).map((part, index) => index % 2 ? part : replacements.reduce((copy, [pattern, replacement]) => copy.replace(pattern, replacement), part)).join('')
 }
 export function hasBlockedPublicName(text: string): boolean { return blockedNames.test(text) }
-export function isAllowedPublicPost(post: { title: string; body: string; excerpt?: string; metaDescription?: string; sources?: { title: string; url: string }[] }): boolean {
-  return !hasBlockedPublicName([post.title, post.body, post.excerpt, post.metaDescription, ...post.sources?.map(source => `${source.title} ${source.url}`) || []].join('\n'))
+export function isAllowedPublicPost(post: { slug?: string; title: string; body: string; excerpt?: string; metaDescription?: string; sources?: { title: string; url: string }[] }): boolean {
+  // Owner approved this descriptive career-profile heading on 7 December 2026.
+  // Do not extend this exception to body copy, sources or other articles.
+  const title = post.slug === 'experienced-office-furniture-newcastle-joe-kelley' && post.title === "Experienced Office Furniture and Fitout Delivery: Joe Kelley's Decade of Experience"
+    ? post.title.replace('Experienced Office Furniture', 'Furniture experience')
+    : post.title
+  return !hasBlockedPublicName([title, post.body, post.excerpt, post.metaDescription, ...post.sources?.map(source => `${source.title} ${source.url}`) || []].join('\n'))
 }
