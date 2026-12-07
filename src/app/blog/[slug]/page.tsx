@@ -364,7 +364,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           src={post.heroImage || DIVISION_HERO_IMAGES[post.division as Division]}
           alt={post.heroImageAlt || post.title}
           fill
-          className="object-cover object-center"
+          className={post.heroImagePosition === 'top' ? 'object-cover object-top' : 'object-cover object-center'}
           priority
         />}
         {/* Dark gradient overlay. heavier at bottom */}

@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/furniture`, lastModified: '2026-12-07',                           changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/cleaning`, lastModified: '2026-11-25', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/about/work-with-yos`, lastModified: '2026-10-23', changeFrequency: 'monthly', priority: 0.65 },
-    { url: `${BASE}/about`, lastModified: '2026-11-25',                               changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE}/about`, lastModified: '2026-12-07',                               changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/contact`,                             changeFrequency: 'yearly',  priority: 0.7 },
     { url: `${BASE}/privacy`,                             changeFrequency: 'yearly',  priority: 0.3 },
     { url: `${BASE}/terms`,                               changeFrequency: 'yearly',  priority: 0.3 },
