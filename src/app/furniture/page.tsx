@@ -7,6 +7,7 @@ import PlanningResources from '@/components/PlanningResources'
 import CatalogueCards from '@/components/CatalogueCards'
 import { FURNITURE_STORE_URL } from '@/lib/constants'
 import FurniturePlanningGuides from '@/components/FurniturePlanningGuides'
+import HunterFurnitureJourney from '@/components/HunterFurnitureJourney'
 import ServiceSchema from '@/components/ServiceSchema'
 import { withPageSeo } from '@/lib/page-seo'
 import type { Metadata } from 'next'
@@ -21,7 +22,7 @@ import BlogTopicGuides from '@/components/BlogTopicGuides'
 
 export const metadata: Metadata = withPageSeo({
   title: 'Office Furniture Newcastle | Your Office Space',
-  description: 'Office furniture in Newcastle and the Hunter: workstations, seating, boardrooms and storage, with product quoting and site-specific delivery and installation coordination.',
+  description: 'Office furniture for Newcastle and Hunter Valley businesses: workstations, seating and meeting rooms, with planning and site-specific supply and installation quotes.',
   alternates: { canonical: 'https://www.yourofficespace.au/furniture' },
   openGraph: {
     title: 'Office Furniture Newcastle | Your Office Space',
@@ -46,6 +47,9 @@ const CATEGORIES = [
 ] as const
 
 const FAQS = [
+  { question: 'Can YOS help with office furniture in the Hunter Valley?', answer: 'Yes. Discuss furniture planning and supply for Maitland, East Maitland, Beresfield, Cessnock and the wider Hunter with YOS. Product availability, delivery and installation are confirmed for the actual order and address.' },
+  { question: 'Can we order furniture for a growing Maitland team in stages?', answer: 'Yes. Separate your current furniture requirements from future positions and identify the items you want to retain. Each stage needs confirmed product specifications, availability, delivery access and the agreed installation scope.' },
+
   { question: 'Can I buy office furniture online?', answer: 'Yes. Visit our Your Office Furniture store at www.yourofficefurniture.com.au to browse and purchase online. For layout planning, bulk orders or a complete workplace furniture project, request a tailored quote from YOS.' },
   { question: 'Can YOS supply furniture without managing a fit out?', answer: 'Yes. Furniture can be delivered as a standalone service for a single room, an existing workplace refresh, a relocation or a complete new office.' },
   { question: 'What commercial furniture can you source?', answer: 'YOS can source workstations, desks, task and executive seating, meeting and boardroom settings, storage, lockers, breakout furniture and reception settings across established commercial ranges.' },
@@ -70,7 +74,7 @@ export default function FurniturePage() {
       <FadeIn delay={220}><div className="flex flex-col sm:flex-row gap-4"><Button href={FURNITURE_STORE_URL} variant="primary" size="lg">Shop furniture online</Button><Button href="/resources/furniture-quote#furniture-quote-form" variant="outline-light" size="lg">Request a furniture quote</Button></div><p className="service-next-step">Buy individual items in the store, or send a brief for help with quantities, specifications and project delivery.</p></FadeIn>
     </div></section>
 
-    <nav aria-label="Furniture page sections" className="bg-warm-grey border-b border-black/10"><div className={`${WRAP} flex flex-wrap gap-x-8 gap-y-3`} style={{ ...PAD, paddingTop: 24, paddingBottom: 24 }}>{[['#furniture-shopping', 'Shop or plan'], ...(boardroomCase ? [['#furniture-boardroom-case', 'DBT boardroom case']] : []), ['#furniture-ranges', 'Furniture ranges'], ['#furniture-team', 'Your team and feedback'], ['#furniture-buying-pack', 'Buying guide and checklist'], ['#furniture-faq', 'Common questions']].map(([href, label]) => <a key={href} href={href} className="text-dark-teal font-semibold underline underline-offset-4">{label}</a>)}</div></nav>
+    <nav aria-label="Furniture page sections" className="bg-warm-grey border-b border-black/10"><div className={`${WRAP} flex flex-wrap gap-x-8 gap-y-3`} style={{ ...PAD, paddingTop: 24, paddingBottom: 24 }}>{[['#furniture-shopping', 'Shop or plan'], ['#hunter-valley-furniture', 'Hunter Valley furniture'], ...(boardroomCase ? [['#furniture-boardroom-case', 'DBT boardroom case']] : []), ['#furniture-ranges', 'Furniture ranges'], ['#furniture-team', 'Your team and feedback'], ['#furniture-buying-pack', 'Buying guide and checklist'], ['#furniture-faq', 'Common questions']].map(([href, label]) => <a key={href} href={href} className="text-dark-teal font-semibold underline underline-offset-4">{label}</a>)}</div></nav>
 
     <section className="bg-light-teal" aria-labelledby="furniture-shopping" style={SEC}><div className={WRAP} style={PAD}>
       <SectionLabel>Your Office Space + Your Office Furniture</SectionLabel><h2 id="furniture-shopping" className="text-near-black mt-3 mb-6 leading-tight" style={{ scrollMarginTop: 136, fontSize: 'clamp(2rem,4vw,3rem)', marginTop: 20, marginBottom: 24 }}>From a workplace brief to the right furniture.</h2>
@@ -85,6 +89,8 @@ export default function FurniturePage() {
 
     <section className="bg-light-teal" style={SEC}><div className={WRAP} style={PAD}><h2 className="text-near-black text-3xl mb-6">Planning a Central Coast workplace?</h2><p className="text-charcoal leading-relaxed mb-5">Explore our regional service guide for project scope, quote preparation and site-specific delivery questions.</p><Link className="text-dark-teal font-semibold underline underline-offset-4" href="/office-furniture-central-coast">Central Coast office furniture planning and supply</Link></div></section>
     <section className="bg-warm-grey" style={SEC}><div className={WRAP} style={PAD}><SectionLabel>Planning office furniture in Newcastle</SectionLabel><h2 className="text-near-black leading-tight max-w-3xl" style={{ fontSize: 'clamp(2rem,4vw,3rem)', marginTop: 20, marginBottom: 24, scrollMarginTop: 136 }}>Start with a usable brief, then compare the installed quote.</h2><p className="text-charcoal leading-relaxed max-w-3xl" style={{ marginBottom: 20 }}>For a Newcastle, Lake Macquarie or Hunter office, send the floor plan, suburb, team size, furniture you want to retain and target move-in date. We can plan workstations, ergonomic seating, meeting rooms and storage around those requirements.</p><p className="text-charcoal leading-relaxed max-w-3xl">Confirm the delivery address, lift or stair access, loading arrangements and any building booking rules early. Compare product specifications, freight, installation, packaging removal and lead times together, so the quote reflects the whole job.</p></div></section>
+
+    <HunterFurnitureJourney />
 
     <section aria-labelledby="furniture-delivery-network" className="bg-white" style={SEC}><div className={`${WRAP} grid lg:grid-cols-2 gap-10 items-center`} style={PAD}>
       <Image src="/images/blog/yos-furniture-delivery-installation-truck.jpg" alt="Your Office Space furniture delivery truck" width={1280} height={1280} sizes="(min-width: 1024px) 50vw, 100vw" className="w-full h-auto rounded-2xl" />
@@ -124,7 +130,7 @@ export default function FurniturePage() {
     <section className="bg-white" style={SEC}><div className={WRAP} style={PAD}><FadeIn><SectionLabel>Workplace inspiration</SectionLabel><h2 className="text-near-black mt-3 mb-12 max-w-3xl leading-tight" style={{ fontSize: 'clamp(2rem,4vw,3.5rem)' }}>See how different settings work together.</h2></FadeIn><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">{[
       ['/images/furniture/space-wsi-workstations.jpg', 'Workstations arranged for focused individual work'],
       ['/images/furniture/burgtec-room-collaboration.jpg', 'Informal collaboration setting with commercial furniture'],
-      ['/images/furniture/dbt-boardroom.jpg', 'Boardroom table, seating and acoustic treatment'],
+      ['/images/furniture/dbt-boardroom.jpg', 'Boardroom table, seating and joinery'],
       ['/images/furniture/space-bendigo-detail.jpg', 'Detailed breakout and meeting furniture setting'],
       ['/images/furniture/burgtec-open-plan.jpg', 'Open-plan workplace furniture and storage'],
       ['/images/furniture/space-pillowtalk-b.jpg', 'Commercial lounge and flexible meeting setting'],
