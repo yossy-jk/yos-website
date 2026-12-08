@@ -503,6 +503,7 @@ export default function CleaningPage() {
           <h2 id="cleaning-planning" className="text-near-black text-3xl font-bold scroll-mt-24" style={{ marginTop: 20, marginBottom: 32 }}>Choose, brief and review your cleaning service.</h2>
           <div className="grid md:grid-cols-2 gap-8">
             {[
+              { href: '/blog/office-christmas-shutdown-checklist', title: 'Before you lock up for Christmas', body: 'Ten practical shutdown checks, from water isolation and kitchen clear-outs to pre-shutdown and return cleans.' },
               { href: '/blog/office-cleaning-frequency-newcastle', title: 'Build a task-by-task cleaning schedule', body: 'Use a practical area matrix to connect attendance, routine tasks, daytime responsibilities and review triggers.' },
               { href: '/blog/after-hours-office-cleaning-newcastle', title: 'Prepare after-hours access safely', body: 'Clarify building access, restricted areas, credential custody and end-of-visit responsibilities before commencement.' },
               { href: '/blog/commercial-cleaning-cost-newcastle', title: 'Compare the whole cleaning cost', body: 'A worked annual comparison shows how visits, periodic work, consumables and one-off tasks change the headline price.' },
