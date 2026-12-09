@@ -7,6 +7,7 @@ import PlanningResources from '@/components/PlanningResources'
 import CatalogueCards from '@/components/CatalogueCards'
 import { FURNITURE_STORE_URL } from '@/lib/constants'
 import FurniturePlanningGuides from '@/components/FurniturePlanningGuides'
+import FurnitureAcoustics from '@/components/FurnitureAcoustics'
 import HunterFurnitureJourney from '@/components/HunterFurnitureJourney'
 import ServiceSchema from '@/components/ServiceSchema'
 import { withPageSeo } from '@/lib/page-seo'
@@ -22,7 +23,7 @@ import BlogTopicGuides from '@/components/BlogTopicGuides'
 
 export const metadata: Metadata = withPageSeo({
   title: 'Office Furniture Newcastle | Your Office Space',
-  description: 'Office furniture for Newcastle and Hunter Valley businesses: workstations, seating and meeting rooms, with planning and site-specific supply and installation quotes.',
+  description: 'Office furniture Newcastle and Hunter: desks, seating, storage and acoustic panels, with product selection and site-specific supply and installation coordination.',
   alternates: { canonical: 'https://www.yourofficespace.au/furniture' },
   openGraph: {
     title: 'Office Furniture Newcastle | Your Office Space',
@@ -47,6 +48,7 @@ const CATEGORIES = [
 ] as const
 
 const FAQS = [
+  { question: 'Can YOS help with workplace acoustics as well as office furniture?', answer: 'Yes. Your furniture brief can include acoustic wall panels, workstation screens and hanging ceiling panels. We confirm product selection, supply and installation scope for the project, with specialist acoustic assessment separately arranged where needed. Absorptive panels do not automatically soundproof rooms or guarantee speech privacy.' },
   { question: 'Can YOS help with office furniture in the Hunter Valley?', answer: 'Yes. Discuss furniture planning and supply for Maitland, East Maitland, Beresfield, Cessnock and the wider Hunter with YOS. Product availability, delivery and installation are confirmed for the actual order and address.' },
   { question: 'Can we order furniture for a growing Maitland team in stages?', answer: 'Yes. Separate your current furniture requirements from future positions and identify the items you want to retain. Each stage needs confirmed product specifications, availability, delivery access and the agreed installation scope.' },
 
@@ -70,11 +72,11 @@ export default function FurniturePage() {
     <section className="hero-static relative min-h-[82vh] flex items-center overflow-hidden"><Image src="/images/furniture/space-liverpool-a.jpg" alt="Commercial workplace furnished with workstations and collaborative settings" fill preload sizes="100vw" className="object-cover" /><div className="absolute inset-0 bg-near-black/75" /><div className={`relative z-10 ${WRAP}`} style={{ ...PAD, ...SEC, paddingTop: 'clamp(8rem,12vw,11rem)' }}>
       <ContentBreadcrumbs title="Office furniture" path="/furniture" /><FadeIn><SectionLabel>Office &amp; Commercial Furniture</SectionLabel></FadeIn>
       <FadeIn delay={80}><h1 className="text-white leading-[0.98] mt-3 mb-7 max-w-4xl" style={{ fontSize: 'clamp(2.5rem,6vw,6rem)' }}>Office furniture Newcastle. Planned around your people.</h1></FadeIn>
-      <FadeIn delay={160}><p className="text-white/80 leading-relaxed max-w-2xl mb-9" style={{ fontSize: 'clamp(1.05rem,2vw,1.3rem)' }}>Based in Newcastle, we specify, quote, supply and coordinate installation of office furniture for Newcastle, Lake Macquarie and Hunter workplaces, with projects supported Australia-wide. You can engage us for furniture only or as part of a wider workplace project.</p></FadeIn>
+      <FadeIn delay={160}><p className="text-white/80 leading-relaxed max-w-2xl mb-9" style={{ fontSize: 'clamp(1.05rem,2vw,1.3rem)' }}>Based in Newcastle, we specify, quote, supply and coordinate installation of office furniture for Newcastle, Lake Macquarie and Hunter workplaces, with projects supported Australia-wide. You can engage us for furniture only or as part of a wider workplace project. Ask us about acoustic wall panels, desk screens and hanging panels alongside your furniture brief.</p></FadeIn>
       <FadeIn delay={220}><div className="flex flex-col sm:flex-row gap-4"><Button href="https://www.yourofficefurniture.com.au/pages/office-furniture-newcastle-hunter" variant="primary" size="lg">Shop Newcastle office furniture</Button><Button href="/resources/furniture-quote#furniture-quote-form" variant="outline-light" size="lg">Request a furniture quote</Button></div><p className="service-next-step">Buy individual items in the store, or send a brief for help with quantities, specifications and project delivery.</p></FadeIn>
     </div></section>
 
-    <nav aria-label="Furniture page sections" className="bg-warm-grey border-b border-black/10"><div className={`${WRAP} flex flex-wrap gap-x-8 gap-y-3`} style={{ ...PAD, paddingTop: 24, paddingBottom: 24 }}>{[['#furniture-shopping', 'Shop or plan'], ['#office-desks-newcastle', 'Office desks'], ['#office-chairs-newcastle', 'Office chairs'], ['#hunter-valley-furniture', 'Hunter Valley furniture'], ...(boardroomCase ? [['#furniture-boardroom-case', 'DBT boardroom case']] : []), ['#furniture-ranges', 'Furniture ranges'], ['#furniture-team', 'Your team and feedback'], ['#furniture-buying-pack', 'Buying guide and checklist'], ['#furniture-faq', 'Common questions']].map(([href, label]) => <a key={href} href={href} className="text-dark-teal font-semibold underline underline-offset-4">{label}</a>)}</div></nav>
+    <nav aria-label="Furniture page sections" className="bg-warm-grey border-b border-black/10"><div className={`${WRAP} flex flex-wrap gap-x-8 gap-y-3`} style={{ ...PAD, paddingTop: 24, paddingBottom: 24 }}>{[['#furniture-shopping', 'Shop or plan'], ['#office-desks-newcastle', 'Office desks'], ['#office-chairs-newcastle', 'Office chairs'], ['#hunter-valley-furniture', 'Hunter Valley furniture'], ...(boardroomCase ? [['#furniture-boardroom-case', 'DBT boardroom case']] : []), ['#furniture-ranges', 'Furniture ranges'], ['#workplace-acoustics', 'Workplace acoustics'], ['#furniture-team', 'Your team and feedback'], ['#furniture-buying-pack', 'Buying guide and checklist'], ['#furniture-faq', 'Common questions']].map(([href, label]) => <a key={href} href={href} className="text-dark-teal font-semibold underline underline-offset-4">{label}</a>)}</div></nav>
 
     <section className="bg-light-teal" aria-labelledby="furniture-shopping" style={SEC}><div className={WRAP} style={PAD}>
       <SectionLabel>Your Office Space + Your Office Furniture</SectionLabel><h2 id="furniture-shopping" className="text-near-black mt-3 mb-6 leading-tight" style={{ scrollMarginTop: 136, fontSize: 'clamp(2rem,4vw,3rem)', marginTop: 20, marginBottom: 24 }}>From a workplace brief to the right furniture.</h2>
@@ -90,6 +92,7 @@ export default function FurniturePage() {
     <section className="bg-light-teal" style={SEC}><div className={WRAP} style={PAD}><h2 className="text-near-black text-3xl mb-6">Planning a Central Coast workplace?</h2><p className="text-charcoal leading-relaxed mb-5">Explore our regional service guide for project scope, quote preparation and site-specific delivery questions.</p><Link className="text-dark-teal font-semibold underline underline-offset-4" href="/office-furniture-central-coast">Central Coast office furniture planning and supply</Link></div></section>
     <section className="bg-warm-grey" style={SEC}><div className={WRAP} style={PAD}><SectionLabel>Planning office furniture in Newcastle</SectionLabel><h2 className="text-near-black leading-tight max-w-3xl" style={{ fontSize: 'clamp(2rem,4vw,3rem)', marginTop: 20, marginBottom: 24, scrollMarginTop: 136 }}>Start with a usable brief, then compare the installed quote.</h2><p className="text-charcoal leading-relaxed max-w-3xl" style={{ marginBottom: 20 }}>For a Newcastle, Lake Macquarie or Hunter office, send the floor plan, suburb, team size, furniture you want to retain and target move-in date. We can plan workstations, ergonomic seating, meeting rooms and storage around those requirements.</p><p className="text-charcoal leading-relaxed max-w-3xl">Confirm the delivery address, lift or stair access, loading arrangements and any building booking rules early. Compare product specifications, freight, installation, packaging removal and lead times together, so the quote reflects the whole job.</p></div></section>
 
+    <FurnitureAcoustics />
     <HunterFurnitureJourney />
 
     <section aria-labelledby="furniture-delivery-network" className="bg-white" style={SEC}><div className={`${WRAP} grid lg:grid-cols-2 gap-10 items-center`} style={PAD}>
