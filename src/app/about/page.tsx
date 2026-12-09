@@ -5,6 +5,7 @@ import ServiceFaq from '@/components/ServiceFaq'
 import { ORGANIZATION_SCHEMA } from '@/lib/site-schema'
 import { withPageSeo } from '@/lib/page-seo'
 import Image from 'next/image'
+import Link from 'next/link'
 import Nav from '@/components/Nav'
 import SectionLabel from '@/components/SectionLabel'
 import Button from '@/components/Button'
@@ -36,7 +37,7 @@ const APPROVED_GOOGLE_REVIEWERS = CLIENT_REVIEWS.filter(review => ['Beth Gwalter
 
 
 const TEAM = [
-  { name: 'Joe Kelley', title: 'Commercial Property & Workplace Strategy', image: '/team/joe-kelley.jpg', initials: 'JK', description: 'Joe brings a decade of commercial property and workplace experience. That experience belongs to Joe; Your Office Space was established in 2025.' },
+  { name: 'Joe Kelley', title: 'Director, Commercial Property & Workplace Strategy', image: '/team/joe-kelley.jpg', initials: 'JK', description: 'Joe brings more than ten years of furniture and fitout experience, including personally managing a 330-workstation project across three levels in South Australia in 2020. This is Joe’s personal career experience; Your Office Space was established in 2025.' },
   { name: 'Sarah Kelley', title: 'Director, Flourish Team Cleaning', image: '/team/sarah-kelley.jpg', initials: 'SK', description: 'Sarah leads the Flourish Team’s cleaning service, with responsibility for client communication, the agreed scope and monthly quality assurance.' },
   { name: 'Frank Smith', title: 'Head of Furniture', image: '/team/frank-smith.webp', initials: 'FS', description: 'Frank turns workplace briefs into clear furniture plans, schedules and prompt quotes. He guides clients through the project journey, from the first brief and product selection to delivery, keeping requirements, timing and next steps clear.' },
   { name: 'Mary Jenkins', title: 'Head of AI and Systems', image: '/team/mary-jenkins.webp', initials: 'MJ', description: 'Mary supports the systems and practical processes used to organise the client journey.' },
@@ -125,6 +126,7 @@ export default function AboutPage() {
                   <h3 className="text-near-black font-bold text-xl">{member.name}</h3>
                   <p className="text-action-teal font-semibold text-base mt-2">{member.title}</p>
                   {member.description && <p className="text-charcoal leading-relaxed text-base mt-4">{member.description}</p>}
+                  {member.name === 'Joe Kelley' && <p className="mt-4"><Link href="/blog/experienced-office-furniture-newcastle-joe-kelley" className="text-dark-teal font-semibold underline underline-offset-4">Read Joe’s furniture and fitout experience</Link></p>}
                 </div>
               </article>
             ))}

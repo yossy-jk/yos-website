@@ -16,3 +16,13 @@ test('legacy cleaning entry uses HTTP 301 to the canonical cleaning page',async(
  const config={};vm.runInNewContext(ts.transpileModule(fs.readFileSync('next.config.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports:config,process:{env:{}}})
  const rule=(await config.default.redirects()).find(r=>r.source==='/commercial-cleaning');assert.equal(rule.destination,'/cleaning');assert.equal(rule.statusCode,301)
 })
+
+test('approved Joe profile title remains discoverable without allowing supplier claims elsewhere',()=>{
+ const profile=JSON.parse(fs.readFileSync('src/content/blog/experienced-office-furniture-newcastle-joe-kelley.json','utf8'))
+ assert.equal(exports.isAllowedPublicPost(profile),true)
+ assert.equal(exports.isAllowedPublicPost({...profile,slug:'another-article'}),false)
+ assert.equal(exports.isAllowedPublicPost({...profile,title:profile.title+' with EOF Group'}),false)
+ assert.equal(exports.isAllowedPublicPost({...profile,body:profile.body+' Working with Experienced Office Furniture'}),false)
+ assert.equal(exports.isAllowedPublicPost({...profile,sources:[{title:'EOF Group',url:'https://example.invalid'}]}),false)
+ assert.equal(exports.hasBlockedPublicName('Experienced Office Furniture'),true)
+})

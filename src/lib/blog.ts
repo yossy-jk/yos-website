@@ -17,6 +17,7 @@ export interface BlogPost {
   body: string
   tags: string[]
   heroImage?: string   // URL or /images/... path - optional, falls back to division default
+  heroImagePosition?: 'top'
   heroImageAlt?: string
   metaTitle?: string
   metaDescription?: string

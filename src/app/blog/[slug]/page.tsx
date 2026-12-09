@@ -225,7 +225,7 @@ function renderBody(body: string, slug: string, exactCopy = false, bodyButton?: 
     const image = bodyImages?.find(image => line === `![${image.alt}](${image.src})` && image.src.startsWith('/images/blog/'))
     if (image) {
       flushAll()
-      elements.push(<figure key={key++} style={{ margin: '2rem 0' }}><Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 1024px) 100vw, 780px" style={{ width: '100%', height: 'auto', borderRadius: '0.75rem' }} /><figcaption style={{ color: '#4B5563', fontSize: '0.875rem', lineHeight: 1.6, marginTop: '0.75rem' }}>{image.caption}</figcaption></figure>)
+      elements.push(<figure key={key++} style={{ margin: '2rem 0' }}><Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 1024px) 100vw, 780px" style={{ width: '100%', maxWidth: image.width, height: 'auto', borderRadius: '0.75rem', marginInline: 'auto' }} /><figcaption style={{ color: '#4B5563', fontSize: '0.875rem', lineHeight: 1.6, marginTop: '0.75rem' }}>{image.caption}</figcaption></figure>)
       continue
     }
     if ((bodyImages?.length || bodyButtons?.length) && line.startsWith('> ')) {
@@ -364,7 +364,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           src={post.heroImage || DIVISION_HERO_IMAGES[post.division as Division]}
           alt={post.heroImageAlt || post.title}
           fill
-          className="object-cover object-center"
+          className={post.heroImagePosition === 'top' ? 'object-cover object-top' : 'object-cover object-center'}
           priority
         />}
         {/* Dark gradient overlay. heavier at bottom */}
