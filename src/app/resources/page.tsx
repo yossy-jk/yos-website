@@ -143,6 +143,7 @@ export default function ResourcesPage() {
           </FadeIn>
 
           <p className="text-charcoal" style={{ marginBottom: '32px', lineHeight: 1.8 }}>Compare the assumptions before comparing properties. <Link href="/insights/lease-costs" className="text-action-teal font-semibold underline">Read the guide to commercial lease costs</Link>.</p>
+          <p className="text-charcoal" style={{ marginBottom: '32px', lineHeight: 1.8 }}>Planning a lease decision for a not-for-profit organisation? <Link href="/not-for-profit-lease-support" className="text-action-teal font-semibold underline">Explore not-for-profit lease support in Newcastle and the Hunter</Link>, including the current programme details and application process.</p>
           <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6" style={{ marginBottom: 'clamp(5rem,10vw,10rem)' }}>
             {LEASING_TOOLS.map((tool, i) => (
               <FadeIn key={tool.title} delay={i * 60}>
