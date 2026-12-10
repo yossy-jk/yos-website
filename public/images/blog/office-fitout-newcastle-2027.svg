@@ -1,21 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#1A1A1A"/>
-  <rect x="60" y="60" width="12" height="28" fill="#00B5A5"/>
-  <g fill="#FFFFFF" font-family="Arial, sans-serif">
-    <text x="90" y="82" font-size="19" letter-spacing="3">YOUR OFFICE SPACE</text>
-    <text x="60" y="205" font-size="56" font-weight="700">Office fitout</text>
-    <text x="60" y="275" font-size="56" font-weight="700">Newcastle 2027</text>
-    <text x="60" y="335" font-size="26" fill="#E0F5F3">A planning guide for</text>
-    <text x="60" y="374" font-size="26" fill="#E0F5F3">Newcastle and Hunter businesses</text>
-    <text x="60" y="540" font-size="21">Your brief. Your budget. Your workplace.</text>
-    <text x="60" y="578" font-size="17" fill="#D1D5DB">Illustrative diagram, not an approved floor plan</text>
-  </g>
-  <g transform="translate(690 150)" stroke="#00B5A5" stroke-width="3">
-    <rect width="440" height="350" fill="#E0F5F3"/>
-    <path d="M0 140H440 M170 0V140 M300 0V140 M0 280H270" fill="none"/>
-    <g fill="#FFFFFF"><rect x="27" y="35" width="110" height="54" rx="8"/><rect x="195" y="35" width="78" height="54" rx="8"/><rect x="325" y="35" width="85" height="54" rx="8"/></g>
-    <g fill="#00796D"><rect x="34" y="177" width="75" height="35"/><rect x="137" y="177" width="75" height="35"/><rect x="240" y="177" width="75" height="35"/><rect x="343" y="177" width="63" height="35"/></g>
-    <path d="M72 217V252 M175 217V252 M278 217V252 M374 217V252" fill="none"/>
-    <text x="28" y="320" fill="#1A1A1A" stroke="none" font-family="Arial, sans-serif" font-size="22">Focus. Meet. Work together.</text>
+  <g transform="translate(180 80)" stroke="#00B5A5" stroke-width="5">
+    <rect width="840" height="470" rx="5" fill="#24413E"/>
+    <path d="M0 190H840 M300 0V190 M560 0V190 M0 370H460" fill="none"/>
+    <g fill="#30514C"><rect x="55" y="45" width="180" height="85" rx="14"/><rect x="350" y="45" width="160" height="85" rx="14"/><rect x="610" y="45" width="180" height="85" rx="14"/></g>
+    <g fill="#00796D"><rect x="60" y="240" width="120" height="50"/><rect x="260" y="240" width="120" height="50"/><rect x="460" y="240" width="120" height="50"/><rect x="660" y="240" width="120" height="50"/></g>
+    <path d="M120 304V340 M320 304V340 M520 304V340 M720 304V340" fill="none"/>
+    <g fill="#30514C"><rect x="65" y="400" width="130" height="35" rx="10"/><rect x="245" y="400" width="130" height="35" rx="10"/></g>
   </g>
 </svg>
