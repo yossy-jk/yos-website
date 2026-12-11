@@ -53,7 +53,7 @@
     "test:fireflies-redis": "node --test scripts/fireflies-queue-redis.test.mjs",
     "test:public-assistant": "node --no-warnings --experimental-strip-types --test src/lib/public-assistant.test.ts && node --test scripts/public-assistant-answer.test.mjs && node --test scripts/public-assistant-routes.test.mjs",
     "test:seo-remediation": "node --no-warnings --experimental-strip-types --test src/lib/public-email.test.ts src/lib/related-posts.test.ts",
-    "test:commercial-rent": "node --no-warnings --experimental-strip-types --test src/lib/calculators/commercial-rent.test.ts",
+    "test:commercial-rent": "node --no-warnings --experimental-strip-types --test src/lib/calculators/commercial-rent.test.ts && node --no-warnings --experimental-strip-types --test src/lib/rental-yield.test.ts",
     "test:free-space-plan": "node --no-warnings --experimental-strip-types --test src/lib/free-space-plan.test.ts",
     "test:company-record": "node --test scripts/company-record.test.mjs"
   },
