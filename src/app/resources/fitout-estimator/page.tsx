@@ -171,7 +171,7 @@ export default function FitoutEstimatorPage() {
                   Fitout Cost Estimator
                 </h1>
                 <p className="text-white/55 font-light" style={{ fontSize: '0.95rem', lineHeight: 1.85, maxWidth: '36rem' }}>
-                  Indicative planning allowances, not a quote. All figures ex GST.
+                  Indicative planning allowances, not a quote. Estimate office fitout cost from floor area, shell condition, specification and selected furniture or room allowances. The result uses this tool’s model assumptions, not live Newcastle trade quotes or a complete project budget. All figures are ex GST; confirm exclusions and project-specific pricing before committing.
                 </p>
               </>
             ) : (

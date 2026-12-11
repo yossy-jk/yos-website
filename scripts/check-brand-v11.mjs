@@ -49,7 +49,7 @@ requireText('src/app/globals.css', 'var(--font-montserrat)', 'Montserrat variabl
 forbidText('src/app/layout.tsx', 'Fraunces', 'superseded Fraunces font')
 forbidText('src/app/layout.tsx', 'Inter', 'superseded Inter font')
 requireText('src/app/page.tsx', "const primaryTagline = COMPANY_TAGLINE", 'approved primary tagline')
-requireText('src/app/page.tsx', '<h1>Workplace Solutions</h1>', 'owner-approved homepage headline')
+requireText('src/app/page.tsx', '<h1>Office fit out Newcastle.</h1>', 'proposed Newcastle fitout homepage headline for review')
 requireText('src/lib/company-record.ts', 'Your Office Space is an outsourced property team.', 'company positioning')
 requireText('src/lib/company-record.ts', 'Find It, Fit It Out, Furnish It and help it Flourish.', '25 November tagline')
 requireText('src/lib/company-record.ts', 'We partner with businesses to take the strain out of growing.', 'approved growth positioning')

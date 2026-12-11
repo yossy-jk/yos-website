@@ -18,19 +18,19 @@ import ReviewsCarousel from '@/components/ReviewsCarousel'
 import { ORGANIZATION_ID, SITE_URL } from '@/lib/site-schema'
 
 export const metadata: Metadata = withPageSeo({
-  title: 'Outsourced Property Team Newcastle | Your Office Space',
-  description: COMPANY_POSITIONING,
+  title: 'Office Fitout Newcastle | Your Office Space',
+  description: 'Newcastle-based client-side office fitout planning and project management, with furniture projects across Australia. Your outsourced property team.',
   alternates: { canonical: SITE_URL },
   openGraph: {
-    title: 'Outsourced Property Team Newcastle | Your Office Space',
-    description: COMPANY_POSITIONING,
+    title: 'Office Fitout Newcastle | Your Office Space',
+    description: 'Newcastle-based client-side office fitout planning and project management, with furniture projects across Australia. Your outsourced property team.',
     url: SITE_URL,
     images: [{ url: '/og/og-default.png', width: 1200, height: 630, alt: 'Your Office Space commercial workplace services' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Outsourced Property Team Newcastle | Your Office Space',
-    description: COMPANY_POSITIONING,
+    title: 'Office Fitout Newcastle | Your Office Space',
+    description: 'Newcastle-based client-side office fitout planning and project management, with furniture projects across Australia. Your outsourced property team.',
     images: ['/og/og-default.png'],
   },
 })
@@ -90,8 +90,8 @@ export default function Home() {
         <div className="site-container home-hero-inner">
           <FadeIn>
             <p className="home-eyebrow home-eyebrow-light">Your outsourced property team</p>
-            <h1>Workplace Solutions</h1>
-            <p className="home-hero-copy text-white/85">We partner with businesses to take the strain out of growing.</p><p className="text-white/85" style={{ marginTop: 20, lineHeight: 1.7 }}>{primaryTagline}</p>
+            <h1>Office fit out Newcastle.</h1>
+            <p className="home-hero-copy text-white/85">{COMPANY_POSITIONING} We connect workplace planning, budgets, appointed specialists and delivery as your client-side project manager.</p><p className="text-white/85" style={{ marginTop: 20, lineHeight: 1.7 }}>{primaryTagline}</p>
             <div className="home-actions"><Link href="/free-space-plan" className="home-button home-button-primary">Get a free space plan</Link><Link href="/resources/fitout-estimator" className="home-button home-button-ghost">Estimate your FitOut</Link></div><HomeServiceGuide />
           </FadeIn>
         </div>

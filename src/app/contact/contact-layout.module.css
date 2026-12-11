@@ -1,0 +1,16 @@
+.contact01 { padding-top: clamp(8rem,12vw,10rem); padding-bottom: clamp(4rem,8vw,6rem); }
+.contact02 { font-size: 0.72rem; }
+.contact03 { font-size: clamp(2.25rem,6vw,6rem); }
+.contact04 { font-size: 1rem; max-width: 36rem; line-height: 1.75; }
+.contact05 { padding: clamp(1.5rem,4vw,2.5rem); }
+.contact06 { font-size: clamp(1.75rem,3vw,2.5rem); }
+.contact12 { font-size: 0.65rem; }
+.contact13 { font-size: 1.05rem; }
+.contact14 { font-size: 0.9rem; line-height: 1.7; }
+.contact15 { padding-left: 1rem; border-left: 1px solid rgba(255,255,255,0.1); }
+.contact16 { font-size: 1rem; }
+.contact17 { font-size: 0.85rem; }
+.contact18 { margin-top: 8px; }
+.contact19 { padding-top: 1.5rem; border-top: 2px solid #00B5A5; }
+.contact20 { font-size: 0.65rem; letter-spacing: 0.2em; }
+.contact21 { font-size: 0.875rem; line-height: 1.75; }

@@ -22,17 +22,17 @@ import ServiceFaq from '@/components/ServiceFaq'
 import BlogTopicGuides from '@/components/BlogTopicGuides'
 
 export const metadata: Metadata = withPageSeo({
-  title: 'Office Furniture Newcastle | Your Office Space',
+  title: 'Office & Commercial Furniture Newcastle | YOS',
   description: 'Office furniture Newcastle and Hunter: desks, seating, storage and acoustic panels, with product selection and site-specific supply and installation coordination.',
   alternates: { canonical: 'https://www.yourofficespace.au/furniture' },
   openGraph: {
-    title: 'Office Furniture Newcastle | Your Office Space',
+    title: 'Office & Commercial Furniture Newcastle | YOS',
     description: 'Commercial furniture specified, quoted, delivered and installed around your people, space, budget and programme.',
     url: 'https://www.yourofficespace.au/furniture',
     siteName: 'Your Office Space', locale: 'en_AU', type: 'website',
     images: [{ url: '/og/og-furniture.png', width: 1200, height: 630, alt: 'Commercial office furniture supplied and installed' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Office Furniture Newcastle | Your Office Space', description: 'Furniture specified, quoted, delivered and installed for commercial workplaces.', images: ['/og/og-furniture.png'] },
+  twitter: { card: 'summary_large_image', title: 'Office & Commercial Furniture Newcastle | YOS', description: 'Furniture specified, quoted, delivered and installed for commercial workplaces.', images: ['/og/og-furniture.png'] },
 })
 
 const WRAP = 'max-w-screen-xl mx-auto'
@@ -75,6 +75,8 @@ export default function FurniturePage() {
       <FadeIn delay={160}><p className="text-white/80 leading-relaxed max-w-2xl mb-9" style={{ fontSize: 'clamp(1.05rem,2vw,1.3rem)' }}>Based in Newcastle, we specify, quote, supply and coordinate installation of office furniture for Newcastle, Lake Macquarie and Hunter workplaces, with projects supported Australia-wide. You can engage us for furniture only or as part of a wider workplace project. Ask us about acoustic wall panels, desk screens and hanging panels alongside your furniture brief.</p></FadeIn>
       <FadeIn delay={220}><div className="flex flex-col sm:flex-row gap-4"><Button href="https://www.yourofficefurniture.com.au/pages/office-furniture-newcastle-hunter" variant="primary" size="lg">Shop Newcastle office furniture</Button><Button href="/resources/furniture-quote#furniture-quote-form" variant="outline-light" size="lg">Request a furniture quote</Button></div><p className="service-next-step">Buy individual items in the store, or send a brief for help with quantities, specifications and project delivery.</p></FadeIn>
     </div></section>
+
+    <section className="bg-white" style={SEC} aria-labelledby="commercial-furniture-summary"><div className={WRAP} style={PAD}><h2 id="commercial-furniture-summary" className="text-near-black text-3xl mb-6">Office and commercial furniture, planned around your workplace</h2><p className="text-charcoal leading-relaxed max-w-3xl">From our Newcastle base, Your Office Space helps businesses plan, select and source workstations, office chairs, meeting tables, storage and workplace acoustic products. Your Office Furniture is our online store. For larger orders, we coordinate the agreed supply, delivery and installation scope through our team and contractor network across Australian capital cities and regional hubs, subject to project confirmation.</p><p className="text-charcoal leading-relaxed max-w-3xl mt-5">Bring a floor plan, quantities, retained furniture, delivery address and target date. Use the <Link href="/blog/office-furniture-installation-checklist-newcastle" className="text-dark-teal underline font-semibold">installation checklist</Link>, <Link href="/blog/commercial-furniture-supplier-guide-australia" className="text-dark-teal underline font-semibold">commercial furniture supplier guide</Link> and <Link href="/blog/office-furniture-budget-newcastle" className="text-dark-teal underline font-semibold">furniture budget guide</Link> to compare the complete project quote.</p></div></section>
 
     <nav aria-label="Furniture page sections" className="bg-warm-grey border-b border-black/10"><div className={`${WRAP} flex flex-wrap gap-x-8 gap-y-3`} style={{ ...PAD, paddingTop: 24, paddingBottom: 24 }}>{[['#furniture-shopping', 'Shop or plan'], ['#office-desks-newcastle', 'Office desks'], ['#office-chairs-newcastle', 'Office chairs'], ['#hunter-valley-furniture', 'Hunter Valley furniture'], ...(boardroomCase ? [['#furniture-boardroom-case', 'DBT boardroom case']] : []), ['#furniture-ranges', 'Furniture ranges'], ['#workplace-acoustics', 'Workplace acoustics'], ['#furniture-team', 'Your team and feedback'], ['#furniture-buying-pack', 'Buying guide and checklist'], ['#furniture-faq', 'Common questions']].map(([href, label]) => <a key={href} href={href} className="text-dark-teal font-semibold underline underline-offset-4">{label}</a>)}</div></nav>
 
