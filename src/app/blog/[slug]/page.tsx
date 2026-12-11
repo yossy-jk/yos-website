@@ -130,7 +130,11 @@ function applyInternalLinks(text: string, currentSlug: string): React.ReactNode[
 function inlineRender(text: string, slug: string, exactCopy = false): React.ReactNode[] {
   return articleInlineTokens(text).map((token, i) => {
     if (token.kind === 'bold') return <strong key={i} className={layoutStyles.article01}>{token.text}</strong>
-    if (token.kind === 'link') return <Link key={i} href={token.href} className="text-action-teal font-semibold underline underline-offset-4">{token.text}</Link>
+    if (token.kind === 'link') {
+      const download = /^\/(?!\/).*\.(?:pdf|csv|txt)(?:[?#]|$)/i.test(token.href) && /\bdownload\b/i.test(token.text)
+      if (download) return <a key={i} href={token.href} download className="text-action-teal font-semibold underline underline-offset-4">{token.text}</a>
+      return <Link key={i} href={token.href} className="text-action-teal font-semibold underline underline-offset-4">{token.text}</Link>
+    }
     return <span key={i}>{exactCopy ? token.text : applyInternalLinks(token.text, slug)}</span>
   })
 }
