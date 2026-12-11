@@ -268,6 +268,7 @@ export default function Page() {
               fitout project management, furniture and ongoing workplace care.
             </p>
             <div className="tenant-inline-links">
+              <Link href="/blog/office-lease-newcastle-2027-fewer-deals-better-leases">Planning a Newcastle office lease for 2027</Link>
               <Link href="/office-fitout">Fit It Out</Link>
               <Link href="/furniture">Furnish It</Link>
               <Link href="/cleaning">Flourish workplace care</Link>
