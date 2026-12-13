@@ -23,6 +23,7 @@ import ServiceFaq from '@/components/ServiceFaq'
 const CLEANING_REVIEWS = [...CLIENT_REVIEWS].sort((a, b) => Number(b.name === 'Sophie Collinson') - Number(a.name === 'Sophie Collinson'))
 
 const CLEANING_FAQS = [
+  { question: 'What happens after I request a cleaning quote?', answer: 'We discuss your workplace and service area, arrange a site inspection, then prepare a written proposal covering tasks, frequency, access and exclusions. The scope and commencement arrangements are agreed before cleaning starts, with monthly quality assurance for ongoing services. You can enquire with just your name and email.' },
   { question: 'How is commercial cleaning priced?', answer: 'Pricing depends on the size, use, frequency, access and agreed Scope of Works. We inspect the site before preparing a tailored proposal.' },
   { question: 'Do you use the same cleaning team every visit?', answer: 'We aim to keep the same team on each site wherever possible, supported by documented scopes, site notes and quality checks.' },
   { question: 'Where is commercial cleaning available?', answer: 'The Flourish Team provides commercial cleaning in Newcastle CBD and Lake Macquarie, with monthly quality assurance.' },
@@ -437,6 +438,21 @@ export default function CleaningPage() {
                 <p className="text-white/60 font-light leading-relaxed mb-8" style={{ fontSize: 'clamp(1rem, 1.8vw, 1.15rem)' }}>
                   We cover Newcastle CBD and Lake Macquarie. A site inspection informs the tailored proposal, with scope, service frequency and commencement arrangements confirmed for your workplace.
                 </p>
+                <div aria-labelledby="cleaning-next-steps" style={{ marginBottom: 32 }}>
+                  <h3 id="cleaning-next-steps" className="text-white text-2xl" style={{ marginBottom: 20 }}>What happens next?</h3>
+                  <ol className="list-decimal pl-5 text-white/80 leading-relaxed" style={{ display: 'grid', gap: 20 }}>
+                    <li><strong>Discuss your workplace.</strong><p>Start with your name and email. An address, approximate size, preferred frequency and access times help if you know them.</p></li>
+                    <li><strong>Inspect and define the scope.</strong><p>We confirm the service area and arrange a site inspection to understand the areas, tasks, access and any periodic work needed.</p></li>
+                    <li><strong>Review the written proposal.</strong><p>Check the scope, price, frequency and exclusions before agreeing to commence. Ongoing cleaning includes monthly quality assurance overseen by Sarah.</p></li>
+                  </ol>
+                  <p className="text-white/80 leading-relaxed" style={{ marginTop: 20 }}>Requesting a quote does not start a cleaning service. Scope, pricing and commencement arrangements are agreed first.</p>
+                </div>
+                <aside aria-labelledby="cleaning-enquiry-proof" className="bg-white rounded-2xl" style={{ padding: 24, marginBottom: 32 }}>
+                  <h3 id="cleaning-enquiry-proof" className="text-near-black text-xl" style={{ marginBottom: 16 }}>See a completed clean</h3>
+                  <Link href="/case-studies/ginger-grain-builders-clean-nelson-bay" className="text-dark-teal font-semibold underline underline-offset-4">Ginger Grain: a builders clean for Total Fitouts Newcastle</Link>
+                  <p className="text-charcoal leading-relaxed" style={{ marginTop: 16 }}>A two-day clean of approximately 150 m², coordinated around the builder’s moving programme. The builder accepted the finished clean. Extraction systems were excluded.</p>
+                  <p className="text-charcoal leading-relaxed" style={{ marginTop: 16 }}>This Nelson Bay project was for a regular builder client. Regular office and commercial cleaning remains focused on Newcastle CBD and Lake Macquarie.</p>
+                </aside>
                 <div className="flex flex-col gap-2 text-white/40 text-sm">
                   {["Newcastle CBD", "Lake Macquarie", "Consistent teams wherever possible", "Monthly QA overseen by Sarah", "Site-specific proposal after inspection"].map(s => (
                     <span key={s} className="flex items-center gap-2"><CheckIcon />{s}</span>
@@ -445,8 +461,8 @@ export default function CleaningPage() {
               </div>
               <div id="cleaning-quote-form" tabIndex={-1} aria-labelledby="cleaning-form-heading" className="bg-white rounded-2xl cleaning-enquiry-card" style={{ padding: 'clamp(1.25rem,3vw,2.5rem)', scrollMarginTop: '6rem' }}>
                 <h3 id="cleaning-form-heading" className="text-near-black font-bold text-xl" style={{ marginBottom: '1rem' }}>Request a cleaning quote.</h3>
-                <p className="text-charcoal leading-relaxed" style={{ marginBottom: '1.5rem' }}>Leave your details and tell us what needs cleaning. We will confirm the site requirements and arrange the next step.</p>
-                <ContactForm initialService="Cleaning" fixedService submitLabel="Request a cleaning quote" messagePlaceholder="Office address, approximate size, preferred cleaning frequency and access times..." />
+                <p className="text-charcoal leading-relaxed" style={{ marginBottom: '1.5rem' }}>Start with your name and email. Workplace details, phone number and timing are optional for this first enquiry. We will help clarify the scope with you.</p>
+                <ContactForm initialService="Cleaning" entryPage="/cleaning" fixedService submitLabel="Request a cleaning quote" messagePlaceholder="If known: suburb, approximate size, preferred frequency, access times and whether this is an ongoing or one-off clean..." />
               </div>
             </div>
           </div>

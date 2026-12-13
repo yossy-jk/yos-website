@@ -1,3 +1,4 @@
+import ServiceEnquiry from '@/components/ServiceEnquiry'
 import WorkplaceGuides from '@/components/WorkplaceGuides'
 import { TENANT_INTRO_TRANSCRIPT } from '@/lib/tenant-intro'
 import PlanningResources from '@/components/PlanningResources'
@@ -19,6 +20,7 @@ export const metadata = tenantMetadata(
   "/tenant-rep",
 );
 const faqs = [
+  { question: "Can I ask a question before completing a Lease Health Check?", answer: "Yes. The tenant representation enquiry form needs only your name and email. Lease dates, location, business details and questions are optional. We will discuss your situation and the appropriate next step. A Lease Health Check is a separate, more detailed request. Your solicitor provides legal advice, and any YOS engagement, scope and fees are agreed separately." },
   {
     question: "What does a tenant representative do?",
     answer:
@@ -127,6 +129,7 @@ export default function Page() {
           <div className="tenant-actions">
             <TenantCta />
             <Link href="#packages">See packages and fees</Link>
+            <Link href="#tenant-enquiry">Ask a leasing question</Link>
           </div>
           <p className="tenant-small">
             Start with a conversation about your lease, dates and next decision.
@@ -470,8 +473,7 @@ export default function Page() {
             <p className="tenant-eyebrow">Your first step</p>
             <h2>Start with a free Lease Health Check.</h2>
             <p>
-              Tell us about your business, your lease and the decision ahead.
-              You do not need to know every answer.
+              Ready to review your lease position? Complete the detailed Health Check request below. Dates and figures can be added if known, and uploading a lease is optional.
             </p>
             <ul className="tenant-checklist">
               <li>Key lease dates and option questions.</li>
@@ -500,6 +502,13 @@ export default function Page() {
           <Link href="/case-studies/recovery-station-east-maitland-tenant-representation">Read Recovery Station’s story →</Link>
         </div>
       </section>
+      <ServiceEnquiry id="tenant-enquiry" service="Leasing" submitLabel="Send my leasing question →" entryPage="/tenant-rep" title="Ask a tenant representation question." description="Not ready for a detailed Lease Health Check? Start a conversation about renewal, relocation or your next commercial tenancy in NSW. You do not need a shortlist or lease document to enquire." prompts={['Your current or preferred suburb and whether you want to renew, relocate or explore options.', 'Lease expiry and option notice dates, if known.', 'Your space needs and the question you want help with.']} placeholder="What would you like to discuss? Add a location, lease date or business priority if you know it." nextSteps={[
+        { title: 'Tell us the decision ahead.', description: 'Start with your name and email. Lease dates, business details and property requirements are optional for this first conversation.' },
+        { title: 'Discuss your options.', description: 'We clarify the business priorities and information needed, and whether a Lease Health Check or tenant representation may be appropriate. Your solicitor advises on legal terms.' },
+        { title: 'Review any proposed engagement.', description: 'Any further YOS work is scoped separately, with fees and responsibilities explained before you choose to proceed. No agency agreement is signed online.' },
+      ]} evidence={[
+        { title: 'Recovery Station: a clinical tenancy in East Maitland', href: '/case-studies/recovery-station-east-maitland-tenant-representation', description: 'Engaged in March 2026 after six months of searching, YOS assessed five potential properties and helped negotiate a split tenancy, a rent-free period and agreed landlord works. The lease was signed in August. Recovery Station completed the final lease review.' },
+      ]} />
       <section className="tenant-section">
         <div className="tenant-wrap tenant-inline-links">
           <Link href="/tenant-rep/newcastle">
