@@ -1091,3 +1091,6 @@ main [id] { scroll-margin-top: 6rem; }
 .yos-assistant-permission input { flex-shrink:0; width:1.2rem; height:1.2rem; margin-top:.25rem; accent-color:#00796D; }
 .yos-assistant-receipt { padding:1rem; background:#FFFFFF; border-radius:.4rem; overflow-wrap:anywhere; }
 @media(max-width:480px) { .yos-assistant-dialog { width:calc(100vw - 1rem); max-height:calc(100dvh - 1rem); } .yos-assistant-body,.yos-assistant-header { padding:1rem; } .yos-assistant-handoff { padding:.85rem; } .yos-assistant-launch { font-size:.9rem; bottom:calc(.75rem + env(safe-area-inset-bottom)); right:.75rem; } }
+
+.home-relationship-name { display:flex; align-items:center; justify-content:center; min-height:7rem; height:100%; padding:1rem; text-align:center; font-size:1rem; font-weight:600; line-height:1.4; color:#1a1a1a; overflow-wrap:anywhere; }
+@media (max-width: 640px) { .home-relationship-name { min-height:5.5rem; padding:.65rem; font-size:.8rem; } }

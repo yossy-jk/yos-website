@@ -63,11 +63,16 @@ const services = [
   { label: 'Flourish It', title: 'Commercial Cleaning', copy: 'The Flourish Team: cleaning and after-move-in services.', href: '/cleaning', image: '/images/furniture/space-liverpool-b.jpg' },
 ]
 
-const clientLogos = [
+const relationships: { name: string; src?: string; dark?: boolean }[] = [
   { name: 'Recovery Station', src: '/images/relationships/recovery-station.jpg' },
   { name: 'Dynamic Business Technologies', src: '/client-logos/dynamic-business-technologies.jpg' },
   { name: 'Jirsch Sutherland', src: '/client-logos/jirsch-sutherland.jpg' },
   { name: 'Total Fitouts', src: '/client-logos/total-fitouts.webp', dark: true },
+  { name: 'Skelcon' },
+  { name: 'Insight Building Services' },
+  { name: 'Air Master Australia' },
+  { name: 'Novocastrian Bathroom Solutions' },
+  { name: 'OzChild' },
 ]
 
 const showcases = [
@@ -112,7 +117,7 @@ export default function Home() {
 
       <section className="home-capability"><div className="site-container home-capability-inner"><div><p className="home-eyebrow">See how we work</p><h2>Review our capability before we talk.</h2><p>Our services, approach and the sectors we support, in one concise document.</p></div><CapabilityDownload label="Download capability statement" variant="primary" /></div></section>
 
-      <section className="home-proof" aria-labelledby="proof-heading"><div className="site-container"><FadeIn><div className="home-section-intro home-section-intro-left"><p className="home-eyebrow">Real relationships</p><h2 id="proof-heading">Client projects.</h2></div></FadeIn><div className="home-logo-grid">{clientLogos.map(logo => <div key={logo.name} className={`home-logo-card ${'dark' in logo && logo.dark ? 'home-logo-card-dark' : ''}`}><Image src={logo.src} alt={`${logo.name} logo`} fill className="object-contain" sizes="180px" /></div>)}</div></div></section>
+      <section className="home-proof" aria-labelledby="proof-heading"><div className="site-container"><FadeIn><div className="home-section-intro home-section-intro-left"><p className="home-eyebrow">Real relationships</p><h2 id="proof-heading">Businesses we work with.</h2></div></FadeIn><div className="home-logo-grid">{relationships.map(relationship => <div key={relationship.name} className={`home-logo-card ${relationship.dark ? 'home-logo-card-dark' : ''}`}>{relationship.src ? <Image src={relationship.src} alt={`${relationship.name} logo`} fill className="object-contain" sizes="180px" /> : <span className="home-relationship-name">{relationship.name}</span>}</div>)}</div></div></section>
 
       <CompanyPurpose compact introduction="An outsourced property team, from the premises decision to after-move-in care." />
 
