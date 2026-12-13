@@ -68,11 +68,11 @@ const relationships: { name: string; src?: string; dark?: boolean }[] = [
   { name: 'Dynamic Business Technologies', src: '/client-logos/dynamic-business-technologies.jpg' },
   { name: 'Jirsch Sutherland', src: '/client-logos/jirsch-sutherland.jpg' },
   { name: 'Total Fitouts', src: '/client-logos/total-fitouts.webp', dark: true },
-  { name: 'Skelcon' },
-  { name: 'Insight Building Services' },
-  { name: 'Air Master Australia' },
-  { name: 'Novocastrian Bathroom Solutions' },
-  { name: 'OzChild' },
+  { name: 'Skelcon', src: '/images/relationships/skelcon.svg', dark: true },
+  { name: 'Insight Building Services', src: '/images/relationships/insight-building-services.png', dark: true },
+  { name: 'Air Master Australia', src: '/images/relationships/airmaster-australia.png', dark: true },
+  { name: 'Novocastrian Bathroom Solutions', src: '/images/relationships/novocastrian-bathroom-solutions.png' },
+  { name: 'OzChild', src: '/images/relationships/ozchild.png' },
 ]
 
 const showcases = [
