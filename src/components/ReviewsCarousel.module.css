@@ -36,3 +36,8 @@
 @media (min-width: 640px) {
   .dots { grid-template-columns: repeat(8, 44px); }
 }
+
+.source { display:inline-flex; align-items:center; min-height:44px; margin-top:16px; color:#00796D; font-size:.9rem; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+.rotation { display:flex; justify-content:center; margin-top:12px; }
+.rotation button { min-height:44px; padding:8px 12px; border:1px solid #00796D; border-radius:8px; background:white; color:#00594F; font:inherit; cursor:pointer; }
+.rotation button:focus-visible { outline:2px solid #00796D; outline-offset:3px; }

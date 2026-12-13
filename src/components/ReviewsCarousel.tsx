@@ -9,12 +9,13 @@ type Review = { quote: string; name: string; organisation: string; logo?: string
 export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [rotationStopped, setRotationStopped] = useState(false)
 
   useEffect(() => {
-    if (paused || reviews.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (paused || rotationStopped || reviews.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const timer = window.setInterval(() => setActive(index => (index + 1) % reviews.length), 7000)
     return () => window.clearInterval(timer)
-  }, [paused, reviews.length])
+  }, [paused, rotationStopped, reviews.length])
 
   const review = reviews[active]
   if (!review) return null
@@ -30,12 +31,14 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
           <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}><strong className="block text-lg text-near-black">{review.name}</strong><span className="mt-1 block text-charcoal">{review.organisation}</span></span>
           {review.logo && <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '168px', maxWidth: '100%', minHeight: '72px', padding: '12px', borderRadius: '12px', background: review.logoBackground === 'dark' ? '#1a1a1a' : '#ffffff' }}><Image src={review.logo} alt={`${review.organisation} logo`} width={150} height={54} style={{ width: '144px', maxWidth: '100%', height: 'auto', maxHeight: '48px', objectFit: 'contain' }} /></span>}
         </figcaption>
+        {review.source && <a href={review.source} target="_blank" rel="noopener noreferrer" className={styles.source}>Read the original Google review<span className="sr-only"> (opens in a new tab)</span></a>}
       </figure>
       <div className={styles.controls}>
         <button type="button" onClick={() => setActive(index => (index - 1 + reviews.length) % reviews.length)} className="min-h-12 min-w-12 justify-center rounded-full border border-near-black text-xl text-near-black hover:bg-near-black hover:text-white" aria-label="Previous review">←</button>
         <span className="text-sm text-charcoal" aria-live="polite">{active + 1} / {reviews.length}</span>
         <button type="button" onClick={() => setActive(index => (index + 1) % reviews.length)} className="min-h-12 min-w-12 justify-center rounded-full border border-near-black text-xl text-near-black hover:bg-near-black hover:text-white" aria-label="Next review">→</button>
       </div>
+      {reviews.length > 1 && <div className={styles.rotation}><button type="button" onClick={() => setRotationStopped(value => !value)} aria-pressed={rotationStopped}>{rotationStopped ? 'Resume automatic reviews' : 'Pause automatic reviews'}</button></div>}
       <div className={styles.dots} aria-label="Choose a review">
         {reviews.map((item, index) => <button key={item.name} type="button" onClick={() => setActive(index)} className={styles.dotButton} aria-label={`Show review from ${item.name}`} aria-pressed={active === index}><span className={styles.dot} style={{ background: active === index ? '#007f73' : '#767676' }} /></button>)}
       </div>

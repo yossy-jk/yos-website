@@ -68,11 +68,11 @@ const relationships: { name: string; src?: string; dark?: boolean }[] = [
   { name: 'Dynamic Business Technologies', src: '/client-logos/dynamic-business-technologies.jpg' },
   { name: 'Jirsch Sutherland', src: '/client-logos/jirsch-sutherland.jpg' },
   { name: 'Total Fitouts', src: '/client-logos/total-fitouts.webp', dark: true },
-  { name: 'Skelcon' },
-  { name: 'Insight Building Services' },
-  { name: 'Air Master Australia' },
-  { name: 'Novocastrian Bathroom Solutions' },
-  { name: 'OzChild' },
+  { name: 'Skelcon', src: '/images/relationships/skelcon.svg', dark: true },
+  { name: 'Insight Building Services', src: '/images/relationships/insight-building-services.png', dark: true },
+  { name: 'Air Master Australia', src: '/images/relationships/airmaster-australia.png', dark: true },
+  { name: 'Novocastrian Bathroom Solutions', src: '/images/relationships/novocastrian-bathroom-solutions.png' },
+  { name: 'OzChild', src: '/images/relationships/ozchild.png' },
 ]
 
 const showcases = [
@@ -95,7 +95,7 @@ export default function Home() {
         <div className="site-container home-hero-inner">
           <FadeIn>
             <p className="home-eyebrow home-eyebrow-light">Your outsourced property team</p>
-            <h1>Office fit out Newcastle.</h1>
+            <h1>Workplace Solutions</h1>
             <p className="home-hero-copy text-white/85">{COMPANY_POSITIONING} We connect workplace planning, budgets, appointed specialists and delivery as your client-side project manager.</p><p className="text-white/85" style={{ marginTop: 20, lineHeight: 1.7 }}>{primaryTagline}</p>
             <div className="home-actions"><Link href="/free-space-plan" className="home-button home-button-primary">Get a free space plan</Link><Link href="/resources/fitout-estimator" className="home-button home-button-ghost">Estimate your FitOut</Link></div><HomeServiceGuide />
           </FadeIn>
