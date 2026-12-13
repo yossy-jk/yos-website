@@ -331,10 +331,11 @@ body {
 .home-service-choice-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
 .home-service-choice-heading h2 { color: #1A1A1A; font-size: clamp(1.75rem,3vw,2.6rem); line-height: 1.1; }
 .home-service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; margin-top: 1.5rem; }
-.home-service-card { position: relative; display: block !important; min-height: 12rem !important; overflow: hidden; border: 1px solid rgba(26,26,26,.12); border-radius: 1rem; color: #1A1A1A; text-decoration: none; background: #F5F5F5; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.home-service-grid > div { display: flex; }
+.home-service-card { width: 100%; position: relative; display: block !important; min-height: 12rem !important; overflow: hidden; border: 1px solid rgba(26,26,26,.12); border-radius: 1rem; color: #1A1A1A; text-decoration: none; background: #F5F5F5; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
 .home-service-card:hover { transform: translateY(-4px); border-color: #00796D; box-shadow: 0 14px 30px rgba(26,26,26,.1); }
 .home-service-number { position: absolute; top: 1rem; left: 1rem; color: #00796D; font-size: .72rem; font-weight: 700; }
-.home-service-content { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.25rem; }
+.home-service-content { position: relative; z-index: 2; display: flex; min-height: inherit; flex-direction: column; justify-content: flex-start; padding: 3.25rem 1.25rem 1.25rem; }
 .home-service-label { color: #00796D; font-size: .7rem; line-height: 1.2; font-weight: 700; letter-spacing: .12em; text-transform: uppercase !important; }
 .home-service-content strong { margin-top: .3rem; font-size: 1.05rem; line-height: 1.2; }
 .home-service-content > span:not(.home-service-label):not(.home-card-arrow) { margin-top: .3rem; font-size: .82rem; line-height: 1.4; color: #555; }
@@ -352,12 +353,13 @@ body {
 .home-section-intro { max-width: 48rem; margin-inline: auto; text-align: center; }
 .home-section-intro-left { margin-inline: 0; text-align: left; }
 .home-section-intro h2, .home-budget h2, .home-estimator h2, .home-final h2 { margin-top: .75rem; color: #1A1A1A; font-size: clamp(2rem, 3.6vw, 3.5rem); line-height: 1.08; }
-.home-logo-grid { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: .75rem; margin-top: 2.5rem; }
+.home-logo-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .75rem; margin-top: 2.5rem; }
 .home-logo-card { position: relative; min-height: 7rem; border: 1px solid rgba(26,26,26,.1); border-radius: 1rem; background: #fff; }
 .home-logo-card { transition: transform .2s ease, box-shadow .2s ease; }
 .home-logo-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(26,26,26,.1); }
 .home-logo-card-dark { background: #1a1a1a; }
 .home-logo-card img { padding: 1.4rem !important; }
+@media (max-width: 374px) { .home-proof .home-logo-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 .home-journey-list { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: clamp(1rem,2vw,2rem); margin-top: 3rem; list-style: none; }
 .home-journey-list::before { content: ''; position: absolute; left: 12%; right: 12%; top: 50%; height: 2px; background: #00B5A5; opacity: .35; }
 .home-journey-list li { position: relative; z-index: 1; display: flex; min-height: 14rem; aspect-ratio: 1; flex-direction: column; justify-content: center; padding: clamp(1.25rem,2vw,2rem); border: 1px solid rgba(26,26,26,.1); border-radius: 50%; background: #fff; text-align: center; }
@@ -451,9 +453,9 @@ body {
   .home-service-choice-heading { align-items: start; flex-direction: column; gap: .4rem; }
   .home-service-grid { grid-template-columns: 1fr 1fr; gap: .65rem; margin-top: 1.5rem; }
   .home-service-card { min-height: 10.5rem !important; }
-  .home-service-content { padding: .8rem; }
-  .home-service-content strong { max-width: 9ch; font-size: .92rem; }
-  .home-service-content > span:not(.home-service-label):not(.home-card-arrow) { display: block; font-size: .75rem; }
+  .home-service-content { padding: 2.8rem .8rem .9rem; }
+  .home-service-content strong { max-width: none; font-size: 1rem; }
+  .home-service-content > span:not(.home-service-label):not(.home-card-arrow) { display: block; font-size: .82rem; }
   .home-card-arrow { right: .75rem; top: .65rem; }
   .home-capability { padding-block: 2rem; }
   .home-capability-inner, .home-estimator-inner { grid-template-columns: 1fr; gap: 1.25rem; }

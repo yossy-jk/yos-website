@@ -53,6 +53,7 @@ try {
         try {
           const response = await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle2', timeout: 30_000 })
           if (!response || response.status() >= 400) throw new Error(`HTTP ${response?.status() ?? 'unknown'}`)
+          await page.evaluate(() => document.fonts.ready)
           const result = await page.evaluate(() => ({
             viewport: window.innerWidth,
             layoutViewport: document.documentElement.clientWidth,
@@ -66,6 +67,13 @@ try {
               const rect = element.getBoundingClientRect()
               return rect.width > 0 && (rect.left < -1 || rect.right > document.documentElement.clientWidth + 1)
             }).slice(0, 10).map(element => `${element.tagName.toLowerCase()}.${String(element.className).split(' ').slice(0, 2).join('.')}`),
+            overlappingServiceCards: [...document.querySelectorAll('.home-service-card')].filter(card => {
+              const bounds = card.getBoundingClientRect()
+              const number = card.querySelector('.home-service-number')?.getBoundingClientRect()
+              const label = card.querySelector('.home-service-label')?.getBoundingClientRect()
+              const copy = card.querySelector('.home-service-content')?.getBoundingClientRect()
+              return number && label && copy && (label.top < number.bottom || copy.bottom > bounds.bottom + 1 || label.top < bounds.top)
+            }).map(card => card.textContent.trim().slice(0, 40)),
             homeServiceColumns: (() => {
               const grid = document.querySelector('.home-service-grid')
               return grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length : null
@@ -78,8 +86,8 @@ try {
           const reservedScrollbarGutter = Math.max(0, result.viewport - result.layoutViewport)
           const overflow = Math.max(0, result.pageWidth - result.viewport - reservedScrollbarGutter)
           const mobileServiceFailure = route === '/' && width <= 390 && result.homeServiceColumns !== 2
-          if (overflow > headlessScrollbarTolerance || result.h1Count !== 1 || !result.logoLoaded || result.top !== 0 || result.brokenImages.length || result.clippedElements.length || mobileServiceFailure) {
-            failures.push(`${route} @ ${width}px: overflow=${overflow}px, h1=${result.h1Count}, logo=${result.logoLoaded}, scrollY=${result.top}, brokenImages=${result.brokenImages.length}, clipped=${result.clippedElements.join('|') || 'none'}, serviceColumns=${result.homeServiceColumns ?? 'n/a'}`)
+          if (overflow > headlessScrollbarTolerance || result.h1Count !== 1 || !result.logoLoaded || result.top !== 0 || result.brokenImages.length || result.clippedElements.length || result.overlappingServiceCards.length || mobileServiceFailure) {
+            failures.push(`${route} @ ${width}px: overflow=${overflow}px, h1=${result.h1Count}, logo=${result.logoLoaded}, scrollY=${result.top}, brokenImages=${result.brokenImages.length}, clipped=${result.clippedElements.join('|') || 'none'}, serviceColumns=${result.homeServiceColumns ?? 'n/a'}, overlappingServices=${result.overlappingServiceCards.join('|') || 'none'}`)
           } else {
             console.log(`PASS ${route} @ ${width}px`)
           }
