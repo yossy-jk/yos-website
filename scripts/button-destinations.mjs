@@ -50,7 +50,7 @@ try{
   ['/','/contact#contact-enquiry'],['/','/cleaning#cleaning-quote-form'],['/about','/contact#contact-enquiry'],['/resources','/contact#contact-enquiry'],['/tenant-rep/newcastle','/lease-health-check'],
   ...['land-tax-calculator','lease-vs-buy','rental-yield-calculator','stamp-duty-calculator'].map(slug=>['/resources/'+slug,'/contact?service=buying#contact-enquiry']),['/resources/office-size-calculator','/contact?service=leasing#contact-enquiry'],['/tenant-rep','/lease-health-check'],
   ['/buyers-agency','#buyer-enquiry'],['/office-fitout','#fitout-enquiry'],
-  ['/furniture','/contact?service=furniture#contact-enquiry'],['/furniture','/resources/furniture-quote#furniture-quote-form'],
+  ['/furniture','#furniture-enquiry'],
   ['/tools/space-planner','/contact?service=furniture#contact-enquiry'],['/newcastle-commercial-property','/contact#contact-enquiry'],
  ].map(([route,href])=>({route,href})))
  for(const width of [390,1440]) {
@@ -98,6 +98,10 @@ try{
    if(expected.pathname==='/contact') {
     assert.ok(detail.nameTop>64&&detail.nameTop<900,`Contact field must be visible: ${route}/${width}`)
     if(expected.searchParams.has('service'))assert.equal(detail.service,services[expected.searchParams.get('service')])
+   }
+   if(route==='/furniture'&&href==='#furniture-enquiry') {
+    assert.equal(detail.service,'Furniture','On-page furniture enquiry retains service attribution')
+    assert.ok(await page.$('#furniture-enquiry #contact-name'),'On-page furniture form is available')
    }
    interactions.push({route,href,width,...detail})
   }
