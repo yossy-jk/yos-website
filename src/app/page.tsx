@@ -95,7 +95,7 @@ export default function Home() {
         <div className="site-container home-hero-inner">
           <FadeIn>
             <p className="home-eyebrow home-eyebrow-light">Your outsourced property team</p>
-            <h1>Office fit out Newcastle.</h1>
+            <h1>Workplace Solutions</h1>
             <p className="home-hero-copy text-white/85">{COMPANY_POSITIONING} We connect workplace planning, budgets, appointed specialists and delivery as your client-side project manager.</p><p className="text-white/85" style={{ marginTop: 20, lineHeight: 1.7 }}>{primaryTagline}</p>
             <div className="home-actions"><Link href="/free-space-plan" className="home-button home-button-primary">Get a free space plan</Link><Link href="/resources/fitout-estimator" className="home-button home-button-ghost">Estimate your FitOut</Link></div><HomeServiceGuide />
           </FadeIn>
