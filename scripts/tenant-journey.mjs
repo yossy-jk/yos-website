@@ -124,8 +124,7 @@ try {
     assert.ok(await p.$('[data-tenant-deferred="health"] input'), "Health Check is present before scrolling");
     await p.$eval('[data-tenant-deferred="time"]', (e) => e.scrollIntoView({ block: "center" }));
     await p.waitForSelector("#hourly-true");
-    await p.click("#hourly-true", { clickCount: 3 });
-    await p.type("#hourly-true", "200");
+    await p.locator("#hourly-true").fill("200");
     await p.click('[data-tenant-deferred="time"] form button[type=submit]');
     await p.waitForSelector('[data-tenant-deferred="time"] .tenant-result-main');
     assert.equal(await p.$eval('[data-tenant-deferred="time"] .tenant-result-main', e => e.textContent), "$12,000");
@@ -147,8 +146,7 @@ try {
     await p.$eval("#hourly-false", (e) =>
       e.scrollIntoView({ block: "center" }),
     );
-    await p.click("#hourly-false", { clickCount: 3 });
-    await p.type("#hourly-false", "200");
+    await p.locator("#hourly-false").fill("200");
     await p.click("form button[type=submit]");
     await p.waitForSelector(".tenant-result-main");
     assert.equal(
