@@ -1,0 +1,52 @@
+// Only audited public routes without an existing visible breadcrumb trail.
+// Keep this list aligned with new sitemap routes; never derive links from private tokens or query data.
+export const FOOTER_BREADCRUMB_LABELS: Record<string, string> = {
+  "/free-space-plan": "Free Space Plan Newcastle",
+  "/designer-furniture": "Custom Powder Coated Furniture Frames for Designers",
+  "/tenant-rep/packages": "Tenant Representation Packages & Fees",
+  "/tenant-rep/guarantee": "Tenant Representation Return Guarantee",
+  "/lease-health-check": "Free Lease Health Check Newcastle & NSW",
+  "/tools/lease-cost-calculator": "Commercial Lease Cost Calculator Newcastle",
+  "/tools/time-cost-calculator": "Office Search Time Cost Calculator Newcastle",
+  "/tools/critical-dates": "Commercial Lease Dates Checker & Calendar",
+  "/lease-checklist": "Newcastle Tenant Lease Checklist",
+  "/refer": "Refer a Business to Your Office Space",
+  "/insights/lease-costs": "Understand Your Commercial Lease Costs",
+  "/videos": "Workplace Planning Video Guides",
+  "/videos/office-fitout-quote-comparison-newcastle": "Five checks before accepting an office fitout quote",
+  "/videos/commercial-lease-renewal": "Your lease expiry may not be your action date",
+  "/videos/office-fitout-project-management": "Who owns the next fitout decision?",
+  "/videos/office-make-good-planning": "Clarify the make-good scope before comparing prices",
+  "/videos/commercial-office-cleaning-newcastle": "Commercial & Office Cleaning Newcastle",
+  "/catalogues/furniture": "Furniture Catalogue 2026",
+  "/catalogues/acoustics": "Acoustics Catalogue 2026",
+  "/cleaning/work-with-us": "Commission Sales Partners",
+  "/cleaning/work-with-us/cleaning": "Join the Cleaning Team",
+  "/about/work-with-yos": "Work or Partner with YOS",
+  "/about": "About Our Outsourced Property Team Newcastle",
+  "/contact": "Contact Your Office Space",
+  "/privacy": "Privacy Policy",
+  "/terms": "Terms & Conditions",
+  "/market-snapshot": "Newcastle Office Market Snapshot, May 2026",
+  "/newcastle-commercial-property": "Newcastle Commercial Property Guides",
+  "/not-for-profit-lease-support": "Free Lease Support for Not-for-Profits",
+  "/resources": "Resources & Insights",
+  "/resources/rental-yield-calculator": "Commercial Rental Yield Calculator",
+  "/resources/cap-rate-calculator": "Cap Rate Calculator for Commercial Property",
+  "/resources/commercial-rent-calculator": "Commercial Rent & Lease Cost Calculator",
+  "/resources/lease-review": "Commercial Lease Risk Checker",
+  "/resources/fitout-estimator": "Office Fitout Cost Estimator",
+  "/resources/lease-comparison": "Compare Commercial Leases Side by Side",
+  "/resources/office-size-calculator": "Office Size Calculator Australia",
+  "/resources/workspace-builder": "Workspace Builder",
+  "/resources/furniture-quote": "Furniture & Fitout Quote",
+  "/resources/relocate-quiz": "Should I Relocate My Office?",
+  "/resources/health-check": "Commercial Property Health Check",
+  "/blog": "Blog",
+  "/case-studies": "Case Studies",
+  "/tools/space-planner": "Space Planner"
+}
+export function footerBreadcrumbs(pathname: string | null) {
+  if (!pathname || !Object.hasOwn(FOOTER_BREADCRUMB_LABELS, pathname)) return []
+  return [{ name: 'Home', path: '/' }, { name: FOOTER_BREADCRUMB_LABELS[pathname], path: pathname }]
+}

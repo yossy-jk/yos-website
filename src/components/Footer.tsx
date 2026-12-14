@@ -1,3 +1,5 @@
+import FooterBreadcrumbs from '@/components/FooterBreadcrumbs'
+import { COMPANY_FACTS } from '@/lib/company-facts'
 import { COMPANY_POSITIONING, COMPANY_TAGLINE } from '@/lib/company-record'
 import PublicEmailLink from '@/components/PublicEmailLink'
 import PrivacySettingsButton from '@/components/PrivacySettingsButton'
@@ -13,6 +15,7 @@ export default function Footer() {
         className="max-w-[1440px] mx-auto"
         style={{ paddingLeft: 'clamp(1.25rem,3vw,2rem)', paddingRight: 'clamp(1.25rem,3vw,2rem)' }}
       >
+        <FooterBreadcrumbs />
         {/* Top grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.45fr_1fr_0.85fr_1fr] gap-10 sm:gap-x-12 lg:gap-x-16 mb-14 md:mb-16">
 
@@ -52,6 +55,7 @@ export default function Footer() {
             <div className="flex flex-col gap-3">
               {[
                 { label: 'About', href: '/about' },
+                { label: 'Business facts', href: '/about/facts' },
                 { label: 'Work or Partner with YOS', href: '/about/work-with-yos' },
                 { label: 'Resources', href: '/resources' },
                 { label: 'Free space plan', href: '/free-space-plan' },
@@ -79,8 +83,9 @@ export default function Footer() {
                 style={{ fontSize: '0.875rem' }}>
                 {CONTACT.phone}
               </a>
+              <a href="https://www.google.com/maps/place/Your+Office+Space/data=!4m2!3m1!1s0x0:0x5d31a90a92535385" target="_blank" rel="noopener noreferrer" className="text-white/80 underline text-sm">View our Google business listing<span className="sr-only"> (opens in a new tab)</span></a>
               <p className="text-white/55 font-light" style={{ fontSize: '0.78rem', lineHeight: 1.8 }}>
-                Based in Newcastle<br />Working Australia-wide
+                Based in Newcastle<br />{COMPANY_FACTS.address}<br />Visits by appointment.<br />Fitout and furniture projects Australia-wide, subject to project confirmation.<br />Regular cleaning: Newcastle CBD and Lake Macquarie.
               </p>
             </div>
           </div>
@@ -91,7 +96,7 @@ export default function Footer() {
           style={{ borderTop: '1px solid rgba(255,255,255,0.07)', paddingTop: '2rem' }}>
           <div className="flex flex-col gap-1">
             <p className="text-white/55 font-light" style={{ fontSize: '0.78rem' }}>
-              © {new Date().getFullYear()} Your Office Space Pty Ltd. All rights reserved.
+              © {new Date().getFullYear()} {COMPANY_FACTS.legalName}. All rights reserved.<br />ABN {COMPANY_FACTS.abn}. Established {COMPANY_FACTS.founded}.
             </p>
             <p className="text-white/55 font-light" style={{ fontSize: '0.72rem' }}>
               Tenant representation is delivered in NSW by Joseph Kelley, Class 2 licensed real estate agent No. 20565455.

@@ -1,3 +1,5 @@
+import FeeDisclosure from '@/components/FeeDisclosure'
+import ServiceOpening from '@/components/ServiceOpening'
 import Link from 'next/link'
 import { CLIENT_REVIEWS } from '@/lib/client-reviews'
 import ServiceEnquiry from '@/components/ServiceEnquiry'
@@ -64,7 +66,7 @@ export default function OfficeFitoutPage() {
     <section className="hero-static relative min-h-[82vh] flex items-center overflow-hidden"><Image src="/images/furniture/space-cogc-wide.jpg" alt="Illustrative commercial workplace with meeting and work areas" fill preload sizes="100vw" className="object-cover" /><div className="absolute inset-0 bg-near-black/75" /><div className={`relative z-10 ${WRAP}`} style={{ ...PAD, ...SEC, paddingTop: 'clamp(8rem,12vw,11rem)' }}>
       <ContentBreadcrumbs title="Office fit out" path="/office-fitout" /><FadeIn><SectionLabel>Commercial FitOut &amp; project management</SectionLabel></FadeIn>
       <FadeIn delay={80}><h1 className="text-white leading-[0.98] mt-3 mb-7 max-w-4xl" style={{ fontSize: 'clamp(2.5rem,6vw,6rem)' }}>Commercial office fitouts. Managed on your behalf.</h1></FadeIn>
-      <FadeIn delay={160}><p className="text-white/80 leading-relaxed max-w-2xl mb-9" style={{ fontSize: 'clamp(1.05rem,2vw,1.3rem)' }}>We act as your client-side project manager, connecting the brief, budget, design team, licensed contractors, programme and handover so you stay informed without becoming the project manager.</p></FadeIn>
+      <FadeIn delay={160}><div className="text-white"><ServiceOpening>YOS provides client-side office fitout project management for businesses in Newcastle and across Australia, subject to project confirmation. We coordinate the brief, budget, appointed specialists and delivery; licensed contractors carry out construction. Our scope and fees are agreed for the project, and the Fit Out Estimator is an indicative planning tool, not a quote.</ServiceOpening></div></FadeIn>
       <FadeIn delay={220}><div className="flex flex-col sm:flex-row gap-4"><Button href="#fitout-enquiry" variant="primary" size="lg">Discuss your FitOut project</Button><Button href="/resources/fitout-estimator" variant="outline-light" size="lg">Explore an indicative budget</Button></div><p className="service-next-step">Start with your location, timing and workplace priorities. We will review the brief and confirm what information is needed next.</p></FadeIn>
     </div></section>
     <nav aria-label="FitOut page sections" className="bg-warm-grey border-b border-black/10"><div className={`${WRAP} flex flex-wrap gap-x-8 gap-y-3`} style={{ ...PAD, paddingTop: 24, paddingBottom: 24 }}>{[['#fitout-delivery-options', 'Compare delivery approaches'], ['#newcastle-planning-pack', 'Guides by project stage'], ['#fitout-process', 'Project stages'], ['#fitout-responsibilities', 'Who does what'], ['#fitout-team', 'Team and client experience']].map(([href, label]) => <a key={href} href={href} className="text-dark-teal font-semibold underline underline-offset-4">{label}</a>)}</div></nav>
@@ -127,5 +129,6 @@ export default function OfficeFitoutPage() {
     ]} evidence={[
       { title: 'DBT boardroom refurbishment, Warners Bay', href: '/case-studies/dbt-boardroom-refresh', description: 'The confirmed 2025 project covered a table, chairs and joinery. Read the scope and client feedback as an example of a defined refurbishment, rather than a claim of a complete construction fitout.' },
     ]} />
+<FeeDisclosure />
       </main><Footer /></>
 }

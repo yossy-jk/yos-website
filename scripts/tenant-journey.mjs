@@ -120,8 +120,8 @@ try {
         });
     }
     await p.goto(base + "/tenant-rep", { waitUntil: "networkidle2" });
-    assert.equal(await p.$('[data-tenant-deferred="time"] input'), null);
-    assert.equal(await p.$('[data-tenant-deferred="health"] input'), null);
+    assert.ok(await p.$('[data-tenant-deferred="time"] input'), "time calculator is present before scrolling");
+    assert.ok(await p.$('[data-tenant-deferred="health"] input'), "Health Check is present before scrolling");
     await p.$eval('[data-tenant-deferred="time"]', (e) => e.scrollIntoView({ block: "center" }));
     await p.waitForSelector("#hourly-true");
     await p.click("#hourly-true", { clickCount: 3 });

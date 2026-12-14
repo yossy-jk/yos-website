@@ -1,3 +1,4 @@
+import ServiceOpening from '@/components/ServiceOpening'
 import FlourishServices from '@/components/FlourishServices'
 import BlogVideo from '@/components/BlogVideo'
 import { getVideoResource, videoSchema } from '@/lib/video-resources'
@@ -97,12 +98,7 @@ export default function CleaningPage() {
               <span className="text-teal">A clear scope. An accountable team.</span>
             </h1>
           </FadeIn>
-          <FadeIn delay={200}>
-            <p className="text-white/80 font-light leading-relaxed max-w-2xl mb-8 sm:mb-12"
-              style={{ fontSize: 'clamp(1.05rem, 2vw, 1.375rem)' }}>
-              Commercial and office cleaning for Newcastle CBD and Lake Macquarie, with a documented Scope of Works, consistent teams wherever possible and quality assurance overseen by Sarah.
-            </p>
-          </FadeIn>
+          <FadeIn delay={200}><div className="text-white"><ServiceOpening>The Flourish Team provides commercial and office cleaning for Newcastle CBD and Lake Macquarie businesses. A site inspection informs a written quote based on your areas, tasks, visit frequency and access requirements. Ongoing service includes monthly quality assurance overseen by Sarah.</ServiceOpening></div></FadeIn>
           <FadeIn delay={300}>
             <div className="flex flex-row flex-wrap gap-4 items-center">
               <a href="#cleaning-quote-form" className="cleaning-quote-button bg-teal text-white no-underline hover:bg-dark-teal">
