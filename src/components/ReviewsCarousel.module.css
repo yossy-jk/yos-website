@@ -41,3 +41,11 @@
 .rotation { display:flex; justify-content:center; margin-top:12px; }
 .rotation button { min-height:44px; padding:8px 12px; border:1px solid #00796D; border-radius:8px; background:white; color:#00594F; font:inherit; cursor:pointer; }
 .rotation button:focus-visible { outline:2px solid #00796D; outline-offset:3px; }
+
+.allReviews { margin-top:24px; border:1px solid #ccc; border-radius:12px; background:#fff; padding:16px 20px; color:#1a1a1a; }
+.allReviews summary { min-height:44px; display:list-item; align-content:center; font-weight:600; cursor:pointer; }
+.allReviews ul { list-style:none; padding:0; margin:16px 0 0; display:grid; gap:24px; }
+.allReviews li + li { padding-top:24px; border-top:1px solid #ddd; }
+.allReviews blockquote { font-size:1rem; line-height:1.6; }
+.allReviews p { margin-top:12px; }
+.allReviews a { display:inline-flex; align-items:center; min-height:44px; color:#00796d; font-weight:600; text-decoration:underline; text-underline-offset:4px; }

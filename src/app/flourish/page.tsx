@@ -1,3 +1,6 @@
+import ContentBreadcrumbs from '@/components/ContentBreadcrumbs'
+import { ORGANIZATION_SCHEMA, ORGANIZATION_ID } from '@/lib/site-schema'
+import ServiceOpening from '@/components/ServiceOpening'
 import Link from 'next/link'
 import Image from 'next/image'
 import Nav from '@/components/Nav'
@@ -27,6 +30,8 @@ const FAQS = [
 export default function FlourishPage() {
   const schema = {
     '@context': 'https://schema.org', '@type': 'CollectionPage',
+    provider: ORGANIZATION_SCHEMA,
+    about: { '@type': 'Service', name: 'Flourish workplace care', provider: { '@id': ORGANIZATION_ID }, areaServed: [{ '@type': 'City', name: 'Newcastle' }, { '@type': 'City', name: 'Lake Macquarie' }], description: 'After-move-in workplace care. Coverage and provider scope are confirmed for the address; regular cleaning covers Newcastle CBD and Lake Macquarie.' },
     name: 'Flourish workplace services', url: `${SITE_URL}/flourish`,
     mainEntity: { '@type': 'ItemList', itemListElement: FLOURISH_LINKS.map((link, index) => ({ '@type': 'ListItem', position: index + 1, name: link.label, url: `${SITE_URL}${link.href}` })) },
   }
@@ -38,9 +43,9 @@ export default function FlourishPage() {
         <Image src="/images/furniture/space-cogc-wide.jpg" alt="Greenery and furniture in a commercial workplace" fill preload sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-near-black/85" />
         <div className="yos-container relative">
-          <p className="text-teal font-semibold text-sm uppercase tracking-widest">Flourish It</p>
+          <ContentBreadcrumbs title="Flourish workplace care" path="/flourish" /><p className="text-teal font-semibold text-sm uppercase tracking-widest">Flourish It</p>
           <h1 className="text-white font-bold text-[clamp(2.5rem,6vw,5rem)] leading-tight max-w-4xl mt-5">A workplace that keeps working for you.</h1>
-          <p className="text-white/85 text-lg leading-relaxed max-w-3xl mt-7">After-move-in services by the Flourish Team for Newcastle workplaces, from commercial cleaning and indoor greenery to coordinated electrical, fire and first aid support. Choose one service or bring the needs together in one brief.</p>
+          <div className="text-white"><ServiceOpening>YOS coordinates after-move-in workplace care for Newcastle businesses, from cleaning and plants to specialist electrical, fire and first aid support. Regular cleaning covers Newcastle CBD and Lake Macquarie; other service coverage and provider scope are confirmed for your address. Pricing and responsibilities are agreed before booking.</ServiceOpening></div>
           <a href="#flourish-enquiry" className="inline-flex bg-teal text-near-black font-bold rounded-lg px-7 py-4 no-underline mt-8 hover:bg-white">Discuss your workplace</a>
         </div>
       </section>

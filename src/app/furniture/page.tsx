@@ -1,3 +1,5 @@
+import FeeDisclosure from '@/components/FeeDisclosure'
+import ServiceOpening from '@/components/ServiceOpening'
 import Link from 'next/link'
 import { CLIENT_REVIEWS } from '@/lib/client-reviews'
 import { getCaseStudyBySlug } from '@/lib/case-studies'
@@ -72,7 +74,7 @@ export default function FurniturePage() {
     <section className="hero-static relative min-h-[82vh] flex items-center overflow-hidden"><Image src="/images/furniture/space-liverpool-a.jpg" alt="Commercial workplace furnished with workstations and collaborative settings" fill preload sizes="100vw" className="object-cover" /><div className="absolute inset-0 bg-near-black/75" /><div className={`relative z-10 ${WRAP}`} style={{ ...PAD, ...SEC, paddingTop: 'clamp(8rem,12vw,11rem)' }}>
       <ContentBreadcrumbs title="Office furniture" path="/furniture" /><FadeIn><SectionLabel>Office &amp; Commercial Furniture</SectionLabel></FadeIn>
       <FadeIn delay={80}><h1 className="text-white leading-[0.98] mt-3 mb-7 max-w-4xl" style={{ fontSize: 'clamp(2.5rem,6vw,6rem)' }}>Office furniture Newcastle. Planned around your people.</h1></FadeIn>
-      <FadeIn delay={160}><p className="text-white/80 leading-relaxed max-w-2xl mb-9" style={{ fontSize: 'clamp(1.05rem,2vw,1.3rem)' }}>Based in Newcastle, we specify, quote, supply and coordinate installation of office furniture for Newcastle, Lake Macquarie and Hunter workplaces, with projects supported Australia-wide. You can engage us for furniture only or as part of a wider workplace project. Ask us about acoustic wall panels, desk screens and hanging panels alongside your furniture brief.</p></FadeIn>
+      <FadeIn delay={160}><div className="text-white"><ServiceOpening>YOS plans, specifies and coordinates office furniture supply and installation for Newcastle, Lake Macquarie and Hunter businesses, with projects supported Australia-wide subject to confirmation. Buy individual products through Your Office Furniture, or request a project quote covering the selected items and agreed delivery and installation scope.</ServiceOpening></div></FadeIn>
       <FadeIn delay={220}><div className="flex flex-col sm:flex-row gap-4"><Button href="https://www.yourofficefurniture.com.au/pages/office-furniture-newcastle-hunter" variant="primary" size="lg">Shop Newcastle office furniture</Button><Button href="#furniture-enquiry" variant="outline-light" size="lg">Request a furniture quote</Button></div><p className="service-next-step">Buy individual items in the store, or send a brief for help with quantities, specifications and project delivery.</p></FadeIn>
     </div></section>
 
@@ -196,5 +198,6 @@ export default function FurniturePage() {
     ]} />
   <section className="bg-light-teal" style={SEC}><div className={WRAP} style={PAD}><h2 className="text-near-black text-3xl mb-6">Planning furniture for a 2027 design project?</h2><p className="text-charcoal leading-relaxed mb-5">Custom powder coating at no extra cost on all workstation frames and table frames. Made to order, allow 10 to 12 weeks. Colour, finish and the delivery program are confirmed in the project quote.</p><Link href="/designer-furniture" className="text-dark-teal font-semibold underline underline-offset-4">Architects and designers: explore the frame finish offer</Link></div></section>
   <FurniturePlanningGuides />
+<FeeDisclosure />
       </main><Footer /></>
 }

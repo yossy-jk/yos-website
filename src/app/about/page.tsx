@@ -216,6 +216,7 @@ export default function AboutPage() {
 
 
       <ServiceFaq items={COMPANY_FAQS} heading="About YOS: common questions" />
+      <section className="bg-warm-grey" style={SEC}><div className={WRAP} style={PAD}><h2 className="text-near-black text-3xl mb-6">Check the business facts.</h2><p className="text-charcoal leading-relaxed mb-6">Our legal entity, ABN, service areas, team responsibilities, insurance and quality status, in one place.</p><Link className="text-dark-teal font-semibold underline underline-offset-4" href="/about/facts">Read the Your Office Space business facts</Link></div></section>
       </main>
 
       <Footer />

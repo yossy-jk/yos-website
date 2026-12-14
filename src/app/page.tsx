@@ -1,3 +1,4 @@
+import ServiceOpening from '@/components/ServiceOpening'
 import { COMPANY_POSITIONING, COMPANY_TAGLINE, COMPANY_FAQS } from '@/lib/company-record'
 import ServiceFaq from '@/components/ServiceFaq'
 import CompanyPurpose from '@/components/CompanyPurpose'
@@ -96,7 +97,8 @@ export default function Home() {
           <FadeIn>
             <p className="home-eyebrow home-eyebrow-light">Your outsourced property team</p>
             <h1>Workplace Solutions</h1>
-            <p className="home-hero-copy text-white/85">{COMPANY_POSITIONING} We connect workplace planning, budgets, appointed specialists and delivery as your client-side project manager.</p><p className="text-white/85" style={{ marginTop: 20, lineHeight: 1.7 }}>{primaryTagline}</p>
+            <p className="home-hero-copy text-white/85">{COMPANY_POSITIONING}</p><p className="text-white/85" style={{ marginTop: 20, lineHeight: 1.7 }}>{primaryTagline}</p>
+<div className="text-white"><ServiceOpening>From Newcastle, we support NSW property decisions, client-side fitout project management and furniture projects across Australia, subject to project confirmation. Regular cleaning covers Newcastle CBD and Lake Macquarie. Fees and prices are confirmed for the agreed scope.</ServiceOpening></div>
             <div className="home-actions"><Link href="/free-space-plan" className="home-button home-button-primary">Get a free space plan</Link><Link href="/resources/fitout-estimator" className="home-button home-button-ghost">Estimate your FitOut</Link></div><HomeServiceGuide />
           </FadeIn>
         </div>

@@ -39,6 +39,14 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
         <button type="button" onClick={() => setActive(index => (index + 1) % reviews.length)} className="min-h-12 min-w-12 justify-center rounded-full border border-near-black text-xl text-near-black hover:bg-near-black hover:text-white" aria-label="Next review">→</button>
       </div>
       {reviews.length > 1 && <div className={styles.rotation}><button type="button" onClick={() => setRotationStopped(value => !value)} aria-pressed={rotationStopped}>{rotationStopped ? 'Resume automatic reviews' : 'Pause automatic reviews'}</button></div>}
+      <details className={styles.allReviews}>
+        <summary>Read all client review excerpts</summary>
+        <ul>{reviews.map(item => <li key={item.name}>
+          <blockquote>“{item.quote}”</blockquote>
+          <p><strong>{item.name}</strong>, {item.organisation}</p>
+          {item.source && <a href={item.source} target="_blank" rel="noopener noreferrer">Read {item.name}’s original Google review<span className="sr-only"> (opens in a new tab)</span></a>}
+        </li>)}</ul>
+      </details>
       <div className={styles.dots} aria-label="Choose a review">
         {reviews.map((item, index) => <button key={item.name} type="button" onClick={() => setActive(index)} className={styles.dotButton} aria-label={`Show review from ${item.name}`} aria-pressed={active === index}><span className={styles.dot} style={{ background: active === index ? '#007f73' : '#767676' }} /></button>)}
       </div>

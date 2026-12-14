@@ -1,3 +1,4 @@
+import { PUBLIC_PAGE_LASTMOD } from '@/lib/public-page-lastmod'
 import { getVideoResources } from '@/lib/video-resources'
 import { CATALOGUES } from '@/lib/catalogues'
 import { TENANT_OFFER } from '@/lib/tenant-offer'
@@ -15,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const tenantRoutes = TENANT_OFFER.approvedForPublication ? ['/tenant-rep/packages', '/tenant-rep/guarantee', '/lease-health-check', '/tools/lease-cost-calculator', '/tools/time-cost-calculator', '/tools/critical-dates', '/lease-checklist', '/refer', '/insights/lease-costs'].map(route => ({url: `${BASE}${route}`,changeFrequency:'monthly' as const,priority:0.7})) : []
   // Static lastModified dates reflect documented meaningful page releases; never the build date.
-  return [
+  const entries: MetadataRoute.Sitemap = [
     { url: `${BASE}/free-space-plan`, lastModified: '2026-11-25', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/designer-furniture`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.75 },
     ...tenantRoutes,
@@ -63,6 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/flourish/office-electrical-test-and-tag`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/flourish/office-fire-compliance`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/flourish/office-first-aid-compliance`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/about/facts`, lastModified: '2026-12-14', changeFrequency: 'monthly', priority: 0.6 },
     // Dynamic blog posts
     ...blogSitemapEntries(posts, BASE, SEARCH_EXCLUDED_BLOG_SLUGS),
     ...caseStudies.map(caseStudy => ({
@@ -72,4 +74,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.65,
     })),
   ]
+  return entries.map(entry => {
+    const path = new URL(entry.url).pathname
+    const lastModified = PUBLIC_PAGE_LASTMOD[path]
+    return lastModified ? { ...entry, lastModified } : entry
+  })
 }

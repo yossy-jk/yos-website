@@ -1096,3 +1096,14 @@ main [id] { scroll-margin-top: 6rem; }
 
 .home-relationship-name { display:flex; align-items:center; justify-content:center; min-height:7rem; height:100%; padding:1rem; text-align:center; font-size:1rem; font-weight:600; line-height:1.4; color:#1a1a1a; overflow-wrap:anywhere; }
 @media (max-width: 640px) { .home-relationship-name { min-height:5.5rem; padding:.65rem; font-size:.8rem; } }
+
+.service-answer-first { max-width:72ch; margin:1.25rem 0; font-size:1rem; line-height:1.65; color:inherit; }
+.service-copy-review { display:block; margin-bottom:.5rem; font-size:.75rem; font-weight:700; }
+.service-fee-disclosure { padding:24px; margin:32px auto; max-width:1200px; background:#f5f5f5; color:#1a1a1a; border-radius:12px; }
+.service-fee-disclosure h2 { font-size:1.25rem; margin-bottom:12px; }
+.service-fee-disclosure p { line-height:1.7; }
+.company-facts-list { display:grid; grid-template-columns:minmax(160px,1fr) 3fr; gap:0; margin-top:32px; border-top:1px solid #ccc; }
+.company-facts-list dt,.company-facts-list dd { padding:20px 0; border-bottom:1px solid #ccc; }
+.company-facts-list dt { font-weight:700; padding-right:24px; }
+.company-facts-list dd { margin:0; line-height:1.7; }
+@media(max-width:640px) { .company-facts-list { grid-template-columns:1fr; } .company-facts-list dt { border:0; padding:20px 0 0; } .company-facts-list dd { padding:8px 0 20px; } }

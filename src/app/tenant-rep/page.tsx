@@ -1,3 +1,5 @@
+import FeeDisclosure from '@/components/FeeDisclosure'
+import ServiceOpening from '@/components/ServiceOpening'
 import WorkplaceGuides from '@/components/WorkplaceGuides'
 import { TENANT_INTRO_TRANSCRIPT } from '@/lib/tenant-intro'
 import PlanningResources from '@/components/PlanningResources'
@@ -119,11 +121,7 @@ export default function Page() {
             <br />
             One team on your side.
           </h1>
-          <p className="tenant-intro">
-            The rent on the listing is only part of the commitment. We help you
-            understand the costs, compare the options and negotiate with your
-            business priorities in view.
-          </p>
+          <div className="text-white"><ServiceOpening>YOS represents business tenants in Newcastle, the Hunter and NSW through renewal, relocation and commercial lease negotiations. Choose the support that fits your situation, with package fees shown below and the scope and payment terms confirmed in your agency agreement. Your solicitor advises on legal terms.</ServiceOpening></div>
           <div className="tenant-actions">
             <TenantCta />
             <Link href="#packages">See packages and fees</Link>
@@ -510,6 +508,7 @@ export default function Page() {
           <Link href="/lease-checklist">Before-you-sign checklist</Link>
         </div>
       </section>
+<FeeDisclosure />
     </TenantShell>
   );
 }
