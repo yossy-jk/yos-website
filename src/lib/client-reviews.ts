@@ -1,5 +1,9 @@
-// Existing owner-supplied Google review excerpts and approved company logos.
+// Selected Google review excerpts, with source attribution.
+// Recent excerpts checked against Google on 14 December 2026; this is not an automatic feed.
 export const CLIENT_REVIEWS = [
+  { quote: 'Joe is friendly and reliable and offers some great packages for your business', name: 'Hollie Farcash', organisation: 'Office furniture client', source: 'https://www.google.com/maps/contrib/106985550157945403887/reviews?hl=en-GB', sourceLabel: 'View reviewer on Google Maps' },
+  { quote: 'When I needed some new office furniture for my home office, I knew I could count on these guys!', name: 'Brigette Landy', organisation: 'Home office furniture client', source: 'https://www.google.com/maps/contrib/103339104542000643411/reviews?hl=en-GB', sourceLabel: 'View reviewer on Google Maps' },
+  { quote: 'it’s been a breath of fresh air to have the team take on our weekly cleans. Amazing work!', name: 'Todd Blenman', organisation: 'Office cleaning client', source: 'https://www.google.com/maps/contrib/106311731880985917794/reviews?hl=en-GB', sourceLabel: 'View reviewer on Google Maps' },
   { quote: 'For us, it meant we could stay focused on our core business while knowing the property side was being properly managed.', name: 'Beth Gwalter', organisation: 'Recovery Station', logo: '/images/relationships/recovery-station.jpg', source: 'https://share.google/0lpk1QW50JwpUsbRu' },
   { quote: 'His advice was practical, his attention to detail excellent, and the end result both functional and professional.', name: 'Nathan Franks', organisation: 'Dynamic Business Technologies', logo: '/client-logos/dynamic-business-technologies.jpg', source: 'https://share.google/sdMxxcSIOrRfm1U4R' },
   { quote: 'Joe and the team at YOS are incredible to work with.', name: 'Jason Dowdall', organisation: 'Total Fitouts', logo: '/client-logos/total-fitouts.webp', logoBackground: 'dark' as const, source: 'https://share.google/X2lSU9zQVaHDtDd0r' },
