@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { searchSite, safeSearchTerm, normaliseSearch } from './site-search.ts'
+import { searchSite, safeSearchTerm, normaliseSearch, isSearchablePost } from './site-search.ts'
 const items=[
  {title:'Office Fitout',description:'Client-side workplace project management',href:'/office-fitout',category:'Service'},
  {title:'Newcastle costs',description:'Budget planning',content:'Office fitout furniture approvals staging',href:'/blog/commercial-fitout-cost-newcastle-2026',category:'Article'},
@@ -29,4 +29,9 @@ test('analytics only preserves approved topics and never raw unknown words or co
  for(const value of ['jane@example.com','0411 123 456','https://example.com/private','ABN 92687472386'])assert.equal(safeSearchTerm(value),'[private search]')
  assert(!safeSearchTerm('private-token-value').includes('private-token'))
  assert(safeSearchTerm('office '.repeat(100)).length<=100)
+})
+
+test('ignores empty and malformed live article records before generating search URLs',()=>{
+ for(const record of [null,{}, {title: '', body: ''}, {slug: 'valid',title: ' ',body: 'Copy'}, {slug: '../private',title: 'Title',body: 'Copy'}, {slug: 'valid',title: 'Title'}])assert.equal(isSearchablePost(record),false)
+ assert.equal(isSearchablePost({slug: 'valid-article',title: 'Title',body: 'Published copy'}),true)
 })

@@ -5,11 +5,11 @@ import pages from '@/lib/search-pages.generated.json'
 import { SEARCH_EXCLUDED_PATHS, SEARCH_EXCLUDED_BLOG_SLUGS } from '@/lib/search-policy'
 import { publicCopy } from '@/lib/public-copy'
 import { CATALOGUES } from '@/lib/catalogues'
-import { normaliseSearch } from '@/lib/site-search'
+import { normaliseSearch, isSearchablePost } from '@/lib/site-search'
 import type { SearchResult } from '@/lib/site-search'
 export const revalidate = 3600
 export async function GET() {
-  const posts=await getAllPublicPostsAsync()
+  const posts=(await getAllPublicPostsAsync()).filter(isSearchablePost)
   const items: SearchResult[]=[...SEARCH_PAGES.filter(p=>!/^\/(?:blog|case-studies|videos)\//.test(p.href)),...pages,
     ...CATALOGUES.map(c=>({title:c.title,description:c.description,href:`/catalogues/${c.id}`,category:'Catalogue'})),
     ...posts.filter(p=>!SEARCH_EXCLUDED_BLOG_SLUGS.includes(p.slug as typeof SEARCH_EXCLUDED_BLOG_SLUGS[number])).map(p=>({title:p.title,description:p.excerpt,href:`/blog/${p.slug}`,category:'Article',keywords:(p.tags||[]).join(' '),content:p.body.replace(/https?:\/\/\S+|<[^>]*>|[#*_[\]`]/g,' ').slice(0,20000)})),

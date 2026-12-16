@@ -27,3 +27,12 @@ export function safeSearchTerm(query: string): string {
   if(/[@:/\\]/.test(query) || query.replace(/\D/g, '').length >= 5)return '[private search]'
   return normaliseSearch(query).split(' ').filter(Boolean).slice(0,12).map(word=>TOPICS.has(word)||STOP.has(word)?word:'[unrecognised]').join(' ').slice(0,100)
 }
+
+/** Live publishing storage can contain legacy empty records. Never index them. */
+export function isSearchablePost(post: unknown): boolean {
+  if (!post || typeof post !== 'object') return false
+  const value = post as Record<string, unknown>
+  return typeof value.slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.slug)
+    && typeof value.title === 'string' && value.title.trim().length > 0
+    && typeof value.body === 'string' && value.body.trim().length > 0
+}
