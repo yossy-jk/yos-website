@@ -73,6 +73,24 @@ export default async function NotForProfitPage() {
       <a className={styles.darkButton} href="#apply">Put your organisation forward</a>
     </div></section>
 
+    <section className={styles.section} aria-labelledby="experience-heading"><div className={`${styles.wrap} ${styles.proofGrid}`}>
+      <div><Image src="/images/relationships/recovery-station.jpg" alt="Recovery Station logo" width={294} height={165} className={styles.logo} /><p className={styles.eyebrow}>Client case study | Recovery Station</p><h2 id="experience-heading">From six months searching to a suitable clinical space.</h2>
+        <p>Recovery Station had spent six months looking for clinical and office premises around Maitland. Suitable opportunities were moving quickly, and the business kept missing out.</p>
+        <p>Engaged in March 2026, YOS assessed five potential properties and worked with its agent network. When a larger tenancy could be split, Recovery Station received the first opportunity to consider the smaller space before it went to market.</p>
+        <ul className={styles.outcomes}><li><strong>A space that fitted the brief:</strong> approximately 100 square metres in an established East Maitland medical centre, with two existing clinical rooms, reception access straight off the car park and shared amenities.</li><li><strong>Negotiated commercial value:</strong> a successful rent-free period and agreed landlord works before execution.</li><li><strong>Consistent follow-up:</strong> regular communication with the agent kept negotiations moving while the building owner was overseas.</li><li><strong>A lease signed in August 2026:</strong> Recovery Station completed the final lease review and retained control of its decision.</li></ul>
+        <p>The practical value was a coordinated search, a suitable tenancy and commercial terms negotiated on the client’s behalf. This is an example of tenant representation, not a promised result or a previous recipient of this pro bono offer.</p>
+        <Link className={styles.textLink} href="/case-studies/recovery-station-east-maitland-tenant-representation">Read the full Recovery Station case study</Link>
+      </div>
+      <figure className={styles.quote}><p className={styles.eyebrow}>In the client’s words</p><blockquote>
+        <p>“I cannot recommend Joe from Your Office Space highly enough.</p>
+        <p>We had never used a tenant representative before, but after working with Joe, I can honestly say it was absolutely worth it. He was there every step of the way, from helping us find the right property, through to supporting us with the lease process and making sure we were clear on our rights, interests and options before signing.</p>
+        <p>Joe knows commercial leasing inside out. He picked up things we may not have noticed, explained them clearly, and helped us feel informed and confident in our decisions.</p>
+        <p>His support also went well beyond finding the premises. He connected us with people for the fit-out, office furniture, cleaners and other practical things that made the transition so much easier.</p>
+        <p>For us, it meant we could stay focused on our core business while knowing the property side was being properly managed.</p>
+        <p>A genuine thank you to Joe for excellent service. We are very grateful and would happily recommend Your Office Space to any business looking for the right premises.”</p>
+      </blockquote><figcaption>Beth Gwalter, Founding Director, Recovery Station</figcaption><a className={styles.textLink} href="https://share.google/0lpk1QW50JwpUsbRu" target="_blank" rel="noopener noreferrer">Read the original Google review<span className="sr-only"> (opens in a new tab)</span></a></figure>
+    </div></section>
+
     <section className={styles.softSection} aria-labelledby="sharing-heading"><div className={styles.wrap}>
       <p className={styles.eyebrow}>What we ask</p><h2 id="sharing-heading">Help us show what good property support can make possible.</h2>
       <p className={styles.lead}>We would love the opportunity to share the project as a case study, so other organisations can see what the process involves and what it achieved.</p>
@@ -95,10 +113,6 @@ export default async function NotForProfitPage() {
       <a className={styles.primary} href="#apply">Discuss your property priorities</a>
     </div></section>
 
-    <section className={styles.section} aria-labelledby="experience-heading"><div className={`${styles.wrap} ${styles.proofGrid}`}>
-      <div><Image src="/images/relationships/recovery-station.jpg" alt="Recovery Station logo" width={294} height={165} className={styles.logo} /><p className={styles.eyebrow}>Tenant representation in practice</p><h2 id="experience-heading">Keeping the property process moving in East Maitland.</h2><p>After six months searching for clinical and office premises, Recovery Station engaged YOS to assess opportunities, negotiate commercial terms and secure a suitable tenancy.</p><p>The case study shows the value of a clear brief and consistent attention to the commercial process. It is an example of tenant representation, not a result promised to applicants.</p><Link className={styles.textLink} href="/case-studies/recovery-station-east-maitland-tenant-representation">Read the Recovery Station case study</Link></div>
-      <figure className={styles.quote}><blockquote>“For us, it meant we could stay focused on our core business while knowing the property side was being properly managed.”</blockquote><figcaption>Beth Gwalter, Founding Director, Recovery Station</figcaption><a className={styles.textLink} href="https://share.google/0lpk1QW50JwpUsbRu" target="_blank" rel="noopener noreferrer">Read the original Google review<span className="sr-only"> (opens in a new tab)</span></a></figure>
-    </div></section>
 
     <section className={styles.softSection}><div className={styles.wrap}><p className={styles.eyebrow}>How the application works</p><h2>A conversation first. A written scope before the work.</h2><div className={styles.grid}>{[
       {title:'Apply by 23 December',text:'Tell us about your organisation, where you operate and the property decisions you face in 2027. No lease upload or private client information is needed.'},
