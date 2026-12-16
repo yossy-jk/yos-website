@@ -52,4 +52,3 @@ export const SEARCH_PAGES: SearchResult[] = [
   { title: 'Newcastle FitOut Costs & Budget Planning', description: 'Define your scope, allowances and quote comparisons for a Newcastle office fitout.', href: '/blog/commercial-fitout-cost-newcastle-2026', category: 'Article' },
   { title: 'Make Good: Scope & Budget Planning', description: 'Gather lease and condition records, clarify the scope with your advisers and plan a site-specific budget.', href: '/blog/make-good-obligations-commercial-lease-cost', category: 'Article' },
 ]
-
