@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { searchSite, safeSearchTerm, normaliseSearch } from './site-search.ts'
 const items=[
  {title:'Office Fitout',description:'Client-side workplace project management',href:'/office-fitout',category:'Service'},
- {title:'Newcastle costs',description:'Budget planning',content:'Office fitout furniture approvals staging',href:'/blog/costs',category:'Article'},
- {title:'Recovery Station',description:'East Maitland clinical tenancy',content:'Rent free landlord works negotiated',href:'/case-studies/recovery',category:'Case study'},
+ {title:'Newcastle costs',description:'Budget planning',content:'Office fitout furniture approvals staging',href:'/blog/commercial-fitout-cost-newcastle-2026',category:'Article'},
+ {title:'Recovery Station',description:'East Maitland clinical tenancy',content:'Rent free landlord works negotiated',href:'/case-studies/recovery-station-east-maitland-tenant-representation',category:'Case study'},
  {title:'Not-for-profit property support',description:'Newcastle Hunter pro bono tenant representation',href:'/not-for-profit-lease-support',category:'Page'},
  {title:'Commercial rental yield calculator',description:'Research property income',href:'/resources/rental-yield-calculator',category:'Tool'},
 ]
