@@ -57,8 +57,6 @@ export default function NotForProfitForm() {
     if (!fields.name.trim()) e.name = 'Required'
     if (!fields.organisation.trim()) e.organisation = 'Required'
     if (!fields.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) e.email = 'Valid email required'
-    if (!fields.leaseType) e.leaseType = 'Please select what you need'
-    if (!fields.situation) e.situation = 'Please select your current situation'
     if (!fields.message.trim()) e.message = 'Tell us a little about your situation'
     setErrors(e)
     const first = Object.keys(e)[0]
@@ -73,8 +71,8 @@ export default function NotForProfitForm() {
     if (!validate()) return
     setSubmitting(true)
 
-    const leaseTypeLabel = LEASE_TYPE_OPTIONS.find(o => o.value === fields.leaseType)?.label || fields.leaseType
-    const situationLabel = SITUATION_OPTIONS.find(o => o.value === fields.situation)?.label || fields.situation
+    const leaseTypeLabel = LEASE_TYPE_OPTIONS.find(o => o.value === fields.leaseType)?.label || 'To discuss'
+    const situationLabel = SITUATION_OPTIONS.find(o => o.value === fields.situation)?.label || 'To discuss'
 
     setSubmitError('')
     const result = await sendEnquiry({
@@ -114,6 +112,7 @@ export default function NotForProfitForm() {
 
   return (
     <form ref={formRef} onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+      <p className="text-charcoal text-sm">Just four essentials to get started. Fields marked * are required. No documents needed.</p>
       {submitError && <p role="alert" className="text-red-600 mb-4">{submitError}</p>}
       {/* Honeypot */}
       <input type="text" name="_honey" value={honey} onChange={e => setHoney(e.target.value)}
@@ -151,6 +150,9 @@ export default function NotForProfitForm() {
         </div>
       </div>
 
+      <details className="border border-gray-200 rounded-lg p-4">
+        <summary className="cursor-pointer font-semibold text-near-black">Add optional property details</summary>
+        <div className="flex flex-col gap-5 mt-5">
       <div>
         <label htmlFor="nfp-abn" className={labelClass} style={labelStyle}>ABN <span className="text-charcoal font-normal">(optional)</span></label>
         <input id="nfp-abn" name="abn" type="text" value={fields.abn} onChange={e => set('abn')(e.target.value)}
@@ -164,8 +166,8 @@ export default function NotForProfitForm() {
       </div>
 
       <div>
-        <label htmlFor="nfp-leaseType" className={labelClass} style={labelStyle}>What do you need? <span className="text-teal">*</span></label>
-        <select id="nfp-leaseType" name="leaseType" value={fields.leaseType} required aria-invalid={!!errors.leaseType} aria-describedby={errors.leaseType ? 'nfp-leaseType-error' : undefined} onChange={e => set('leaseType')(e.target.value)}
+        <label htmlFor="nfp-leaseType" className={labelClass} style={labelStyle}>What do you need? (optional)</label>
+        <select id="nfp-leaseType" name="leaseType" value={fields.leaseType} aria-invalid={!!errors.leaseType} aria-describedby={errors.leaseType ? 'nfp-leaseType-error' : undefined} onChange={e => set('leaseType')(e.target.value)}
           className={[inputClass(errors.leaseType), 'cursor-pointer'].join(' ')} style={style}>
           <option value="" disabled>Select…</option>
           {LEASE_TYPE_OPTIONS.map(o => (
@@ -176,8 +178,8 @@ export default function NotForProfitForm() {
       </div>
 
       <div>
-        <label htmlFor="nfp-situation" className={labelClass} style={labelStyle}>What&apos;s your current situation? <span className="text-teal">*</span></label>
-        <select id="nfp-situation" name="situation" value={fields.situation} required aria-invalid={!!errors.situation} aria-describedby={errors.situation ? 'nfp-situation-error' : undefined} onChange={e => set('situation')(e.target.value)}
+        <label htmlFor="nfp-situation" className={labelClass} style={labelStyle}>What&apos;s your current situation? (optional)</label>
+        <select id="nfp-situation" name="situation" value={fields.situation} aria-invalid={!!errors.situation} aria-describedby={errors.situation ? 'nfp-situation-error' : undefined} onChange={e => set('situation')(e.target.value)}
           className={[inputClass(errors.situation), 'cursor-pointer'].join(' ')} style={style}>
           <option value="" disabled>Select…</option>
           {SITUATION_OPTIONS.map(o => (
@@ -187,8 +189,11 @@ export default function NotForProfitForm() {
         {errors.situation && <p id="nfp-situation-error" className="text-red-700 text-xs mt-1">{errors.situation}</p>}
       </div>
 
+        </div>
+      </details>
+
       <div>
-        <label htmlFor="nfp-message" className={labelClass} style={labelStyle}>Your property priorities for 2027 <span className="text-teal">*</span></label>
+        <label htmlFor="nfp-message" className={labelClass} style={labelStyle}>How can we help your organisation? <span className="text-teal">*</span></label>
         <textarea id="nfp-message" name="message" value={fields.message} required aria-invalid={!!errors.message} aria-describedby={errors.message ? 'nfp-message-error' : undefined} onChange={e => set('message')(e.target.value)}
           rows={4}
           placeholder="What does your organisation do? Share your lease timing, 2027 plans, main property questions and any decision deadlines. Please leave out private client information."
@@ -204,7 +209,7 @@ export default function NotForProfitForm() {
       >
         {submitting ? (
           <><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-sm animate-spin" />Sending…</>
-        ) : 'Submit Application →'}
+        ) : 'Apply for free property support'}
       </button>
 
       <p className="text-charcoal text-xs leading-relaxed">
