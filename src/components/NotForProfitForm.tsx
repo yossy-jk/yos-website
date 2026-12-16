@@ -1,8 +1,11 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import { nfpApplicationsOpen } from '@/lib/nfp-offer'
 import { sendEnquiry } from '@/lib/enquiry'
 
 const LEASE_TYPE_OPTIONS = [
+  { value: 'property-strategy', label: 'Property strategy for 2027' },
+  { value: 'tenant-representation', label: 'Tenant representation, renewal or relocation' },
   { value: 'lease-review', label: 'Lease Review, I\'m already in a lease and want it reviewed' },
   { value: 'relocation', label: 'Relocation Search, I\'m looking for a new space' },
 ]
@@ -37,6 +40,7 @@ export default function NotForProfitForm() {
     email: '',
     phone: '',
     abn: '',
+    suburb: '',
     leaseType: '',
     situation: '',
     message: '',
@@ -64,7 +68,9 @@ export default function NotForProfitForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (submitting || !validate()) return
+    if (submitting) return
+    if (!nfpApplicationsOpen()) { setSubmitError('Applications for this round closed on 23 December 2026. Please contact YOS about other property support.'); return }
+    if (!validate()) return
     setSubmitting(true)
 
     const leaseTypeLabel = LEASE_TYPE_OPTIONS.find(o => o.value === fields.leaseType)?.label || fields.leaseType
@@ -73,8 +79,8 @@ export default function NotForProfitForm() {
     setSubmitError('')
     const result = await sendEnquiry({
       name: fields.name, company: fields.organisation, email: fields.email,
-      phone: fields.phone, source: 'Not-for-Profit Support', _honey: honey,
-      message: [`Organisation: ${fields.organisation}`, `ABN: ${fields.abn}`,
+      phone: fields.phone, source: 'Not-for-Profit Support', entryPage: '/not-for-profit-lease-support', _honey: honey,
+      message: ['Programme: 2027 not-for-profit property support', `Location: ${fields.suburb}`, `Organisation: ${fields.organisation}`, `ABN: ${fields.abn}`,
         `What they need: ${leaseTypeLabel}`, `Current situation: ${situationLabel}`,
         `Message: ${fields.message}`].join('\n'),
     })
@@ -153,6 +159,11 @@ export default function NotForProfitForm() {
       </div>
 
       <div>
+        <label htmlFor="nfp-suburb" className={labelClass} style={labelStyle}>Location or suburb (optional)</label>
+        <input id="nfp-suburb" name="suburb" type="text" value={fields.suburb} onChange={e => set('suburb')(e.target.value)} autoComplete="address-level2" placeholder="For example, Maitland or Newcastle" className={inputClass()} style={style} />
+      </div>
+
+      <div>
         <label htmlFor="nfp-leaseType" className={labelClass} style={labelStyle}>What do you need? <span className="text-teal">*</span></label>
         <select id="nfp-leaseType" name="leaseType" value={fields.leaseType} required aria-invalid={!!errors.leaseType} aria-describedby={errors.leaseType ? 'nfp-leaseType-error' : undefined} onChange={e => set('leaseType')(e.target.value)}
           className={[inputClass(errors.leaseType), 'cursor-pointer'].join(' ')} style={style}>
@@ -177,10 +188,10 @@ export default function NotForProfitForm() {
       </div>
 
       <div>
-        <label htmlFor="nfp-message" className={labelClass} style={labelStyle}>Tell us about your situation <span className="text-teal">*</span></label>
+        <label htmlFor="nfp-message" className={labelClass} style={labelStyle}>Your property priorities for 2027 <span className="text-teal">*</span></label>
         <textarea id="nfp-message" name="message" value={fields.message} required aria-invalid={!!errors.message} aria-describedby={errors.message ? 'nfp-message-error' : undefined} onChange={e => set('message')(e.target.value)}
           rows={4}
-          placeholder="Where are you located? What's your space like? What are you worried about?"
+          placeholder="What does your organisation do? Share your lease timing, 2027 plans, main property questions and any decision deadlines. Please leave out private client information."
           className={inputClass(errors.message)} style={{ ...style, resize: 'vertical' }} />
         {errors.message && <p id="nfp-message-error" className="text-red-700 text-xs mt-1">{errors.message}</p>}
       </div>
@@ -189,7 +200,7 @@ export default function NotForProfitForm() {
         type="submit"
         disabled={submitting}
         className="self-start bg-teal text-near-black font-black uppercase tracking-widest px-8 py-4 transition-all duration-200 hover:bg-dark-teal disabled:opacity-50 disabled:cursor-not-allowed min-h-[52px] inline-flex items-center gap-2"
-        style={{ fontSize: '0.72rem', letterSpacing: '0.15em' }}
+        style={{ fontSize: '0.8rem', letterSpacing: '0.08em', padding: '14px 22px', borderRadius: 8, lineHeight: 1.5 }}
       >
         {submitting ? (
           <><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-sm animate-spin" />Sending…</>
@@ -198,7 +209,7 @@ export default function NotForProfitForm() {
 
       <p className="text-charcoal text-xs leading-relaxed">
         Your details go to the YOS team by email to assess this application. This does not subscribe you to marketing.
-        We may contact you to confirm eligibility before proceeding.
+        We may contact you to confirm eligibility before proceeding. Application does not guarantee selection or appoint YOS as your agent.
       </p>
     </form>
   )

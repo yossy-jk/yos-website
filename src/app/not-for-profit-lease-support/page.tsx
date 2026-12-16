@@ -1,326 +1,97 @@
-import PublicEmailLink from '@/components/PublicEmailLink'
+import { connection } from 'next/server'
+import { nfpApplicationsOpen, NFP_OFFER_CLOSES_AT } from '@/lib/nfp-offer'
+import Image from 'next/image'
 import Link from 'next/link'
-import { ORGANIZATION_SCHEMA } from '@/lib/site-schema'
-import { withPageSeo } from '@/lib/page-seo'
-
-const SEC    = { paddingTop: 'clamp(4rem,8vw,10rem)', paddingBottom: 'clamp(4rem,8vw,10rem)' }
-const SEC_SM = { paddingTop: 'clamp(2.5rem,5vw,4rem)',   paddingBottom: 'clamp(2.5rem,5vw,4rem)' }
+import PublicEmailLink from '@/components/PublicEmailLink'
+import ContentBreadcrumbs from '@/components/ContentBreadcrumbs'
 import NotForProfitForm from '@/components/NotForProfitForm'
-import FadeIn from '@/components/FadeIn'
-import { CONTACT } from '@/lib/constants'
+import ServiceFaq from '@/components/ServiceFaq'
+import { ORGANIZATION_SCHEMA, ORGANIZATION_ID } from '@/lib/site-schema'
+import { withPageSeo } from '@/lib/page-seo'
+import { CONTACT, DISCOVERY_BOOKING_URL } from '@/lib/constants'
+import { TENANT_OFFER } from '@/lib/tenant-offer'
+import styles from './property-support.module.css'
 
 export const metadata = withPageSeo({
-  title: 'Free Lease Support for Not-for-Profits | Your Office Space Newcastle',
-  description: 'Pro bono lease reviews and relocation search for not-for-profits in Newcastle and the Hunter. No fee, no obligation. Limited spots available. Apply now.',
+  title: 'Not-for-Profit Property Support Newcastle 2027 | YOS',
+  description: 'Property strategy and tenant representation for Newcastle and Hunter not-for-profits. Apply by 23 December for pro bono support in 2027, valued at $5,000 to $10,000 ex GST.',
   alternates: { canonical: 'https://www.yourofficespace.au/not-for-profit-lease-support' },
-  twitter: { card: 'summary_large_image', title: 'Free Lease Support for Not-for-Profits | Your Office Space', description: 'Pro bono lease reviews for not-for-profits in Newcastle and the Hunter. No fee, no obligation.' },
-  openGraph: {
-    title: 'Free Lease Support for Not-for-Profits | Your Office Space',
-    description: 'Pro bono lease reviews and relocation search for not-for-profits. No fee, no obligation. Limited spots available in Newcastle and the Hunter.',
-    url: 'https://www.yourofficespace.au/not-for-profit-lease-support',
-    images: [{ url: '/og/og-default.png', width: 1200, height: 630, alt: 'Free Lease Support for Not-for-Profits, Your Office Space' }],
-    siteName: 'Your Office Space',
-    locale: 'en_AU',
-    type: 'website',
-  },
 })
 
-const FAQ_SCHEMA = [
-  {
-    q: 'What should our organisation check about make-good?',
-    a: 'Gather the signed lease, variations, entry condition report and records of any alterations. Ask your solicitor to identify the actual reinstatement obligations, then obtain a site-specific scope and costed contractor advice. A generic allowance is not a quote for your premises.',
-  },
-  {
-    q: 'How can we plan for rent changes?',
-    a: 'Record each review date and the written review method. Ask your adviser to explain any assumptions or unresolved terms, and model the effect on your operating budget alongside outgoings and other occupancy costs. Keep estimates separate from confirmed amounts.',
-  },
-  {
-    q: 'What should we ask about lease security?',
-    a: 'List the proposed security amount, form, funding cost and release conditions. Ask your solicitor and finance adviser how those requirements affect your organisation and what alternatives can be put to the landlord. A requested change is not an agreed concession.',
-  },
-  {
-    q: 'What if our organisation needs to move or restructure?',
-    a: 'Explain the possible change before committing. Ask your solicitor to check the actual assignment, subletting, permitted-use and exit provisions, including any consent requirements. Connect the advice with a relocation brief and the decisions your board needs to make.',
-  },
+const stages = [
+  { title: 'Property strategy', text: 'Start with the people you serve, your team, funding outlook and plans for 2027. Turn those needs into a premises brief, priorities and a decision timeline.' },
+  { title: 'Understand the current lease', text: 'Bring together key dates, occupancy costs and commercial questions. Identify matters to put to your solicitor, accountant and other appointed advisers before you commit.' },
+  { title: 'Stay, renew or relocate', text: 'Compare the practical options against the brief, including access for clients, location, room requirements, whole-of-occupancy costs and the disruption of moving.' },
+  { title: 'Tenant representation', text: 'Where a search or renewal is needed, coordinate agent conversations, shortlisting and inspections, then negotiate commercial terms on your organisation’s behalf.' },
+  { title: 'Support the decision', text: 'Keep proposals, assumptions, open questions and responsibilities organised so your authorised decision-makers can consider the options with the right professional advice.' },
+  { title: 'Plan the next steps', text: 'Connect agreed property decisions with a practical sequence for approvals, any landlord works and the move. Further fitout, furniture or workplace services are separately scoped.' },
+]
+const faqs = [
+  { question: 'What is a fractional property team?', answer: 'It means access to an outsourced property team for an agreed scope, rather than hiring a full-time internal property role. YOS can help connect property strategy, lease decisions and tenant representation while your organisation retains authority over its decisions.' },
+  { question: 'Who is the 2027 offer for?', answer: 'The offer is for a not-for-profit organisation operating in Newcastle or the Hunter that needs help with its commercial premises strategy, a lease renewal or a property search for 2027. Tell us about your organisation, location, property needs and key dates. YOS will confirm eligibility and the appropriate scope with applicants.' },
+  { question: 'What is the value of the pro bono support?', answer: 'YOS is offering one selected organisation tenant representation and property strategy support typically valued at $5,000 to $10,000 excluding GST, depending on the agreed scope. No YOS professional fee is charged for the accepted pro bono scope. This is a professional service offer, not a cash grant.' },
+  { question: 'Does the offer cover rent, legal fees or fitout costs?', answer: 'No. Rent, outgoings, legal advice, specialist reports, statutory charges, fitout, furniture and other third-party costs are outside the pro bono YOS professional fee unless expressly included in the written scope. Any additional services and costs require agreement before proceeding.' },
+  { question: 'Can YOS ensure our premises and lease are compliant?', answer: 'YOS helps identify commercial questions, coordinate checks and keep actions and responsibilities visible. Your solicitor advises on lease wording and legal obligations, and appropriately qualified specialists advise on planning, building, accessibility and other technical requirements. Your organisation and its authorised decision-makers retain their responsibilities. Compliance or a particular negotiated outcome is not guaranteed.' },
+  { question: 'When do applications close and what happens next?', answer: 'Applications close on 23 December 2026 for support in 2027. YOS reviews applications and contacts relevant applicants to discuss their needs, timing and fit with the available support. One organisation will be selected and the scope confirmed in writing. Applying does not guarantee selection or appoint YOS as your agent.' },
 ]
 
-export default function NotForProfitPage() {
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@graph": [
-          ORGANIZATION_SCHEMA,
-          {
-            "@type": "FAQPage",
-            "@id": "https://www.yourofficespace.au/not-for-profit-lease-support/#faq",
-            "mainEntity": FAQ_SCHEMA.map(item => ({
-              "@type": "Question",
-              "name": item.q,
-              "acceptedAnswer": { "@type": "Answer", "text": item.a },
-            })),
-          },
-        ],
-      }) }} />
+export default async function NotForProfitPage() {
+  await connection()
+  const applicationsOpen = nfpApplicationsOpen()
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': [ORGANIZATION_SCHEMA, { '@type': 'Service', name: 'Not-for-profit property strategy and tenant representation', description: 'Outsourced property strategy and tenant representation for not-for-profits in Newcastle and the Hunter, with one pro bono professional service offer for 2027.', provider: { '@id': ORGANIZATION_ID }, areaServed: [{ '@type': 'City', name: 'Newcastle' }, { '@type': 'Place', name: 'Hunter Region' }], url: 'https://www.yourofficespace.au/not-for-profit-lease-support' }] }).replace(/</g, '\\u003c') }} />
+    <section className={styles.hero}>
+      <div className={styles.wrap}>
+        <ContentBreadcrumbs title="Not-for-profit property support" path="/not-for-profit-lease-support" />
+        <p className={styles.eyebrow}>Newcastle and the Hunter | 2027 pro bono offer</p>
+        {!applicationsOpen && <p className={styles.closed}>Applications for this round closed on 23 December 2026. You can contact YOS about other property support.</p>}
+        <h1>Your property team.<br /><span>More time for your purpose.</span></h1>
+        <p className={styles.intro}>Property strategy and tenant representation for not-for-profits. We help you work through the premises decisions, so your people can stay focused on the clients and communities you support.</p>
+        <div className={styles.actions}><a className={styles.primary} href="#apply">{applicationsOpen ? 'Apply for 2027 support' : 'View application status'}</a><a className={styles.lightLink} href="#property-team">Explore the property team</a></div>
+        <p className={styles.deadline}>Applications close <time dateTime="2026-12-23">23 December 2026</time>.</p>
+      </div>
+    </section>
 
-      {/* ─── HERO ─────────────────────────────────── */}
-      <section className="bg-near-black" style={SEC_SM}>
-        <div className="max-w-screen-xl mx-auto" style={{ paddingLeft: 'clamp(1.5rem,8vw,10rem)', paddingRight: 'clamp(1.5rem,8vw,10rem)' }}>
-          <FadeIn>
-            <p className="text-teal font-semibold uppercase tracking-[0.3em] mb-5" style={{ fontSize: '0.72rem' }}>
-              Pro Bono Programme, Newcastle &amp; Hunter
-            </p>
-            <h1 className="text-white font-black uppercase leading-none tracking-tight mb-6"
-              style={{ fontSize: 'clamp(2rem,5vw,4.5rem)' }}>
-              Your office lease.<br />
-              <span style={{ color: '#00B5A5' }}>Our expertise.</span><br />
-              No cost to you.
-            </h1>
-            <p className="text-white/60 font-light leading-relaxed mb-8"
-              style={{ fontSize: '1.05rem', maxWidth: '38rem', lineHeight: 1.8 }}>
-              Your Office Space is offering pro bono lease reviews and relocation search services to not-for-profits across Newcastle and the Hunter. Limited spots available.
-            </p>
-            <a href="#apply"
-              className="inline-block bg-teal text-near-black font-bold uppercase tracking-widest px-8 py-4 transition-all duration-200 hover:bg-teal/90"
-              style={{ fontSize: '0.72rem', letterSpacing: '0.2em' }}>
-              Apply now
-            </a>
-          </FadeIn>
-        </div>
-      </section>
+    <section className={styles.offer} aria-labelledby="offer-heading"><div className={styles.wrap}>
+      <p className={styles.eyebrow}>One local organisation. An agreed property brief.</p>
+      <h2 id="offer-heading">Put property expertise behind your 2027 plans.</h2>
+      <div className={styles.offerGrid}><div><p className={styles.value}>$5,000 to $10,000 <span>excluding GST</span></p><p>Typical value of the proposed tenant representation and property strategy support, depending on the agreed scope.</p></div><div><h3>No YOS professional fee for the selected organisation.</h3><p>We are offering one Newcastle or Hunter not-for-profit an agreed pro bono scope for 2027. Tell us where your property decisions are taking time, creating uncertainty or holding up your plans.</p><p>This covers YOS’s agreed professional service. It is not a cash grant or payment towards rent. Legal advice and other third-party costs remain separate.</p></div></div>
+      <a className={styles.darkButton} href="#apply">Tell us what your organisation needs</a>
+    </div></section>
 
-      {/* ─── WHAT'S ON OFFER ───────────────────────── */}
-      <section className="bg-white" style={SEC}>
-        <div className="max-w-screen-xl mx-auto" style={{ paddingLeft: 'clamp(1.5rem,8vw,10rem)', paddingRight: 'clamp(1.5rem,8vw,10rem)' }}>
-          <FadeIn>
-            <p className="text-teal font-semibold uppercase tracking-[0.3em] mb-4" style={{ fontSize: '0.72rem' }}>Two ways we can help</p>
-            <h2 className="text-near-black font-black uppercase mb-12 leading-tight"
-              style={{ fontSize: 'clamp(1.75rem,3.5vw,3rem)' }}>
-              Pick what fits<br />your situation.
-            </h2>
-          </FadeIn>
+    <section className={styles.section} id="property-team"><div className={styles.wrap}>
+      <p className={styles.eyebrow}>Your fractional property team</p><h2>From the first property question to a clear next step.</h2>
+      <p className={styles.lead}>You do not need to build an internal property department to have someone working on your side. We bring the property work into an agreed brief, coordinate the commercial process and keep the decisions with your organisation.</p>
+      <div className={styles.grid}>{stages.map((stage,index)=><article className={styles.card} key={stage.title}><p className={styles.number}>{String(index+1).padStart(2,'0')}</p><h3>{stage.title}</h3><p>{stage.text}</p></article>)}</div>
+      <p className={styles.afterGrid}>The pro bono appointment will specify which activities are included. It does not provide unlimited ongoing property management or automatically include every YOS service.</p>
+      <Link className={styles.textLink} href="/tenant-rep">Explore how tenant representation works</Link>
+    </div></section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Card 1, Lease Review */}
-            <FadeIn delay={0}>
-              <div style={{ border: '1px solid rgba(0,0,0,0.08)', borderRadius: '0.75rem', padding: 'clamp(2rem,4vw,3.5rem)', }}>
-                <div className="bg-near-black text-teal font-bold uppercase tracking-widest px-3 py-1.5 inline-block mb-6"
-                  style={{ fontSize: '0.65rem' }}>
-                  Option 1
-                </div>
-                <h3 className="text-near-black font-black uppercase mb-4 leading-tight"
-                  style={{ fontSize: 'clamp(1.3rem,2.5vw,1.75rem)' }}>
-                  Pro Bono<br />Lease Review
-                </h3>
-                <p className="text-mid-grey font-light leading-relaxed mb-8"
-                  style={{ fontSize: '0.95rem', lineHeight: 1.75 }}>
-                  Already in a lease? We will review it properly, identifying your highest-risk clauses, financial exposure, and whether you are getting a fair deal. Same professional standard as our paying clients.
-                </p>
-                <ul className="flex flex-col gap-3 mb-8">
-                  {[
-                    'Full risk analysis, Red / Amber / Green ratings',
-                    'Financial exposure headline figure',
-                    'Top 3 clauses to address',
-                    'Make-good cost estimate',
-                    'Exit scenario overview',
-                    'Plain-English, no legal jargon',
-                  ].map(item => (
-                    <li key={item} className="flex items-start gap-3 text-charcoal font-light"
-                      style={{ fontSize: '0.9rem' }}>
-                      <span className="text-teal font-bold mt-0.5 flex-shrink-0">+</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <p className="text-charcoal font-light font-semibold" style={{ fontSize: '0.8rem' }}>
-                  No YOS professional fee for an accepted pro bono lease review.
-                </p>
-              </div>
-            </FadeIn>
+    <section className={styles.darkSection}><div className={styles.wrap}>
+      <p className={styles.eyebrow}>Understand what you are committing to</p><h2>More clarity before a property decision becomes a commitment.</h2>
+      <p className={styles.lead}>A headline rent is only one part of a premises decision. Your organisation also needs to understand the proposed terms, the cost of making the space work and the questions that require specialist advice.</p>
+      <div className={styles.twoCol}><div><h3>Commercial interests represented</h3><p>In a tenant representation appointment, YOS acts for the occupying organisation. We help compare the options and negotiate commercial terms. The landlord’s leasing agent represents the property owner.</p><ul><li>Keep rent, incentives, outgoings and other occupancy assumptions together.</li><li>Track lease dates, proposed landlord works and unresolved questions.</li><li>Record the instructions and decisions that move negotiations forward.</li></ul></div><div><h3>Compliance questions coordinated</h3><p>We help organise the checks and people needed for the decision. Your solicitor interprets the lease and advises on legal obligations. Appropriate specialists assess the premises and technical requirements.</p><p>YOS does not certify legal, planning or building compliance. Your board and authorised decision-makers remain in control of approvals and commitments.</p></div></div>
+      <a className={styles.primary} href="#apply">Discuss your property priorities</a>
+    </div></section>
 
-            {/* Card 2, Relocation Search */}
-            <FadeIn delay={100}>
-              <div style={{ border: '1px solid rgba(0,0,0,0.08)', borderRadius: '0.75rem', padding: 'clamp(2rem,4vw,3.5rem)', background: '#0A0A0A' }}>
-                <div className="bg-teal text-near-black font-bold uppercase tracking-widest px-3 py-1.5 inline-block mb-6"
-                  style={{ fontSize: '0.65rem' }}>
-                  Option 2
-                </div>
-                <h3 className="text-white font-black uppercase mb-4 leading-tight"
-                  style={{ fontSize: 'clamp(1.3rem,2.5vw,1.75rem)' }}>
-                  Pro Bono<br />Relocation Search
-                </h3>
-                <p className="text-white/55 font-light leading-relaxed mb-8"
-                  style={{ fontSize: '0.95rem', lineHeight: 1.75 }}>
-                  Need a new space? We will run the full search, identifying options, negotiating terms, and managing the deal through to signing. Tenant representation, done properly.
-                </p>
-                <ul className="flex flex-col gap-3 mb-8">
-                  {[
-                    'Property search tailored to your brief',
-                    'Market intel and rental comparison',
-                    'Lease negotiation on your behalf',
-                    'Headlease and sublease review',
-                    'Make-good and incentives negotiation',
-                    'Settlement and handover support',
-                  ].map(item => (
-                    <li key={item} className="flex items-start gap-3 text-white/75 font-light"
-                      style={{ fontSize: '0.9rem' }}>
-                      <span className="text-teal font-bold mt-0.5 flex-shrink-0">+</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <p className="text-white/40 font-light font-semibold" style={{ fontSize: '0.8rem' }}>
-                  No YOS professional fee for an accepted pro bono relocation search.
-                </p>
-              </div>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
+    <section className={styles.section} aria-labelledby="experience-heading"><div className={`${styles.wrap} ${styles.proofGrid}`}>
+      <div><Image src="/images/relationships/recovery-station.jpg" alt="Recovery Station logo" width={294} height={165} className={styles.logo} /><p className={styles.eyebrow}>Tenant representation in practice</p><h2 id="experience-heading">Keeping the property process moving in East Maitland.</h2><p>After six months searching for clinical and office premises, Recovery Station engaged YOS to assess opportunities, negotiate commercial terms and secure a suitable tenancy.</p><p>The case study shows the value of a clear brief and consistent attention to the commercial process. It is an example of tenant representation, not a result promised to applicants.</p><Link className={styles.textLink} href="/case-studies/recovery-station-east-maitland-tenant-representation">Read the Recovery Station case study</Link></div>
+      <figure className={styles.quote}><blockquote>“For us, it meant we could stay focused on our core business while knowing the property side was being properly managed.”</blockquote><figcaption>Beth Gwalter, Founding Director, Recovery Station</figcaption><a className={styles.textLink} href="https://share.google/0lpk1QW50JwpUsbRu" target="_blank" rel="noopener noreferrer">Read the original Google review<span className="sr-only"> (opens in a new tab)</span></a></figure>
+    </div></section>
 
-      {/* ─── WHO QUALIFIES ─────────────────────────── */}
-      <section className="bg-near-black" style={SEC}>
-        <div className="max-w-screen-xl mx-auto" style={{ paddingLeft: 'clamp(1.5rem,8vw,10rem)', paddingRight: 'clamp(1.5rem,8vw,10rem)' }}>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            <FadeIn>
-              <div>
-                <p className="text-teal font-semibold uppercase tracking-[0.3em] mb-4" style={{ fontSize: '0.72rem' }}>Eligibility</p>
-                <h2 className="text-white font-black uppercase mb-6 leading-tight"
-                  style={{ fontSize: 'clamp(1.75rem,3.5vw,3rem)' }}>
-                  Who qualifies<br />for this programme?
-                </h2>
-                <p className="text-white/55 font-light leading-relaxed mb-8"
-                  style={{ fontSize: '0.95rem', lineHeight: 1.8 }}>
-                  This programme is open to registered not-for-profits, charities, and community organisations operating in Newcastle and the Hunter region. You need to be either in a commercial lease or actively searching for space.
-                </p>
-              </div>
-            </FadeIn>
+    <section className={styles.softSection}><div className={styles.wrap}><p className={styles.eyebrow}>How the application works</p><h2>A conversation first. A written scope before the work.</h2><div className={styles.grid}>{[
+      {title:'Apply by 23 December',text:'Tell us about your organisation, where you operate and the property decisions you face in 2027. No lease upload or private client information is needed.'},
+      {title:'Clarify the brief',text:'YOS reviews applications and contacts relevant applicants to discuss timing, needs and the fit with the available support.'},
+      {title:'Agree the appointment',text:'One organisation will be selected. Eligibility, the pro bono scope, responsibilities and any external costs are confirmed in writing before engagement.'},
+    ].map(step=><article key={step.title} className={styles.card}><h3>{step.title}</h3><p>{step.text}</p></article>)}</div><p className={styles.afterGrid}>Application is not acceptance. No agency agreement is signed through this form, and no lease outcome or saving is guaranteed.</p></div></section>
 
-            <FadeIn delay={80}>
-              <div className="flex flex-col gap-5">
-                {[
-                  { label: 'Registered charity or not-for-profit', detail: 'ACNC registered or equivalent. We may ask to see your registration.' },
-                  { label: 'Currently in a lease', detail: 'Commercial lease in Newcastle or the Hunter, or about to sign one.' },
-                  { label: 'Or actively searching for space', detail: 'Actively looking to move, expand, or establish your first commercial premises.' },
-                  { label: 'Small to medium organisation', detail: 'Typically under 50 staff. We make no promises, but that is the general shape.' },
-                  { label: 'No prior Your Office Space engagement', detail: 'This offer is for new clients only.' },
-                ].map((item, i) => (
-                  <div key={i} className="border-l-2 border-teal pl-5">
-                    <p className="text-white font-semibold mb-1" style={{ fontSize: '0.9rem' }}>{item.label}</p>
-                    <p className="text-white/40 font-light" style={{ fontSize: '0.82rem' }}>{item.detail}</p>
-                  </div>
-                ))}
-              </div>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
+    <ServiceFaq heading="Questions about the 2027 offer." items={faqs} />
 
-      {/* Practical questions shared with the FAQ structured data. */}
-      <section id="faq" className="bg-white" style={SEC} aria-labelledby="lease-questions-heading">
-        <div className="max-w-screen-xl mx-auto" style={{ paddingLeft: 'clamp(1.5rem,8vw,10rem)', paddingRight: 'clamp(1.5rem,8vw,10rem)' }}>
-          <p className="text-action-teal font-semibold uppercase tracking-widest" style={{ fontSize: '0.72rem', marginBottom: '1rem' }}>Before the next lease decision</p>
-          <h2 id="lease-questions-heading" className="text-near-black font-black leading-tight" style={{ fontSize: 'clamp(1.75rem,3.5vw,3rem)', marginBottom: '2rem' }}>Questions for your lease, budget and board.</h2>
-          <div className="max-w-3xl" style={{ display: 'grid', gap: '1.5rem' }}>
-            {FAQ_SCHEMA.map(item => <article key={item.q} className="border-t border-charcoal/10" style={{ paddingTop: '1.5rem' }}>
-              <h3 className="text-near-black font-bold" style={{ fontSize: '1.1rem', marginBottom: '0.75rem' }}>{item.q}</h3>
-              <p className="text-charcoal leading-relaxed">{item.a}</p>
-            </article>)}
-          </div>
-          <p className="text-charcoal leading-relaxed max-w-3xl" style={{ marginTop: '2rem' }}>YOS helps organise the commercial questions and next steps. Your solicitor advises on legal interpretation and the rules that apply to your lease. The NSW Small Business Commissioner provides guidance on <a className="text-action-teal underline" href="https://www.smallbusiness.nsw.gov.au/help/common-questions/before-you-sign-the-lease">preparing to sign</a>, <a className="text-action-teal underline" href="https://www.smallbusiness.nsw.gov.au/help/common-questions/understanding-the-costs-of-leasing">leasing costs</a> and <a className="text-action-teal underline" href="https://www.smallbusiness.nsw.gov.au/help/common-questions/what-to-do-at-the-end-of-the-lease">the end of a lease</a>. Its retail leasing guidance does not automatically apply to every office or industrial tenancy.</p>
-        </div>
-      </section>
+    <section className={styles.softSection} aria-labelledby="apply-heading"><div className={`${styles.wrap} ${styles.applicationGrid}`}>
+      <div><p className={styles.eyebrow}>Applications close 23 December 2026</p><h2 id="apply-heading">What would better property support make possible?</h2><p>Tell us about your Newcastle or Hunter organisation and the decisions you need to make for 2027. You can apply while planning a renewal, considering a move or working out your longer-term premises strategy.</p><p>Your application goes to the YOS team. We may contact you to clarify the brief and eligibility. Applying does not subscribe you to marketing.</p><p><strong>Prefer to talk first?</strong><br /><a className={styles.textLink} href={`tel:${CONTACT.phone.replace(/\D/g,'')}`}>{CONTACT.phone}</a><br /><PublicEmailLink email={CONTACT.email} className={styles.textLink} /></p><a className={styles.textLink} href={DISCOVERY_BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a Clarity Call<span className="sr-only"> (opens in a new tab)</span></a></div>
+      <div className={styles.formCard} id="apply" data-application-closes-at={NFP_OFFER_CLOSES_AT} tabIndex={-1} aria-label="2027 not-for-profit property support application">{applicationsOpen ? <NotForProfitForm /> : <div role="status"><h3>Applications have closed.</h3><p>The 2027 pro bono application period ended on 23 December 2026. Contact YOS to discuss other property support; any new scope and fees will be agreed separately.</p><Link className={styles.textLink} href="/contact#contact-enquiry">Contact the team</Link></div>}</div>
+    </div></section>
 
-      <section id="lease-planning-tools" className="bg-warm-grey" style={SEC} aria-labelledby="planning-tools-heading">
-        <div className="max-w-screen-xl mx-auto" style={{ paddingLeft: 'clamp(1.5rem,8vw,10rem)', paddingRight: 'clamp(1.5rem,8vw,10rem)' }}>
-          <h2 id="planning-tools-heading" className="text-near-black font-bold leading-tight" style={{ fontSize: 'clamp(1.75rem,3.5vw,2.75rem)', marginBottom: '1.5rem' }}>Useful while you prepare your application.</h2>
-          <p className="text-charcoal leading-relaxed max-w-3xl" style={{ marginBottom: '1.5rem' }}>Bring your location, key dates, board decision process and main workplace concerns. You can apply below without completing another tool first.</p>
-          <ul style={{ display: 'grid', gap: '1.25rem', maxWidth: '48rem' }}>
-            <li><Link className="text-action-teal font-semibold underline" href="/lease-health-check">Explore the Lease Health Check</Link><p className="text-charcoal leading-relaxed">Organise your current lease questions. Uploading an existing lease is optional.</p></li>
-            <li><Link className="text-action-teal font-semibold underline" href="/resources/lease-comparison">Compare lease options</Link><p className="text-charcoal leading-relaxed">Use consistent assumptions and separate confirmed costs from estimates.</p></li>
-            <li><Link className="text-action-teal font-semibold underline" href="/tenant-rep">Understand tenant representation</Link><p className="text-charcoal leading-relaxed">See the broader service process. This programme application remains the route to request pro bono support.</p></li>
-            <li><Link className="text-action-teal font-semibold underline" href="/blog/office-relocation-checklist">Prepare a relocation checklist</Link><p className="text-charcoal leading-relaxed">Connect premises, fit out, furniture, IT and handover decisions before choosing dates.</p></li>
-          </ul>
-          <a href="#apply" className="text-action-teal font-bold underline" style={{ display: 'inline-flex', alignItems: 'center', minHeight: '44px', marginTop: '2rem' }}>Apply for pro bono support</a>
-        </div>
-      </section>
-
-      {/* ─── THE PROCESS ───────────────────────────── */}
-      <section className="bg-near-black" style={SEC}>
-        <div className="max-w-screen-xl mx-auto" style={{ paddingLeft: 'clamp(1.5rem,8vw,10rem)', paddingRight: 'clamp(1.5rem,8vw,10rem)' }}>
-          <FadeIn>
-            <p className="text-teal font-semibold uppercase tracking-[0.3em] mb-4" style={{ fontSize: '0.72rem' }}>How it works</p>
-            <h2 className="text-white font-black uppercase mb-14 leading-tight"
-              style={{ fontSize: 'clamp(1.75rem,3.5vw,3rem)' }}>
-              Four steps.<br />No surprises.
-            </h2>
-          </FadeIn>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { num: '01', title: 'Apply', desc: 'Fill out the form below or call us. We review the submission and confirm the next step.' },
-              { num: '02', title: 'Chat', desc: '20-minute call to understand your situation and confirm eligibility.' },
-              { num: '03', title: 'We work', desc: 'Lease review within 5 business days. Relocation search starts once we have your brief.' },
-              { num: '04', title: 'You decide', desc: 'We deliver our findings. You decide what to do next. No pressure, no obligation.' },
-            ].map((step, i) => (
-              <FadeIn key={step.num} delay={i * 60}>
-                <div>
-                  <p className="text-teal font-black mb-4" style={{ fontSize: 'clamp(2rem,4vw,2.75rem)', lineHeight: 1 }}>{step.num}</p>
-                  <p className="text-white font-bold uppercase mb-2" style={{ fontSize: '0.85rem', letterSpacing: '0.1em' }}>{step.title}</p>
-                  <p className="text-white/45 font-light leading-relaxed" style={{ fontSize: '0.85rem', lineHeight: 1.7 }}>{step.desc}</p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── APPLICATION FORM ──────────────────────── */}
-      <section className="bg-white" style={{ paddingTop: 'clamp(5rem,10vw,10rem)', paddingBottom: 'clamp(5rem,10vw,12rem)' }}>
-        <div className="max-w-screen-xl mx-auto" style={{ paddingLeft: 'clamp(1.5rem,8vw,10rem)', paddingRight: 'clamp(1.5rem,8vw,10rem)' }}>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-
-            {/* Left, intro */}
-            <FadeIn>
-              <div>
-                <p className="text-teal font-semibold uppercase tracking-[0.3em] mb-4" style={{ fontSize: '0.72rem' }}>Apply now</p>
-                <h2 className="text-near-black font-black uppercase mb-6 leading-tight"
-                  style={{ fontSize: 'clamp(1.75rem,3.5vw,3rem)' }}>
-                  Tell us about<br />your situation.
-                </h2>
-                <p className="text-mid-grey font-light leading-relaxed mb-8"
-                  style={{ fontSize: '0.95rem', lineHeight: 1.8 }}>
-                  We review the submission, confirm eligibility and identify the appropriate next step.
-                </p>
-                <div className="flex flex-col gap-4">
-                  <div>
-                    <p className="text-charcoal font-semibold" style={{ fontSize: '0.8rem' }}>Email</p>
-                    <PublicEmailLink email={CONTACT.email} className="text-teal hover:text-near-black transition-colors"
-                      style={{ fontSize: '0.9rem' }} />
-                  </div>
-                  <div>
-                    <p className="text-charcoal font-semibold" style={{ fontSize: '0.8rem' }}>Phone</p>
-                    <a href={`tel:${CONTACT.phone.replace(/\D/g, '')}`} className="text-teal hover:text-near-black transition-colors"
-                      style={{ fontSize: '0.9rem' }}>
-                      {CONTACT.phone}
-                    </a>
-                  </div>
-                  <div>
-                    <p className="text-charcoal font-semibold" style={{ fontSize: '0.8rem' }}>Location</p>
-                    <p className="text-charcoal/60" style={{ fontSize: '0.9rem' }}>Newcastle, NSW</p>
-                  </div>
-                </div>
-              </div>
-            </FadeIn>
-
-            {/* Right, form */}
-            <FadeIn delay={80}>
-              <div id="apply" tabIndex={-1} aria-label="Not for profit lease support application"><NotForProfitForm /></div>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-    </>
-  )
+    <section className={styles.section}><div className={styles.wrap}><h2>Useful while your team considers its next step.</h2><ul className={styles.resources}><li><Link href="/lease-health-check">Lease Health Check</Link></li><li><Link href="/resources/lease-comparison">Compare commercial lease options</Link></li><li><Link href="/resources/fitout-estimator">Fit Out Estimator</Link></li><li><a href="https://www.smallbusiness.nsw.gov.au/help/common-questions/before-you-sign-the-lease">NSW guidance before signing a lease</a></li><li><a href="https://www.acnc.gov.au/for-charities/manage-your-charity/governance-hub/governance-toolkit">ACNC governance resources for charities</a></li></ul><p className={styles.small}>General information only. Advice and requirements depend on your organisation, premises and lease. Retail leasing guidance does not automatically apply to every office or industrial tenancy.</p><p className={styles.small}>{TENANT_OFFER.licence}</p></div></section>
+  </>
 }
