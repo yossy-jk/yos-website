@@ -18,6 +18,12 @@ export const metadata = withPageSeo({
   alternates: { canonical: 'https://www.yourofficespace.au/not-for-profit-lease-support' },
 })
 
+const benefits = [
+  { title: 'Give your team its time back', text: 'Let YOS coordinate agent conversations, shortlisting, inspections and follow-ups within the agreed scope. Your leaders can spend less time chasing premises and more time supporting clients and delivering your purpose.' },
+  { title: 'Stay ahead of compliance questions', text: 'Bring lease obligations, premises requirements, key dates and outstanding checks into one coordinated process. We help involve your solicitor and appropriate specialists so important questions are addressed before you commit.' },
+  { title: 'Work towards the strongest suitable deal', text: 'Have someone on your side comparing total occupancy costs and negotiating rent, incentives, landlord works and lease options against your brief. The aim is the best available fit for your needs and budget, rather than simply accepting the headline rent.' },
+]
+
 const stages = [
   { title: 'Property strategy', text: 'Start with the people you serve, your team, funding outlook and plans for 2027. Turn those needs into a premises brief, priorities and a decision timeline.' },
   { title: 'Understand the current lease', text: 'Bring together key dates, occupancy costs and commercial questions. Identify matters to put to your solicitor, accountant and other appointed advisers before you commit.' },
@@ -32,6 +38,7 @@ const faqs = [
   { question: 'What is the value of the pro bono support?', answer: 'YOS is offering one selected organisation tenant representation and property strategy support typically valued at $5,000 to $10,000 excluding GST, depending on the agreed scope. No YOS professional fee is charged for the accepted pro bono scope. This is a professional service offer, not a cash grant.' },
   { question: 'Does the offer cover rent, legal fees or fitout costs?', answer: 'No. Rent, outgoings, legal advice, specialist reports, statutory charges, fitout, furniture and other third-party costs are outside the pro bono YOS professional fee unless expressly included in the written scope. Any additional services and costs require agreement before proceeding.' },
   { question: 'Can YOS ensure our premises and lease are compliant?', answer: 'YOS helps identify commercial questions, coordinate checks and keep actions and responsibilities visible. Your solicitor advises on lease wording and legal obligations, and appropriately qualified specialists advise on planning, building, accessibility and other technical requirements. Your organisation and its authorised decision-makers retain their responsibilities. Compliance or a particular negotiated outcome is not guaranteed.' },
+  { question: 'What does YOS ask in return?', answer: 'We ask the selected organisation to consider sharing the project as a case study. Any client name, photos, project details or quotes would be published only with your permission and approval, with confidential information protected. After the work, you are welcome to leave an honest Google review reflecting your experience. A review is entirely optional, no positive rating is expected, and the pro bono support is not conditional on a review.' },
   { question: 'When do applications close and what happens next?', answer: 'Applications close on 23 December 2026 for support in 2027. YOS reviews applications and contacts relevant applicants to discuss their needs, timing and fit with the available support. One organisation will be selected and the scope confirmed in writing. Applying does not guarantee selection or appoint YOS as your agent.' },
 ]
 
@@ -57,6 +64,20 @@ export default async function NotForProfitPage() {
       <h2 id="offer-heading">Put property expertise behind your 2027 plans.</h2>
       <div className={styles.offerGrid}><div><p className={styles.value}>$5,000 to $10,000 <span>excluding GST</span></p><p>Typical value of the proposed tenant representation and property strategy support, depending on the agreed scope.</p></div><div><h3>No YOS professional fee for the selected organisation.</h3><p>We are offering one Newcastle or Hunter not-for-profit an agreed pro bono scope for 2027. Tell us where your property decisions are taking time, creating uncertainty or holding up your plans.</p><p>This covers YOS’s agreed professional service. It is not a cash grant or payment towards rent. Legal advice and other third-party costs remain separate.</p></div></div>
       <a className={styles.darkButton} href="#apply">Tell us what your organisation needs</a>
+    </div></section>
+
+    <section className={styles.section} aria-labelledby="benefits-heading"><div className={styles.wrap}>
+      <p className={styles.eyebrow}>What your organisation gets</p><h2 id="benefits-heading">More time for clients. Clearer checks. Someone negotiating for you.</h2>
+      <div className={styles.grid}>{benefits.map(benefit=><article className={styles.card} key={benefit.title}><h3>{benefit.title}</h3><p>{benefit.text}</p></article>)}</div>
+      <p className={styles.afterGrid}>Our role is to reduce the property workload, coordinate the right advice and represent your commercial interests. Time savings depend on the brief. Your appointed advisers confirm compliance matters, and no particular lease outcome or saving is guaranteed.</p>
+      <a className={styles.darkButton} href="#apply">Put your organisation forward</a>
+    </div></section>
+
+    <section className={styles.softSection} aria-labelledby="sharing-heading"><div className={styles.wrap}>
+      <p className={styles.eyebrow}>What we ask</p><h2 id="sharing-heading">Help us show what good property support can make possible.</h2>
+      <p className={styles.lead}>We would love the opportunity to share the project as a case study, so other organisations can see what the process involves and what it achieved.</p>
+      <p>We will agree any case study with you first. Your organisation’s name, photos, project details and quotes will only be published with your permission and approval. Confidential information stays private.</p>
+      <p>Once the work is complete, you are welcome to leave an honest Google review about your experience. This is entirely optional. No positive rating is expected, and receiving the pro bono support does not depend on leaving a review.</p>
     </div></section>
 
     <section className={styles.section} id="property-team"><div className={styles.wrap}>
