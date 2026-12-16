@@ -42,7 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/terms`,                               changeFrequency: 'yearly',  priority: 0.3 },
     { url: `${BASE}/market-snapshot`, lastModified: '2026-10-19',                     changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/newcastle-commercial-property`,       changeFrequency: 'weekly',  priority: 0.9 },
-    { url: `${BASE}/not-for-profit-lease-support`,        changeFrequency: 'monthly', priority: 0.65 },
+    { url: `${BASE}/not-for-profit-lease-support`, lastModified: '2026-12-16', changeFrequency: 'monthly', priority: 0.65 },
     { url: `${BASE}/resources`, lastModified: '2026-11-25',                           changeFrequency: 'weekly',  priority: 0.8 },
     { url: `${BASE}/resources/rental-yield-calculator`, lastModified: '2026-12-11', changeFrequency: 'yearly', priority: 0.65 },
     { url: `${BASE}/resources/cap-rate-calculator`, lastModified: '2026-10-22', changeFrequency: 'yearly', priority: 0.65 },

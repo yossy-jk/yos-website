@@ -1,0 +1,48 @@
+.wrap { max-width:1200px; margin:0 auto; padding:0 clamp(24px,5vw,64px); }
+.hero { background:#1a1a1a; color:#fff; padding:clamp(160px,16vw,210px) 0 64px; }
+.eyebrow { font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin:0 0 20px; color:#00796d; }
+.hero .eyebrow,.darkSection .eyebrow { color:#00b5a5; }
+.hero h1 { font-size:clamp(2.5rem,6vw,5rem); font-weight:800; line-height:1.08; max-width:1000px; margin:0 0 28px; }
+.hero h1 span { color:#00b5a5; }
+.intro { max-width:76ch; font-size:clamp(1rem,1.6vw,1.2rem); line-height:1.75; margin:18px 0; }
+.actions { display:flex; flex-wrap:wrap; gap:24px; align-items:center; margin-top:32px; }
+.primary,.darkButton { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:14px 22px; border-radius:8px; font-weight:700; text-decoration:none; line-height:1.5; }
+.primary { background:#00b5a5; color:#1a1a1a; }
+.darkButton { background:#1a1a1a; color:white; margin-top:28px; }
+.primary:hover { background:#fff; color:#1a1a1a; outline:2px solid #00796d; }
+.darkButton:hover { background:#00594f; }
+.lightLink { color:white; text-decoration:underline; text-underline-offset:4px; min-height:44px; display:inline-flex; align-items:center; }
+.deadline { margin-top:24px; font-weight:600; }
+.section,.softSection,.darkSection,.offer { padding:clamp(48px,7vw,88px) 0; color:#1a1a1a; background:#fff; }
+.softSection { background:#f5f5f3; }
+.offer { background:#e7f5f1; }
+.darkSection { background:#1a1a1a; color:#fff; }
+.section h2,.softSection h2,.darkSection h2,.offer h2 { font-size:clamp(1.8rem,3.8vw,3rem); font-weight:750; line-height:1.2; margin:0 0 24px; max-width:26ch; }
+.section h3,.softSection h3,.darkSection h3,.offer h3 { font-size:1.25rem; font-weight:700; margin:0 0 16px; line-height:1.4; }
+.section p,.softSection p,.darkSection p,.offer p { line-height:1.75; margin-bottom:18px; }
+.lead { max-width:80ch; font-size:1.1rem; }
+.offerGrid,.twoCol,.proofGrid,.applicationGrid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,5vw,64px); margin-top:32px; align-items:start; }
+.value { font-size:clamp(2rem,4vw,3.4rem); font-weight:800; line-height:1.15!important; margin-top:0; }
+.value span { display:block; font-size:1rem; font-weight:600; margin-top:14px; }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-top:32px; }
+.card { background:#f5f5f3; padding:28px; border:1px solid #ddd; border-radius:12px; }
+.softSection .card { background:white; }
+.number { color:#00796d; font-weight:800; font-size:1.5rem; }
+.afterGrid { margin-top:28px; max-width:80ch; }
+.textLink { color:#00796d; text-decoration:underline; text-underline-offset:4px; min-height:44px; display:inline-flex; align-items:center; font-weight:600; overflow-wrap:anywhere; }
+.outcomes { list-style:disc; padding-left:24px; line-height:1.8; }
+.outcomes li { margin:16px 0; }
+.twoCol ul { list-style:disc; padding-left:24px; line-height:1.8; }
+.twoCol li { margin:12px 0; }
+.logo { max-width:230px; height:auto; margin-bottom:24px; }
+.quote { background:#f5f5f3; border-left:4px solid #00796d; padding:32px; margin:0; border-radius:12px; }
+.quote blockquote { font-size:1.3rem; line-height:1.6; font-weight:600; }
+.quote figcaption { margin-top:24px; line-height:1.6; }
+.formCard { padding:clamp(20px,3vw,36px); border-radius:14px; border:1px solid #ddd; background:#fff; scroll-margin-top:145px; }
+.resources { list-style:none; padding:0; display:grid; gap:16px; margin-bottom:28px; }
+.resources a { color:#00796d; text-decoration:underline; text-underline-offset:4px; min-height:44px; display:inline-flex; align-items:center; }
+.small { font-size:.9rem; max-width:90ch; }
+@media(max-width:900px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .applicationGrid { grid-template-columns:1fr; } }
+@media(max-width:640px) { .grid,.offerGrid,.twoCol,.proofGrid { grid-template-columns:1fr; } .hero h1 { font-size:2.6rem; } .card,.quote { padding:24px; } .actions { align-items:stretch; flex-direction:column; gap:12px; } .lightLink { justify-content:center; } }
+
+.closed { padding:20px; border:1px solid #00b5a5; border-radius:8px; margin-bottom:24px; max-width:76ch; line-height:1.6; }
