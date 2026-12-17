@@ -21,9 +21,9 @@ export default function FreeSpacePlanPage() {
     <section className={styles.hero}><div className={styles.wrap}>
       <p>Free workplace space planning</p>
       <h1>See what your workplace could become.</h1>
-      <p>Before you commit to a space or a fitout, get a clearer picture of how your people, furniture and rooms could fit together. Our free initial space plan helps turn a list of requirements into a layout you can discuss.</p>
-      <p>For Newcastle and Hunter businesses that have not yet engaged a builder. We confirm suitability and the planning scope with you first.</p>
+      <p>Picture how your people, furniture and rooms could fit together. A free initial space plan turns your requirements into a layout you can discuss before you commit.</p>
       <a href="#space-plan-form" className={styles.button}>Request my free space plan</a>
+      <p>For Newcastle and Hunter businesses that have not yet engaged a builder. Suitability and scope are confirmed first.</p>
     </div></section>
     <section className={styles.wrap} aria-labelledby="planning-clarity"><h2 id="planning-clarity" className={styles.heading}>Clarity before the next commitment.</h2>
       <div className={styles.benefits}>{[
