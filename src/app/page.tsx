@@ -20,11 +20,11 @@ import { ORGANIZATION_ID, SITE_URL } from '@/lib/site-schema'
 export const metadata: Metadata = withPageSeo({
   title: 'Office Fitout Newcastle | Your Office Space',
   description: 'Newcastle-based client-side office fitout planning and project management, with furniture projects across Australia. Your outsourced property team.',
-  alternates: { canonical: SITE_URL },
+  alternates: { canonical: `${SITE_URL}/` },
   openGraph: {
     title: 'Office Fitout Newcastle | Your Office Space',
     description: 'Newcastle-based client-side office fitout planning and project management, with furniture projects across Australia. Your outsourced property team.',
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     images: [{ url: '/og/og-default.png', width: 1200, height: 630, alt: 'Your Office Space commercial workplace services' }],
   },
   twitter: {
@@ -42,7 +42,7 @@ const homeSchema = {
     {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
       name: 'Your Office Space',
       publisher: { '@id': ORGANIZATION_ID },
       inLanguage: 'en-AU',

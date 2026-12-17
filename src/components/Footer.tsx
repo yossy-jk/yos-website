@@ -21,20 +21,19 @@ export default function Footer() {
             <Link href="/" aria-label="Your Office Space home" className="inline-flex mb-4">
               <Image src="/brand/yos-logo-white.png" alt="Your Office Space" width={3148} height={482} className="h-8 w-auto" />
             </Link>
-            <p className="text-white/55 font-light leading-relaxed" style={{ fontSize: '0.875rem' }}>
+            <p className="text-white/55 font-light leading-relaxed text-[0.875rem]">
               {COMPANY_POSITIONING}{' '}
-            <span className="block mt-3 text-teal font-semibold" style={{ fontSize: '0.8rem' }}>{COMPANY_TAGLINE}</span>
+            <span className="block mt-3 text-teal font-semibold text-[0.8rem]">{COMPANY_TAGLINE}</span>
             </p>
           </div>
 
           {/* Services */}
           <div>
-            <p className="text-white/60 font-bold uppercase tracking-[0.25em] mb-5" style={{ fontSize: '0.65rem' }}>Services</p>
+            <p className="text-white/60 font-bold uppercase tracking-[0.25em] mb-5 text-[0.65rem]">Services</p>
             <nav className="flex flex-col gap-3">
               {SERVICE_LINKS.map(link => (
                 <Link key={link.href} href={link.href}
-                  className="text-white/55 font-light no-underline hover:text-white transition-colors"
-                  style={{ fontSize: '0.875rem' }}>
+                  className="text-white/55 font-light no-underline hover:text-white transition-colors text-[0.875rem]">
                   {link.label}
                 </Link>
               ))}
@@ -48,7 +47,7 @@ export default function Footer() {
 
           {/* Resources */}
           <div>
-            <p className="text-white/60 font-bold uppercase tracking-[0.25em] mb-5" style={{ fontSize: '0.65rem' }}>Resources</p>
+            <p className="text-white/60 font-bold uppercase tracking-[0.25em] mb-5 text-[0.65rem]">Resources</p>
             <div className="flex flex-col gap-3">
               {[
                 { label: 'About', href: '/about' },
@@ -60,8 +59,7 @@ export default function Footer() {
                 { label: 'Contact', href: '/contact' },
               ].map(link => (
                 <Link key={link.href} href={link.href}
-                  className="text-white/55 font-light no-underline hover:text-white transition-colors"
-                  style={{ fontSize: '0.875rem' }}>
+                  className="text-white/55 font-light no-underline hover:text-white transition-colors text-[0.875rem]">
                   {link.label}
                 </Link>
               ))}
@@ -70,16 +68,15 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="text-white/60 font-bold uppercase tracking-[0.25em] mb-5" style={{ fontSize: '0.65rem' }}>Get in touch</p>
+            <p className="text-white/60 font-bold uppercase tracking-[0.25em] mb-5 text-[0.65rem]">Get in touch</p>
             <div className="flex flex-col gap-3">
               <PublicEmailLink email={CONTACT.email} className="text-white/80 font-light no-underline hover:text-white transition-colors py-1"
                 style={{ fontSize: '0.875rem' }} />
               <a href={`tel:${CONTACT.phone.replace(/\D/g, '')}`}
-                className="text-white/80 font-light no-underline hover:text-white transition-colors py-1"
-                style={{ fontSize: '0.875rem' }}>
+                className="text-white/80 font-light no-underline hover:text-white transition-colors py-1 text-[0.875rem]">
                 {CONTACT.phone}
               </a>
-              <p className="text-white/55 font-light" style={{ fontSize: '0.78rem', lineHeight: 1.8 }}>
+              <p className="text-white/55 font-light text-[0.78rem] leading-[1.8]">
                 Based in Newcastle<br />Working Australia-wide
               </p>
             </div>
@@ -90,30 +87,27 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4"
           style={{ borderTop: '1px solid rgba(255,255,255,0.07)', paddingTop: '2rem' }}>
           <div className="flex flex-col gap-1">
-            <p className="text-white/55 font-light" style={{ fontSize: '0.78rem' }}>
+            <p className="text-white/55 font-light text-[0.78rem]">
               © {new Date().getFullYear()} Your Office Space Pty Ltd. All rights reserved.
             </p>
-            <p className="text-white/55 font-light" style={{ fontSize: '0.72rem' }}>
+            <p className="text-white/55 font-light text-[0.72rem]">
               Tenant representation is delivered in NSW by Joseph Kelley, Class 2 licensed real estate agent No. 20565455.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-6">
             <Link href="/privacy"
-              className="inline-flex min-h-11 items-center px-1 text-white/55 font-light no-underline hover:text-teal transition-colors"
-              style={{ fontSize: '0.78rem' }}>
+              className="inline-flex min-h-11 items-center px-1 text-white/55 font-light no-underline hover:text-teal transition-colors text-[0.78rem]">
               Privacy Policy
             </Link>
             <PrivacySettingsButton />
             <Link href="/terms"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center px-1 text-white/55 font-light no-underline hover:text-teal transition-colors"
-              style={{ fontSize: '0.78rem' }}>
+              className="inline-flex min-h-11 min-w-11 items-center justify-center px-1 text-white/55 font-light no-underline hover:text-teal transition-colors text-[0.78rem]">
               Terms
             </Link>
             <a
               href="https://www.linkedin.com/company/yourofficespace"
               target="_blank" rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center px-1 text-white/55 font-light no-underline hover:text-teal transition-colors"
-              style={{ fontSize: '0.78rem' }}>
+              className="inline-flex min-h-11 items-center px-1 text-white/55 font-light no-underline hover:text-teal transition-colors text-[0.78rem]">
               LinkedIn →
             </a>
           </div>
