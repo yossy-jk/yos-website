@@ -30,6 +30,7 @@ export const SEARCH_PAGES: SearchResult[] = [
   { title: 'Workspace Builder', description: 'Plan your office layout. rooms, desks, and space requirements.', href: '/resources/workspace-builder', category: 'Tool' },
   { title: 'Lease Health Check', description: 'Start a free conversation about lease dates, costs and your next decision.', href: '/lease-health-check', category: 'Tool' },
   // Pages
+  { title: 'How YOS Works & Business Facts', description: 'Check our ABN, people, project evidence, fees and service responsibilities.', href: '/about/how-we-work', category: 'Page', keywords: 'trust business facts abn company fees evidence reviews' },
   { title: 'Video Guides', description: 'Captioned workplace planning videos with transcripts and companion worksheets.', href: '/videos', category: 'Page', keywords: 'watch video guides' },
   { title: 'Office FitOut Project Management Video', description: 'Who owns the next fitout decision?', href: '/videos/office-fitout-project-management', category: 'Page', keywords: 'watch video fitout responsibility matrix' },
   { title: 'Commercial Lease Renewal Video', description: 'Your lease expiry may not be your action date.', href: '/videos/commercial-lease-renewal', category: 'Page', keywords: 'watch video lease renewal dates' },

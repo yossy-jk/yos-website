@@ -1,0 +1,25 @@
+.hero{background:var(--near-black,#1a1a1a);color:#fff;padding:clamp(8rem,12vw,11rem) 0 clamp(3rem,6vw,6rem)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.06;max-width:18ch;margin:1.2rem 0 1.5rem}
+.hero p{max-width:48rem;line-height:1.8;color:#dedede}
+.section{padding:clamp(3rem,6vw,5rem) 0;scroll-margin-top:7rem}
+.section:nth-of-type(even){background:#f4f3ef}
+.section h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;margin:0 0 1.5rem;max-width:27ch}
+.section h3{font-size:1.3rem;line-height:1.35;margin:0 0 1rem}
+.section p,.section li,.section dd{line-height:1.8;color:#3f4443}
+.section p{max-width:49rem;margin:0 0 1.2rem}
+.section a{color:#00665e;text-decoration:underline;text-underline-offset:.2em}
+.section p a[href],.section dd a[href]{display:inline;min-height:unset}
+.section a:focus-visible,.jump a:focus-visible{outline:3px solid #00b3a4;outline-offset:5px}
+.jump{display:flex;gap:.5rem 1.5rem;flex-wrap:wrap;margin:1.75rem 0 0}
+.jump a{color:#5fe4d7;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.2em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:2rem}
+.card{background:#fff;border:1px solid #d6dbd8;border-radius:.4rem;padding:clamp(1.3rem,3vw,2rem);min-width:0}
+.card ul{padding-left:1.2rem}
+.card li{margin:.65rem 0}
+.facts{display:grid;grid-template-columns:minmax(9rem,1fr) 2fr;max-width:49rem;margin:2rem 0}
+.facts dt,.facts dd{border-bottom:1px solid #d6dbd8;padding:.8rem 0;margin:0}
+.facts dt{font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+.section .actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.8rem 1.4rem;background:#00665e;color:#fff;font-weight:700;text-decoration:none;border-radius:.25rem}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.facts dt{border:0;padding-bottom:0}.facts dd{padding-top:.3rem}.actions a{width:100%}}

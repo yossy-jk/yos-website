@@ -1,3 +1,4 @@
+import { ORGANIZATION_SCHEMA, ORGANIZATION_ID } from '@/lib/site-schema'
 import styles from './case-studies.module.css'
 import Image from 'next/image'
 import { withPageSeo } from '@/lib/page-seo'
@@ -81,7 +82,7 @@ export default function CaseStudiesPage() {
   return (
     <>
 
-      {all.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'YOS case studies', numberOfItems: all.length, itemListElement: all.map((study, index) => ({ '@type': 'ListItem', position: index + 1, url: `https://www.yourofficespace.au/case-studies/${study.slug}` })) }) }} />}
+      {all.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': [ORGANIZATION_SCHEMA, { '@type': 'CollectionPage', '@id': 'https://www.yourofficespace.au/case-studies#page', url: 'https://www.yourofficespace.au/case-studies', name: 'YOS case studies', publisher: { '@id': ORGANIZATION_ID }, mainEntity: { '@type': 'ItemList', name: 'YOS case studies', numberOfItems: all.length, itemListElement: all.map((study, index) => ({ '@type': 'ListItem', position: index + 1, name: study.title, url: `https://www.yourofficespace.au/case-studies/${study.slug}` })) } }] }) }} />}
       <Nav />
 
       <main id="main-content" tabIndex={-1}>
@@ -104,6 +105,7 @@ export default function CaseStudiesPage() {
       {/* ─── GRID ─────────────────────────────────────────── */}
       <section className="bg-white" style={SEC}>
         <div className={WRAP} style={PAD}>
+          <p className="text-charcoal leading-relaxed" style={{ marginBottom: 32 }}>See the scope and outcome of each project, then <Link href="/about/how-we-work" className="text-dark-teal font-semibold underline underline-offset-4">check who does what, our business details and fee disclosure</Link>.</p>
           {all.length === 0 ? (
             <div><p className="text-charcoal text-lg" style={{ marginBottom: 24 }}>Approved case studies will be added when available. Start with a practical guide for your next decision.</p><Button href="/blog" variant="primary">Explore articles &amp; guides</Button></div>
           ) : (

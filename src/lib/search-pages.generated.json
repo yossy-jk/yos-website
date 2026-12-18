@@ -12,6 +12,12 @@
     "category": "Page"
   },
   {
+    "href": "/about/how-we-work",
+    "title": "How We Work, Business Facts & Project Evidence",
+    "description": "Check the people, business facts, fees and published client projects behind Your Office Space, Newcastle’s outsourced property and workplace team.",
+    "category": "Page"
+  },
+  {
     "href": "/about/work-with-yos",
     "title": "Work or Partner with YOS",
     "description": "Join the YOS network. We actively welcome interest from tenant representatives, furniture referral partners and cleaning team members. Tell us about your skills and where you work.",
@@ -103,8 +109,8 @@
   },
   {
     "href": "/free-space-plan",
-    "title": "Free Space Plan Newcastle",
-    "description": "Have not engaged a builder? Request a free space plan for your Newcastle workplace. Share your brief with the YOS outsourced property team.",
+    "title": "Free Office Space Plan Newcastle",
+    "description": "See how your workplace could fit together before you commit. Request a free initial space plan for your Newcastle or Hunter business before engaging a builder.",
     "category": "Page"
   },
   {

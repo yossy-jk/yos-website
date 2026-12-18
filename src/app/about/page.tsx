@@ -80,6 +80,7 @@ export default function AboutPage() {
           ORGANIZATION_SCHEMA,
           ...TEAM.map(member => ({
             "@type": "Person",
+            "@id": `https://www.yourofficespace.au/about#${member.name.toLowerCase().replaceAll(' ', '-')}`,
             "name": member.name,
             "jobTitle": member.title,
             "worksFor": { "@id": ORGANIZATION_ID },
@@ -94,6 +95,7 @@ export default function AboutPage() {
       <CompanyPurpose>
         <p>{COMPANY_TAGLINE}</p>
         <p>Established in 2025 and based in Newcastle, Your Office Space is an outsourced property team. Find It covers tenant representation in NSW and commercial buyers agency, best for businesses moving from leasing to buying. Fit It Out is client-side fitout project management. Furnish It covers furniture projects and the Your Office Furniture online store. Flourish It includes cleaning by the Flourish Team in Newcastle CBD and Lake Macquarie and after-move-in services. Each service has its own agreed scope.</p>
+        <p><Link href="/about/how-we-work" className="no-min-height text-action-teal font-semibold underline underline-offset-4">Check our business facts, responsibilities, fees and project evidence</Link>.</p>
       </CompanyPurpose>
       <section className="bg-warm-grey" style={SEC} aria-labelledby="team-heading">
         <div className={WRAP} style={PAD}>
