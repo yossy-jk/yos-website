@@ -332,7 +332,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     description: post.metaDescription || post.excerpt,
     datePublished: publicationDate,
     dateModified: safeContentDate(post.updatedDate) || publicationDate,
-    author: post.author ? { '@type': post.author === 'Your Office Space' ? 'Organization' : 'Person', name: post.author, url: `https://www.yourofficespace.au${authorProfile?.path || '/about'}` } : undefined,
+    author: post.author ? { '@type': post.author === 'Your Office Space' ? 'Organization' : 'Person', name: post.author, ...(authorProfile ? { '@id': `https://www.yourofficespace.au${authorProfile.path}` } : {}), url: `https://www.yourofficespace.au${authorProfile?.path || '/about'}` } : undefined,
     publisher: ORGANIZATION_SCHEMA,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://www.yourofficespace.au/blog/${post.slug}` },
     image: absoluteAssetUrl(heroImage),
@@ -497,6 +497,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               </div>
 
               <p className={layoutStyles.article48}><Link href={authorProfile?.path || '/about'} className="text-action-teal underline underline-offset-4">Meet {authorProfile ? post.author : 'the YOS team'}</Link></p>
+              <p className={layoutStyles.article48}><Link href="/about/how-we-work#content-standards" className="text-action-teal underline underline-offset-4">How to check our guides and project evidence</Link></p>
               {/* Service links relevant to division */}
               <div className={layoutStyles.article49}>
                 <p className={layoutStyles.article50}>Our services</p>

@@ -1,3 +1,4 @@
+import { BUSINESS_FACTS } from './business-facts'
 import { COMPANY_POSITIONING } from './company-record'
 export const SITE_URL = 'https://www.yourofficespace.au'
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`
@@ -20,6 +21,8 @@ export const ORGANIZATION_SCHEMA = {
   '@type': 'Organization',
   '@id': ORGANIZATION_ID,
   name: 'Your Office Space',
+  legalName: BUSINESS_FACTS.legalName,
+  taxID: BUSINESS_FACTS.taxId,
   url: SITE_URL,
   logo: { '@type': 'ImageObject', url: LOGO_URL },
   telephone: '+61240920733',

@@ -1,3 +1,4 @@
+import { BUSINESS_FACTS } from '@/lib/business-facts'
 import { COMPANY_POSITIONING, COMPANY_TAGLINE } from '@/lib/company-record'
 import PublicEmailLink from '@/components/PublicEmailLink'
 import PrivacySettingsButton from '@/components/PrivacySettingsButton'
@@ -51,6 +52,7 @@ export default function Footer() {
             <div className="flex flex-col gap-3">
               {[
                 { label: 'About', href: '/about' },
+                { label: 'How we work & business facts', href: '/about/how-we-work' },
                 { label: 'Work or Partner with YOS', href: '/about/work-with-yos' },
                 { label: 'Resources', href: '/resources' },
                 { label: 'Free space plan', href: '/free-space-plan' },
@@ -88,7 +90,7 @@ export default function Footer() {
           style={{ borderTop: '1px solid rgba(255,255,255,0.07)', paddingTop: '2rem' }}>
           <div className="flex flex-col gap-1">
             <p className="text-white/55 font-light text-[0.78rem]">
-              © {new Date().getFullYear()} Your Office Space Pty Ltd. All rights reserved.
+              © {new Date().getFullYear()} Your Office Space Pty Ltd. ABN {BUSINESS_FACTS.abn}. All rights reserved.
             </p>
             <p className="text-white/55 font-light text-[0.72rem]">
               Tenant representation is delivered in NSW by Joseph Kelley, Class 2 licensed real estate agent No. 20565455.
