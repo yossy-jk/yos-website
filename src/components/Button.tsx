@@ -9,6 +9,7 @@ interface ButtonProps {
   className?: string
   children: React.ReactNode
   external?: boolean
+  download?: boolean
   disabled?: boolean
   type?: 'button' | 'submit' | 'reset'
 }
@@ -21,6 +22,7 @@ export default function Button({
   className = '',
   children,
   external = false,
+  download = false,
   disabled = false,
   type = 'button',
 }: ButtonProps) {
@@ -56,6 +58,9 @@ export default function Button({
   ].join(' ')
 
   if (href) {
+    if (download) {
+      return <a href={href} download className={combinedClassName}>{children}</a>
+    }
     if (external) {
       return (
         <a href={href} className={combinedClassName} target="_blank" rel="noopener noreferrer nofollow">

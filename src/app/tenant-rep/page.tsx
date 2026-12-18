@@ -268,6 +268,7 @@ export default function Page() {
               fitout project management, furniture and ongoing workplace care.
             </p>
             <div className="tenant-inline-links">
+              <Link href="/blog/office-lease-newcastle-2027-fewer-deals-better-leases">Planning a Newcastle office lease for 2027</Link>
               <Link href="/office-fitout">Fit It Out</Link>
               <Link href="/furniture">Furnish It</Link>
               <Link href="/cleaning">Flourish workplace care</Link>
@@ -490,6 +491,9 @@ export default function Page() {
       </section>
       <section className="tenant-section">
         <div className="tenant-wrap">
+          <h2>Lease negotiation services for NSW businesses</h2>
+          <p>YOS can coordinate the commercial workstream: the premises brief, market comparisons, proposed rent, incentives, outgoings and business instructions. Your solicitor advises on legal terms and documentation. The agreed appointment defines our scope, fees and responsibilities, and negotiated outcomes are not guaranteed.</p>
+          <p><Link href="/blog/commercial-lease-negotiation-tips-australia">Prepare for commercial lease negotiations</Link> with the actual dates, proposed terms and questions for your advisers.</p>
           <p className="tenant-eyebrow">Client case study</p>
           <h2>Recovery Station: the right clinical space in East Maitland.</h2>
           <p>After six months searching, Recovery Station engaged YOS to assess five potential properties and negotiate a suitable tenancy. The lease was signed in August 2026.</p>
@@ -501,7 +505,7 @@ export default function Page() {
           <Link href="/tenant-rep/newcastle">
             Tenant representation in Newcastle
           </Link>
-          <Link href="/not-for-profit-lease-support">Not-for-profit lease support</Link>
+          <Link href="/not-for-profit-lease-support">Free lease support for not-for-profits</Link>
           <Link href="/insights/lease-costs">Understand your lease costs</Link>
           <Link href="/lease-checklist">Before-you-sign checklist</Link>
         </div>

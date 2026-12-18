@@ -1,4 +1,5 @@
 'use client'
+import formStyles from './ContactForm.module.css'
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { sendEnquiry } from '@/lib/enquiry'
@@ -145,12 +146,10 @@ export default function ContactForm({ initialService, entryPage, fixedService = 
 
   const inputClass = (err?: string) => [
     'w-full border outline-none transition-colors font-light',
-    'focus:border-teal',
+    'focus:border-teal', formStyles.field,
     err ? 'border-red-400' : 'border-gray-200 hover:border-gray-300',
   ].join(' ')
-  const style = { padding: '0.85rem 1rem', fontSize: '1rem' }
-  const labelClass = 'block text-near-black font-semibold mb-2'
-  const labelStyle = { fontSize: '0.78rem', letterSpacing: '0.05em' }
+  const labelClass = 'block text-near-black font-semibold mb-2 ' + formStyles.label
 
   return (
     <form onSubmit={handleSubmit} noValidate className="contact-enquiry-form flex flex-col gap-4">
@@ -159,35 +158,35 @@ export default function ContactForm({ initialService, entryPage, fixedService = 
       <input type="text" name="_honey" value={honey} onChange={e => setHoney(e.target.value)} style={{ display: 'none' }} tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="contact-name" className={labelClass} style={labelStyle}>Your name <span className="text-teal">*</span></label>
+          <label htmlFor="contact-name" className={labelClass}>Your name <span className="text-teal">*</span></label>
           <input id="contact-name" name="name" type="text" value={fields.name} onChange={e => set('name')(e.target.value)}
             placeholder="Jane Smith" autoComplete="name"
             required aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'contact-name-error' : undefined}
-            className={inputClass(errors.name)} style={style} />
+            className={inputClass(errors.name)} />
           {errors.name && <p id="contact-name-error" role="alert" className="text-red-500 text-xs mt-1">{errors.name}</p>}
         </div>
         <div>
-          <label htmlFor="contact-email" className={labelClass} style={labelStyle}>Email <span className="text-teal">*</span></label>
+          <label htmlFor="contact-email" className={labelClass}>Email <span className="text-teal">*</span></label>
           <input id="contact-email" name="email" type="email" value={fields.email} onChange={e => set('email')(e.target.value)}
             placeholder="jane@company.com.au" autoComplete="email"
             required aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'contact-email-error' : undefined}
-            className={inputClass(errors.email)} style={style} />
+            className={inputClass(errors.email)} />
           {errors.email && <p id="contact-email-error" role="alert" className="text-red-500 text-xs mt-1">{errors.email}</p>}
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="contact-company" className={labelClass} style={labelStyle}>Business name <span className="font-normal">(optional)</span></label>
+          <label htmlFor="contact-company" className={labelClass}>Business name <span className="font-normal">(optional)</span></label>
           <input id="contact-company" name="company" type="text" value={fields.company} onChange={e => set('company')(e.target.value)}
             placeholder="Acme Pty Ltd" autoComplete="organization"
-            className={inputClass()} style={style} />
+            className={inputClass()} />
         </div>
         <div>
-          <label htmlFor="contact-phone" className={labelClass} style={labelStyle}>Phone <span className="font-normal">(optional)</span></label>
+          <label htmlFor="contact-phone" className={labelClass}>Phone <span className="font-normal">(optional)</span></label>
           <input id="contact-phone" name="phone" type="tel" value={fields.phone} onChange={e => set('phone')(e.target.value)}
             placeholder="0400 000 000" autoComplete="tel"
-            className={inputClass()} style={style} />
+            className={inputClass()} />
         </div>
       </div>
 
@@ -195,7 +194,7 @@ export default function ContactForm({ initialService, entryPage, fixedService = 
         {!showServices && fields.service && <div className="contact-service-summary"><span>Service: <strong>{fields.service}</strong></span><button id="contact-service-change" type="button" onClick={() => { setShowServices(true); window.requestAnimationFrame(() => document.getElementById('contact-service')?.focus()) }} aria-expanded={false}>Change service</button></div>}
         {showServices && <>
         <fieldset id="contact-service" tabIndex={-1} aria-describedby={errors.service ? 'contact-service-error' : undefined} className="outline-none">
-          <legend className={labelClass} style={labelStyle}>What do you need? <span className="text-teal">*</span></legend>
+          <legend className={labelClass}>What do you need? <span className="text-teal">*</span></legend>
           <div className="flex flex-wrap gap-2">
             {SERVICES.map(service => {
               const selected = fields.service === service
@@ -215,11 +214,11 @@ export default function ContactForm({ initialService, entryPage, fixedService = 
       <input type="hidden" name="service" value={fields.service} />
 
       <div>
-        <label htmlFor="contact-message" className={labelClass} style={labelStyle}>Anything else we should know? <span className="text-readable-grey font-normal">(optional)</span></label>
+        <label htmlFor="contact-message" className={labelClass}>Anything else we should know? <span className="text-readable-grey font-normal">(optional)</span></label>
         <textarea id="contact-message" name="message" value={fields.message} onChange={e => set('message')(e.target.value)}
           rows={4} placeholder={messagePlaceholder}
           aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'contact-message-error' : undefined}
-          className={inputClass()} style={{ ...style, resize: 'vertical' as const }} />
+          className={inputClass() + ' ' + formStyles.message} />
         {errors.message && <p id="contact-message-error" role="alert" className="text-red-500 text-xs mt-1">{errors.message}</p>}
       </div>
 

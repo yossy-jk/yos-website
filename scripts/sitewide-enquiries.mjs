@@ -72,21 +72,30 @@ try {
     report.push({ width, path: '/blog', failurePreservesDetails: true, retryId: true })
 
     await page.goto(base + '/not-for-profit-lease-support', { waitUntil: 'networkidle2' })
-    await page.type('#apply input[autocomplete=name]', 'YOS Browser QA')
-    await page.type('#apply input[autocomplete=organization]', 'YOS Community QA')
-    await page.type('#apply input[type=email]', 'qa@example.invalid')
-    const selects = await page.$$('#apply select')
-    await selects[0].select('lease-review'); await selects[1].select('in-lease')
-    await page.type('#apply textarea', 'Please review our lease options.')
-    status = 502
-    await clickSubmit('#apply button[type=submit]')
-    await page.waitForSelector('#apply [role=alert]')
-    assert.equal(await page.$eval('#apply input[type=email]', e => e.value), 'qa@example.invalid')
-    status = 200
-    await clickSubmit('#apply button[type=submit]')
-    await page.waitForFunction(() => document.body.innerText.includes('Application received.'))
-    assert.ok(requests.at(-1).message.includes('Current situation: Currently in a commercial lease'))
-    report.push({ width, path: '/not-for-profit-lease-support', fullDetails: true, retry: true })
+    const closesAt = await page.$eval('#apply', element => element.getAttribute('data-application-closes-at'))
+    assert.ok(Number.isFinite(Date.parse(closesAt)), 'Application deadline must be explicit.')
+    if (Date.now() < Date.parse(closesAt)) {
+      await page.type('#apply input[autocomplete=name]', 'YOS Browser QA')
+      await page.type('#apply input[autocomplete=organization]', 'YOS Community QA')
+      await page.type('#apply input[type=email]', 'qa@example.invalid')
+      const selects = await page.$$('#apply select')
+      await selects[0].select('lease-review'); await selects[1].select('in-lease')
+      await page.type('#apply textarea', 'Please review our lease options.')
+      status = 502
+      await clickSubmit('#apply button[type=submit]')
+      await page.waitForSelector('#apply [role=alert]')
+      assert.equal(await page.$eval('#apply input[type=email]', e => e.value), 'qa@example.invalid')
+      status = 200
+      await clickSubmit('#apply button[type=submit]')
+      await page.waitForFunction(() => document.body.innerText.includes('Application received.'))
+      assert.ok(requests.at(-1).message.includes('Current situation: Currently in a commercial lease'))
+      report.push({ width, path: '/not-for-profit-lease-support', fullDetails: true, retry: true })
+
+    } else {
+      assert.equal(await page.$('#apply form'), null)
+      assert.ok((await page.$eval('#apply', element => element.textContent)).includes('Applications have closed.'))
+      report.push({ width, path: '/not-for-profit-lease-support', applicationsClosed: true })
+    }
 
     await page.goto(base + '/resources/office-size-calculator', { waitUntil: 'networkidle2' })
     await page.type('input[type=number]', '20')

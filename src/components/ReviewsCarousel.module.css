@@ -36,3 +36,17 @@
 @media (min-width: 640px) {
   .dots { grid-template-columns: repeat(8, 44px); }
 }
+
+.source { display:inline-flex; align-items:center; min-height:44px; margin-top:16px; color:#00796D; font-size:.9rem; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+.rotation { display:flex; justify-content:center; margin-top:12px; }
+.rotation button { min-height:44px; padding:8px 12px; border:1px solid #00796D; border-radius:8px; background:white; color:#00594F; font:inherit; cursor:pointer; }
+.rotation button:focus-visible { outline:2px solid #00796D; outline-offset:3px; }
+
+.allReviews { margin-top:24px; padding:20px; border:1px solid #d6d6d6; border-radius:12px; background:#fff; color:#1a1a1a; }
+.allReviews summary { cursor:pointer; font-weight:600; min-height:44px; align-content:center; }
+.allReviews summary:focus-visible { outline:2px solid #00796D; outline-offset:4px; }
+.allReviews ul { list-style:none; padding:0; margin:0; }
+.allReviews li { padding:24px 0; border-top:1px solid #d6d6d6; }
+.allReviews blockquote,.allReviews p { line-height:1.6; overflow-wrap:anywhere; }
+.allReviews p { margin:12px 0; }
+.allReviews a { display:inline-flex; align-items:center; min-height:44px; color:#00796D; text-decoration:underline; text-underline-offset:4px; }

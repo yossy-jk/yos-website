@@ -134,7 +134,7 @@ export default function CleaningPage() {
         <SectionLabel onLight>Office cleaning Newcastle: scope and checklist</SectionLabel>
         <h2 id="office-cleaning-pack" className="text-near-black text-3xl" style={{ marginTop: 20, marginBottom: 24 }}>Compare the same tasks, frequency and standards.</h2>
         <p className="text-charcoal leading-relaxed" style={{ maxWidth: '48rem', marginBottom: 24 }}>List each area, its tasks and the visit pattern. Keep periodic detail work, consumables, access and exclusions visible before comparing proposals. Our guide and four-page planning pack help you prepare that conversation and record quality-review actions.</p>
-        <div className="flex flex-col sm:flex-row gap-4"><Button href="/blog/commercial-cleaning-newcastle-what-to-expect" variant="primary">Read the office cleaning guide</Button><Button href="/guides/workplace-cleaning-scope-checklist.pdf" variant="outline">Download the cleaning pack (PDF)</Button></div>
+        <div className="flex flex-col sm:flex-row gap-4"><Button href="/blog/commercial-cleaning-newcastle-what-to-expect" variant="primary">Read the office cleaning guide</Button><Button href="/guides/workplace-cleaning-scope-checklist.pdf" download variant="outline">Download the cleaning pack (PDF)</Button></div>
         <p className="text-charcoal text-sm" style={{ marginTop: 20 }}>No email required. Current service area: Newcastle CBD and Lake Macquarie. A site inspection and written proposal confirm the actual scope and service arrangements.</p>
       </div></section>
 

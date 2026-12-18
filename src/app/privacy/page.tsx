@@ -114,7 +114,7 @@ export default function PrivacyPage() {
                 <li><strong>Request source and consent records</strong>, campaign labels, the landing page, and the marketing choice, wording and time recorded when you submit.</li>
                 <li><strong>Payment details</strong>, when you choose a paid service. Card processing is handled by Stripe; we do not store card numbers.</li>
                 <li><strong>IP address</strong>, collected automatically for rate limiting purposes (see Third Parties below). Not linked to your identity.</li>
-                <li><strong>Basic browser/device and usage information</strong>, standard server logs used for security and performance monitoring. Unless you turn analytics off, Google Analytics also processes information about pages viewed, device/browser type and approximate location.</li>
+                <li><strong>Basic browser/device and usage information</strong>, standard server logs used for security and performance monitoring. Unless you turn analytics off, Google Analytics also processes information about pages viewed, device/browser type and approximate location. Site search analytics also record topic-filtered search terms, result counts and selected result pages to help us improve content. We mask unrecognised words and suppress searches containing common contact-detail patterns before measurement. Search text is not added to page URLs.</li>
               </ul>
               <p>We do not collect sensitive information (health, financial records, government IDs) unless you voluntarily include it in an enquiry message or optional lease attachment.</p>
             </PrivacySection>

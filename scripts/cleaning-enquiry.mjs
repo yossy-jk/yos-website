@@ -63,7 +63,7 @@ try {
     assert.equal(structure.service, 'Cleaning')
     assert.equal(structure.serviceChooser, false)
     assert.equal(structure.reviewsBeforeServices, true)
-    assert.equal(structure.reviews, 4)
+    assert.equal(structure.reviews, 7)
     assert.equal(structure.overflow, false)
     assert.equal(structure.embed, false)
     for (const link of await page.$$('main a[href="#cleaning-quote-form"]')) {
@@ -98,7 +98,7 @@ try {
     assert.equal(submitted[0].body.submissionId, submitted[1].body.submissionId, 'Retries must reuse the submission ID.')
     assert.ok(submitted.every(item => item.body.source === 'Contact Form - Cleaning'))
     await page.click('[aria-label="Next review"]')
-    assert.equal(await page.$eval('.cleaning-reviews figcaption strong', element => element.textContent), 'Beth Gwalter')
+    assert.equal(await page.$eval('.cleaning-reviews figcaption strong', element => element.textContent), 'Hollie Farcash')
     await page.click('[aria-label="Previous review"]')
     assert.equal(await page.$eval('.cleaning-reviews figcaption strong', element => element.textContent), 'Sophie Collinson')
     await page.click('[aria-label="Show review from Jason Dowdall"]')

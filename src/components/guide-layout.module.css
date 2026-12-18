@@ -1,0 +1,7 @@
+.guide01 { padding: clamp(3rem,6vw,4rem) 1.5rem; }
+.guide02 { max-width: 896px; margin: 0 auto; }
+.guide03 { margin-top: 16px; }
+.guide04 { margin-top: 24px; gap: 24px; }
+.guide05 { margin-top: 8px; }
+.guide06 { margin-top: 24px; }
+.guide07 { margin-top: 20px; display: inline-block; }

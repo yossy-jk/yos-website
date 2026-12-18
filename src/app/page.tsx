@@ -18,19 +18,19 @@ import ReviewsCarousel from '@/components/ReviewsCarousel'
 import { ORGANIZATION_ID, SITE_URL } from '@/lib/site-schema'
 
 export const metadata: Metadata = withPageSeo({
-  title: 'Outsourced Property Team Newcastle | Your Office Space',
-  description: COMPANY_POSITIONING,
-  alternates: { canonical: SITE_URL },
+  title: 'Office Fitout Newcastle | Your Office Space',
+  description: 'Newcastle-based client-side office fitout planning and project management, with furniture projects across Australia. Your outsourced property team.',
+  alternates: { canonical: `${SITE_URL}/` },
   openGraph: {
-    title: 'Outsourced Property Team Newcastle | Your Office Space',
-    description: COMPANY_POSITIONING,
-    url: SITE_URL,
+    title: 'Office Fitout Newcastle | Your Office Space',
+    description: 'Newcastle-based client-side office fitout planning and project management, with furniture projects across Australia. Your outsourced property team.',
+    url: `${SITE_URL}/`,
     images: [{ url: '/og/og-default.png', width: 1200, height: 630, alt: 'Your Office Space commercial workplace services' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Outsourced Property Team Newcastle | Your Office Space',
-    description: COMPANY_POSITIONING,
+    title: 'Office Fitout Newcastle | Your Office Space',
+    description: 'Newcastle-based client-side office fitout planning and project management, with furniture projects across Australia. Your outsourced property team.',
     images: ['/og/og-default.png'],
   },
 })
@@ -42,7 +42,7 @@ const homeSchema = {
     {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
       name: 'Your Office Space',
       publisher: { '@id': ORGANIZATION_ID },
       inLanguage: 'en-AU',
@@ -63,11 +63,16 @@ const services = [
   { label: 'Flourish It', title: 'Commercial Cleaning', copy: 'The Flourish Team: cleaning and after-move-in services.', href: '/cleaning', image: '/images/furniture/space-liverpool-b.jpg' },
 ]
 
-const clientLogos = [
+const relationships: { name: string; src?: string; dark?: boolean }[] = [
   { name: 'Recovery Station', src: '/images/relationships/recovery-station.jpg' },
   { name: 'Dynamic Business Technologies', src: '/client-logos/dynamic-business-technologies.jpg' },
   { name: 'Jirsch Sutherland', src: '/client-logos/jirsch-sutherland.jpg' },
   { name: 'Total Fitouts', src: '/client-logos/total-fitouts.webp', dark: true },
+  { name: 'Skelcon', src: '/images/relationships/skelcon.svg', dark: true },
+  { name: 'Insight Building Services', src: '/images/relationships/insight-building-services.png', dark: true },
+  { name: 'Air Master Australia', src: '/images/relationships/airmaster-australia.png', dark: true },
+  { name: 'Novocastrian Bathroom Solutions', src: '/images/relationships/novocastrian-bathroom-solutions.png' },
+  { name: 'OzChild', src: '/images/relationships/ozchild.png' },
 ]
 
 const showcases = [
@@ -91,7 +96,7 @@ export default function Home() {
           <FadeIn>
             <p className="home-eyebrow home-eyebrow-light">Your outsourced property team</p>
             <h1>Workplace Solutions</h1>
-            <p className="home-hero-copy text-white/85">We partner with businesses to take the strain out of growing.</p><p className="text-white/85" style={{ marginTop: 20, lineHeight: 1.7 }}>{primaryTagline}</p>
+            <p className="home-hero-copy text-white/85">{COMPANY_POSITIONING} We connect workplace planning, budgets, appointed specialists and delivery as your client-side project manager.</p><p className="text-white/85" style={{ marginTop: 20, lineHeight: 1.7 }}>{primaryTagline}</p>
             <div className="home-actions"><Link href="/free-space-plan" className="home-button home-button-primary">Get a free space plan</Link><Link href="/resources/fitout-estimator" className="home-button home-button-ghost">Estimate your FitOut</Link></div><HomeServiceGuide />
           </FadeIn>
         </div>
@@ -112,7 +117,7 @@ export default function Home() {
 
       <section className="home-capability"><div className="site-container home-capability-inner"><div><p className="home-eyebrow">See how we work</p><h2>Review our capability before we talk.</h2><p>Our services, approach and the sectors we support, in one concise document.</p></div><CapabilityDownload label="Download capability statement" variant="primary" /></div></section>
 
-      <section className="home-proof" aria-labelledby="proof-heading"><div className="site-container"><FadeIn><div className="home-section-intro home-section-intro-left"><p className="home-eyebrow">Real relationships</p><h2 id="proof-heading">Client projects.</h2></div></FadeIn><div className="home-logo-grid">{clientLogos.map(logo => <div key={logo.name} className={`home-logo-card ${'dark' in logo && logo.dark ? 'home-logo-card-dark' : ''}`}><Image src={logo.src} alt={`${logo.name} logo`} fill className="object-contain" sizes="180px" /></div>)}</div></div></section>
+      <section className="home-proof" aria-labelledby="proof-heading"><div className="site-container"><FadeIn><div className="home-section-intro home-section-intro-left"><p className="home-eyebrow">Real relationships</p><h2 id="proof-heading">Businesses we work with.</h2></div></FadeIn><div className="home-logo-grid">{relationships.map(relationship => <div key={relationship.name} className={`home-logo-card ${relationship.dark ? 'home-logo-card-dark' : ''}`}>{relationship.src ? <Image src={relationship.src} alt={`${relationship.name} logo`} fill className="object-contain" sizes="180px" /> : <span className="home-relationship-name">{relationship.name}</span>}</div>)}</div></div></section>
 
       <CompanyPurpose compact introduction="An outsourced property team, from the premises decision to after-move-in care." />
 
@@ -124,7 +129,7 @@ export default function Home() {
 
       <section className="home-budget"><div className="site-container home-budget-grid"><FadeIn><div className="home-budget-visual" aria-label="Property, FitOut, furniture and programme are four connected parts of one project budget"><div><span>Property</span></div><div><span>FitOut</span></div><div><span>Furniture</span></div><div><span>Programme</span></div><strong>One brief<br />One budget</strong></div></FadeIn><FadeIn><div><p className="home-eyebrow">Protect the whole picture</p><h2>One budget. A lot of hands reaching for it.</h2><p>Property costs, consultants, contractors, furniture and programme changes all draw from the same project budget.</p><p>As your client-side project manager, YOS makes the trade-offs visible and keeps every decision tied to the workplace outcome.</p><Link href="/office-fitout" className="home-button home-button-outline">How client-side PM works</Link></div></FadeIn></div></section>
 
-      <section className="home-reviews" aria-labelledby="reviews-heading"><div className="site-container"><FadeIn><div className="home-section-intro"><p className="home-eyebrow">Independent Google feedback</p><h2 id="reviews-heading">Nine five-star Google reviews.</h2></div></FadeIn><p style={{ marginTop: 24 }}>Nine five-star Google reviews as at 25 November 2026. Selected client-approved excerpts appear below.</p><div className="mt-10"><ReviewsCarousel reviews={reviews} /></div></div></section>
+      <section className="home-reviews" aria-labelledby="reviews-heading"><div className="site-container"><FadeIn><div className="home-section-intro"><p className="home-eyebrow">Independent Google feedback</p><h2 id="reviews-heading">What our clients say.</h2></div></FadeIn><p style={{ marginTop: 24 }}>Selected excerpts from our clients’ Google reviews.</p><div className="mt-10"><ReviewsCarousel reviews={reviews} /></div><p style={{ marginTop: 24, textAlign: 'center' }}><a href="https://www.google.com/maps/place/Your+Office+Space/data=!4m2!3m1!1s0x0:0x5d31a90a92535385" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">View all reviews on Google<span className="sr-only"> (opens in a new tab)</span></a></p></div></section>
 
       <ServiceFaq items={COMPANY_FAQS} heading="Your outsourced property team: common questions" />
       <section className="home-estimator"><div className="site-container home-estimator-inner"><FadeIn><p className="home-eyebrow">FitOut estimator</p><h2>What could your FitOut cost?</h2><p>Build an indicative range in about two minutes and bring the result into a preliminary budget conversation.</p></FadeIn><Link href="/resources/fitout-estimator" className="home-button home-button-dark">Estimate your FitOut</Link></div></section>
