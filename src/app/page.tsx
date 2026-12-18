@@ -108,7 +108,7 @@ export default function Home() {
       <section aria-labelledby="capability-video-heading" style={{ padding: 'clamp(2rem, 5vw, 4rem) 0', background: '#F5F5F5' }}>
         <div className="site-container">
           <h2 id="capability-video-heading" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)', fontWeight: 700, marginBottom: '1.5rem' }}>See how we support your workplace.</h2>
-          <video controls playsInline preload="none" poster="/videos/yos-one-team-poster.jpg" aria-label="Your Office Space capability video" style={{ width: '100%', aspectRatio: '16 / 9', display: 'block', background: '#191919', borderRadius: '0.5rem' }}>
+          <video controls playsInline preload="none" poster="/videos/yos-one-team-poster.webp" aria-label="Your Office Space capability video" style={{ width: '100%', aspectRatio: '16 / 9', display: 'block', background: '#191919', borderRadius: '0.5rem' }}>
             <source src="/videos/yos-one-team.mp4" type="video/mp4" />
             Your browser does not support video. <a href="/videos/yos-one-team.mp4">Watch the capability video</a>.
           </video>
