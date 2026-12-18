@@ -1,5 +1,4 @@
 import PublicAssistant from '@/components/PublicAssistant'
-import './tenant-rep/tenant-journey.css'
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import AnalyticsConsent from "@/components/AnalyticsConsent";
@@ -54,6 +53,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-AU" className={`scroll-smooth ${montserrat.variable}`}>
+      <head><link rel="describedby" href="/llms.txt" type="text/plain" /></head>
       <body><ScrollManager />{children}<AnalyticsConsent /><PublicAssistant /><ServiceChecklistPopup enabled={process.env.SERVICE_CHECKLISTS_ENABLED === 'true'} /></body>
     </html>
   );

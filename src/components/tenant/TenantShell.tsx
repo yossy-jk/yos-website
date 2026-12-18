@@ -1,3 +1,4 @@
+import '@/app/tenant-rep/tenant-journey.css';
 import type { ReactNode } from "react";
 import Link from "next/link";
 import TenantAttribution from "./TenantAttribution";
