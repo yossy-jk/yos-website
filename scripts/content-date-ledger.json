@@ -353,5 +353,10 @@
     "date": "2026-11-25",
     "hash": "468a7a2e428365df24000ac1a411e2a766b29f24aba67bb3bf594c76536e9e9f",
     "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/about/key-facts": {
+    "date": "2026-12-23",
+    "hash": "27d091fe5786ffd6de9b83c4e9f7660e7cbc1f1e011d73d90f08d09e3427fbf6",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
   }
 }

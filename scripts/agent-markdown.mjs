@@ -43,18 +43,18 @@ export function parity(main,body){
  let cursor=0;for(const word of sourceWords){while(cursor<mdWords.length&&mdWords[cursor]!==word)cursor++;assert(cursor<mdWords.length,`Missing visible word: ${word}`);cursor++}
 }
 if(process.argv[1]===new URL(import.meta.url).pathname){
- const sitemap=fs.readFileSync('.next/server/app/sitemap.xml.body','utf8')
- const entries=[...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(x=>({url:x[1].match(/<loc>(.*?)<\/loc>/)?.[1],date:x[1].match(/<lastmod>(.*?)<\/lastmod>/)?.[1]}))
  const dir='public/_agent-content';fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true})
  const registry={},report=[]
  const probe=net.createServer();await new Promise(resolve=>probe.listen(0,'127.0.0.1',resolve));const port=probe.address().port;await new Promise(resolve=>probe.close(resolve))
  const server=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','--port',String(port)],{stdio:'ignore',env:{...process.env,VERCEL_ENV:'preview'}})
  try {
  let ready=false;for(let i=0;i<120;i++){try{const r=await fetch(`http://127.0.0.1:${port}/sitemap.xml`);if(r.ok){ready=true;break}}catch{}await new Promise(resolve=>setTimeout(resolve,250))}assert(ready,'Isolated build server did not start')
+ const sitemap=await (await fetch(`http://127.0.0.1:${port}/sitemap.xml`)).text()
+ const entries=[...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(x=>({url:x[1].match(/<loc>(.*?)<\/loc>/)?.[1],date:x[1].match(/<lastmod>(.*?)<\/lastmod>/)?.[1]}))
+
  for(const entry of entries){
   const pathname=new URL(entry.url).pathname,filename=pathname==='/'?'index':pathname.slice(1)
-  const file=path.join('.next/server/app',filename+'.html');
-  const html=fs.existsSync(file)?fs.readFileSync(file,'utf8'):await (async()=>{const r=await fetch(`http://127.0.0.1:${port}${pathname}`,{headers:{Accept:'text/html'}});assert(r.ok,`Local capture failed: ${pathname}`);return r.text()})(),{doc,main,body}=markdown(html)
+  const html=await (async()=>{const r=await fetch(`http://127.0.0.1:${port}${pathname}`,{headers:{Accept:'text/html'}});assert(r.ok,`Local capture failed: ${pathname}`);return r.text()})(),{doc,main,body}=markdown(html)
   if(all(doc,n=>n.tagName==='meta'&&attr(n,'name')==='robots').some(n=>/noindex/.test(attr(n,'content'))))continue
   const title=text(all(doc,n=>n.tagName==='title')[0]||{}),canonical=attr(all(doc,n=>n.tagName==='link'&&attr(n,'rel')==='canonical')[0]||{},'href')
   assert(canonical.replace(/\/$/,'')===entry.url.replace(/\/$/,''),`Canonical mismatch: ${pathname}`)
