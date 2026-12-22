@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import PublicEmailLink from '@/components/PublicEmailLink'
 import { ORGANIZATION_SCHEMA } from '@/lib/site-schema'
 import { withPageSeo } from '@/lib/page-seo'
@@ -10,7 +11,7 @@ import { ENQUIRY } from '@/lib/constants'
 export const metadata = withPageSeo({
   title: 'Space Planner | Your Office Space',
   description: 'The YOS online Space Planner is not available yet. Share your furniture brief with our team for a scoped quote.',
-  alternates: { canonical: 'https://www.yourofficespace.au/tools/space-planner' },
+  alternates: { canonical: 'https://www.yourofficespace.au/tools/space-planner' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/tools/space-planner') } },
   openGraph: {
     title: 'Space Planner | Your Office Space',
     description: 'The YOS online Space Planner is not available yet. Request a furniture quote from our team.',

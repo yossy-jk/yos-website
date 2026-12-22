@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import BlogTopicGuides from '@/components/BlogTopicGuides'
 import ContentBreadcrumbs from '@/components/ContentBreadcrumbs'
 import PlanningResources from '@/components/PlanningResources'
@@ -14,7 +15,7 @@ import { withPageSeo } from '@/lib/page-seo'
 export const metadata: Metadata = withPageSeo({
   title: 'Office & Commercial Construction Newcastle | YOS',
   description: 'Client-side commercial construction project management in Newcastle and the Hunter. YOS coordinates your brief, consultants, appointed contractors and handover.',
-  alternates: { canonical: 'https://www.yourofficespace.au/commercial-construction' },
+  alternates: { canonical: 'https://www.yourofficespace.au/commercial-construction' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/commercial-construction') } },
   openGraph: { images: [{ url: '/og/og-office-fitout.png', width: 1200, height: 630, alt: 'Your Office Space commercial project management' }] },
 })
 

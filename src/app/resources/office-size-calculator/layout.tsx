@@ -1,10 +1,11 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import { withPageSeo } from '@/lib/page-seo'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = withPageSeo({
   title: 'Office Size Calculator Australia | Your Office Space',
   description: 'Calculate how much office space your team needs based on staff count, work style and room requirements. Free tool for Newcastle and Australian businesses.',
-  alternates: { canonical: 'https://www.yourofficespace.au/resources/office-size-calculator' },
+  alternates: { canonical: 'https://www.yourofficespace.au/resources/office-size-calculator' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/resources/office-size-calculator') } },
   openGraph: {
     title: 'Office Size Calculator Australia | Your Office Space',
     description: 'Calculate how much office space your team needs based on staff count, work style and room requirements. Free tool for Newcastle and Australian businesses.',

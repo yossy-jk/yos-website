@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import ServiceFaq from '@/components/ServiceFaq'
 import { ORGANIZATION_SCHEMA } from '@/lib/site-schema'
 import { withPageSeo } from '@/lib/page-seo'
@@ -17,7 +18,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = withPageSeo({
   title: 'Newcastle Commercial Property Guides | Your Office Space',
   description: 'Everything Newcastle businesses need to know about commercial property. Tenant representation, lease negotiation, office fitout costs, and commercial cleaning, all local, all practical.',
-  alternates: { canonical: 'https://www.yourofficespace.au/newcastle-commercial-property' },
+  alternates: { canonical: 'https://www.yourofficespace.au/newcastle-commercial-property' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/newcastle-commercial-property') } },
   openGraph: {
     title: 'Newcastle Commercial Property Hub, Your Office Space',
     description: 'Local guides, market updates and practical advice for Newcastle businesses navigating commercial property.',

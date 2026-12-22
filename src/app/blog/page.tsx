@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import BlogTopicGuides from '@/components/BlogTopicGuides'
 import { getBlogCluster } from '@/lib/blog-clusters'
 import { withPageSeo } from '@/lib/page-seo'
@@ -11,7 +12,7 @@ import { getAllPublicPostsAsync, DIVISION_LABELS, DIVISION_COLORS, DIVISION_HERO
 export const metadata = withPageSeo({
   title: 'Blog | Your Office Space',
   description: 'Newcastle commercial and office FitOut, office furniture, commercial cleaning and office construction guides, plus practical leasing and buying insights.',
-  alternates: { canonical: 'https://www.yourofficespace.au/blog' },
+  alternates: { canonical: 'https://www.yourofficespace.au/blog' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/blog') } },
   twitter: { card: 'summary_large_image', title: 'Blog | Your Office Space', description: 'Commercial property insights for Australian business owners. Lease guides, fitout costs, cleaning standards and more.' },
   openGraph: {
     title: 'Blog | Your Office Space',

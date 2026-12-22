@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import PublicEmailLink from '@/components/PublicEmailLink'
 import { ORGANIZATION_SCHEMA } from '@/lib/site-schema'
 import { withPageSeo } from '@/lib/page-seo'
@@ -9,7 +10,7 @@ import FadeIn from '@/components/FadeIn'
 export const metadata = withPageSeo({
   title: 'Privacy Policy | Your Office Space',
   description: 'How Your Office Space collects, uses, and protects your personal information. Governed by the Privacy Act 1988 (Cth).',
-  alternates: { canonical: 'https://www.yourofficespace.au/privacy' },
+  alternates: { canonical: 'https://www.yourofficespace.au/privacy' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/privacy') } },
   openGraph: {
     title: 'Privacy Policy | Your Office Space',
     description: 'How Your Office Space collects, uses, and protects your personal information.',

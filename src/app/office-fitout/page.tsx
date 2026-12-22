@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import Link from 'next/link'
 import { CLIENT_REVIEWS } from '@/lib/client-reviews'
 import ServiceEnquiry from '@/components/ServiceEnquiry'
@@ -20,7 +21,7 @@ import ServiceFaq from '@/components/ServiceFaq'
 export const metadata: Metadata = withPageSeo({
   title: 'Commercial Office Fitouts | Client-side Project Management',
   description: 'Commercial office fitout and design coordination from a Newcastle base. Client-side project management for the brief, budget, appointed contractors and handover.',
-  alternates: { canonical: 'https://www.yourofficespace.au/office-fitout' },
+  alternates: { canonical: 'https://www.yourofficespace.au/office-fitout' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/office-fitout') } },
   openGraph: {
     title: 'Commercial Office Fitouts | Client-side Project Management',
     description: 'Client-side project management connecting the workplace brief, budget, design, procurement, delivery and handover.',

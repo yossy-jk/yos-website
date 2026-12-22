@@ -11,6 +11,10 @@ export function withPageSeo(metadata: Metadata): Metadata {
   const images = metadata.openGraph?.images || [image]
   return {
     ...metadata,
+    alternates: {
+      ...metadata.alternates,
+      ...(typeof canonical === 'string' ? { types: { 'text/markdown': canonical.replace(/\/$/, '') === SITE_URL ? `${SITE_URL}/index.md` : canonical.replace(/\/$/, '') + '.md' } } : {}),
+    },
     openGraph: {
       type: 'website', siteName: 'Your Office Space', locale: 'en_AU',
       title, description,

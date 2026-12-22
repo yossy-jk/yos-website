@@ -56,3 +56,6 @@ credentials/
 /screenshots/home-service-guide/
 
 /screenshots/mobile-menu/
+
+# W3 build-derived public Markdown; generated and parity-tested during build.
+/public/_agent-content/

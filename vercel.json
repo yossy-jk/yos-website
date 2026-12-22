@@ -5,5 +5,25 @@
       "path": "/api/checklist-follow-ups",
       "schedule": "7,22,37,52 * * * *"
     }
+  ],
+  "routes": [
+    {
+      "src": "^/(?!api/|_next/|dashboard/).*",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "continue": true,
+      "transforms": [
+        {
+          "type": "response.headers",
+          "op": "append",
+          "target": {
+            "key": "Vary"
+          },
+          "args": "Accept"
+        }
+      ]
+    }
   ]
 }

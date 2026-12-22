@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import FlourishServicePage from '@/components/FlourishServicePage'
@@ -8,7 +9,7 @@ const service = FLOURISH_SERVICES[2]
 export const metadata = withPageSeo({
   title: service.metaTitle,
   description: service.description,
-  alternates: { canonical: 'https://www.yourofficespace.au/flourish/office-fire-compliance' },
+  alternates: { canonical: 'https://www.yourofficespace.au/flourish/office-fire-compliance' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/flourish/office-fire-compliance') } },
   openGraph: { images: [{ url: service.image, alt: service.imageAlt }] },
 })
 

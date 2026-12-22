@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import FlourishServices from '@/components/FlourishServices'
 import BlogVideo from '@/components/BlogVideo'
 import { getVideoResource, videoSchema } from '@/lib/video-resources'
@@ -37,7 +38,7 @@ export const metadata = withPageSeo({
   title: 'Commercial & Office Cleaning Newcastle | YOS',
   description: 'Commercial and office cleaning for Newcastle CBD and Lake Macquarie. Clear task schedules, monthly quality audits and a tailored quote after a site inspection.',
   twitter: { card: 'summary_large_image', title: 'Commercial Cleaning Newcastle | Your Office Space', description: 'Clear scope, consistent teams wherever possible and direct quality management.' },
-  alternates: { canonical: 'https://www.yourofficespace.au/cleaning' },
+  alternates: { canonical: 'https://www.yourofficespace.au/cleaning' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/cleaning') } },
   openGraph: {
     title: 'Commercial Cleaning Newcastle | Consistent, Accountable, Local | Your Office Space',
     description: 'Office cleaning for Newcastle CBD and Lake Macquarie, with a clear scope, consistent teams wherever possible and regular quality checks.',

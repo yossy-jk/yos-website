@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Network, PhoneCall, Smartphone, Wifi, ArrowUpRight, Check } from 'lucide-react'
@@ -15,7 +16,7 @@ const PATH = '/business-communications-newcastle'
 export const metadata: Metadata = withPageSeo({
   title: 'Business NBN, Fibre & Phone Systems Newcastle | YOS',
   description: 'Business NBN, fibre, phone systems and mobiles in Newcastle through YOS and the telecommunications provider. Compare requirements, plan your move and request address-specific options.',
-  alternates: { canonical: `${SITE_URL}${PATH}` },
+  alternates: { canonical: `${SITE_URL}${PATH}` , types: { 'text/markdown': markdownAddress(`${SITE_URL}${PATH}`) } },
 })
 const services = [
   { id: 'business-nbn', title: 'Business NBN Newcastle', short: 'Internet for the working day', icon: Wifi, copy: 'Start with the services available at your exact premises, then match the plan to your team’s cloud applications, video calls, uploads and everyday work.' },

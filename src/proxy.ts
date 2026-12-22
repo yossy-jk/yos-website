@@ -1,3 +1,5 @@
+import agentPages from '@/lib/agent-pages.generated.json'
+import { prefersMarkdown } from '@/lib/markdown-negotiation'
 /**
  * YOS dashboard route protection.
  *
@@ -41,6 +43,25 @@ function verifyV2Token(token: string, secret: string): boolean {
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl
 
+  // Only generated, indexable content participates. All private/API routes bypass this block.
+  const pages = agentPages as Record<string, { markdown: string }>
+  const page = pages[pathname]
+  const alias = pathname === '/index.md' ? '/' : pathname.endsWith('.md') ? pathname.slice(0, -3) : null
+  if (['GET', 'HEAD'].includes(req.method) && (page || alias !== null)) {
+    const selected = page || (alias !== null ? pages[alias] : undefined)
+    if (alias !== null && !selected) return new NextResponse('Not found', { status: 404 })
+    const canonicalPath = alias !== null ? alias : pathname
+    const canonical = `https://www.yourofficespace.au${canonicalPath === '/' ? '' : canonicalPath}`
+    const response = alias !== null || prefersMarkdown(req.headers.get('accept'))
+      ? NextResponse.rewrite(new URL(`/_agent-content${selected!.markdown}`, req.url))
+      : NextResponse.next()
+    response.headers.set('Vary', 'Accept')
+    response.headers.set('Link', `<${canonical}>; rel="canonical", <${selected!.markdown}>; rel="alternate"; type="text/markdown"`)
+    if (alias !== null || prefersMarkdown(req.headers.get('accept'))) response.headers.set('Content-Type', 'text/markdown; charset=utf-8')
+    if (alias !== null) response.headers.set('X-Robots-Tag', 'noindex')
+    return response
+  }
+
   // Only protect /dashboard/* (not the login page itself)
   if (!pathname.startsWith('/dashboard')) return NextResponse.next()
   if (pathname.startsWith('/dashboard/login')) return NextResponse.next()
@@ -65,5 +86,5 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*'],
+  matcher: ['/((?!api/|_next/|_agent-content/|.*\\.(?:png|jpg|jpeg|webp|avif|svg|ico|pdf|txt|xml|css|js|woff2)$).*)'],
 }

@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import { COMPANY_POSITIONING, COMPANY_TAGLINE, COMPANY_FAQS } from '@/lib/company-record'
 import ServiceFaq from '@/components/ServiceFaq'
 import CompanyPurpose from '@/components/CompanyPurpose'
@@ -20,7 +21,7 @@ import { ORGANIZATION_ID, SITE_URL } from '@/lib/site-schema'
 export const metadata: Metadata = withPageSeo({
   title: 'Office Fitout Newcastle | Your Office Space',
   description: 'Newcastle-based client-side office fitout planning and project management, with furniture projects across Australia. Your outsourced property team.',
-  alternates: { canonical: `${SITE_URL}/` },
+  alternates: { canonical: `${SITE_URL}/` , types: { 'text/markdown': markdownAddress(`${SITE_URL}/`) } },
   openGraph: {
     title: 'Office Fitout Newcastle | Your Office Space',
     description: 'Newcastle-based client-side office fitout planning and project management, with furniture projects across Australia. Your outsourced property team.',

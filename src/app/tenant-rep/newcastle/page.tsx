@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import Link from 'next/link'
 import { TenantLicence } from '@/components/tenant/TenantShell'
 import ServiceEnquiry from '@/components/ServiceEnquiry'
@@ -15,7 +16,7 @@ import Footer from '@/components/Footer'
 export const metadata: Metadata = withPageSeo({
   title: 'Tenant Representative Newcastle | Your Office Space',
   description: 'Tenant representative for Newcastle and Hunter businesses. Compare premises, plan renewals and negotiate commercial lease terms with tenant-side support.',
-  alternates: { canonical: 'https://www.yourofficespace.au/tenant-rep/newcastle' },
+  alternates: { canonical: 'https://www.yourofficespace.au/tenant-rep/newcastle' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/tenant-rep/newcastle') } },
   openGraph: {
 
   images: [{ url: '/og/og-default.png', width: 1200, height: 630, alt: 'Your Office Space' }],

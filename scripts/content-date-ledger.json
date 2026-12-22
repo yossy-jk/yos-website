@@ -1,0 +1,362 @@
+{
+  "/about/how-we-work": {
+    "date": "2026-12-18",
+    "hash": "9214106ea849e605772463d38d22c83005f4077eebe082de1ece6dcd16ea6837",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/about": {
+    "date": "2026-12-18",
+    "hash": "ec8774f8e54d8a5f08063cffe033ec5116e20c59a6958ff014cb772a22211e8d",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/about/work-with-yos": {
+    "date": "2026-10-23",
+    "hash": "3a46e00996f6e2ffb5199d3bec8a9fedf016144ac8ea671ed81e027aa3cbed39",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/blog": {
+    "date": "2026-11-09",
+    "hash": "7e2134a92e5fd6d82474b8f8a36973d429d0ac9bc99ab349b7a9dff749db0ef9",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/business-communications-newcastle": {
+    "date": "2026-11-25",
+    "hash": "f15444342ed14a6c63221ac466d52ed36151ee87a861f4d44fb1b167182bba5e",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/buyers-agency": {
+    "date": "2026-11-25",
+    "hash": "2cd1a77f3f4254633c1d854bef9314ddcbc5226ec797452c8b68151dc39b6ed9",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/case-studies": {
+    "date": "2026-12-18",
+    "hash": "c2a6a977787ebffd19121bc17b1de747c0c0da5ebb4c7200f22d1f3980eab18c",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/checklist-unsubscribe": {
+    "date": "2026-10-22",
+    "hash": "f9e519feb3cffaad66a7ca22b498fcad0582a38aefd518bc220fc577ae0f5173",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/cleaning": {
+    "date": "2026-12-11",
+    "hash": "e053616b556ec013eb47c574665c85001f29e903aa955f8091abdb876352c96e",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/cleaning/work-with-us/cleaning": {
+    "date": "2026-11-25",
+    "hash": "df6677cfb17b25a35870c1335eb85fff167d79ddcbd855810e760c4c2d6a8865",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/cleaning/work-with-us": {
+    "date": "2026-11-25",
+    "hash": "47d2ba014f2e11324e206b5ae051c297454b6a14d1d00923d810fdfcd5fd2d39",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/commercial-construction": {
+    "date": "2026-11-25",
+    "hash": "b7a5150ae48055ea53b22d3aad08a52c141a687bdc2f5a40982435d9ed517fab",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/contact": {
+    "date": "2026-12-11",
+    "hash": "ad09753bd1b23c4b5dcc32048840c1c7391e0a2886d84046078b34434ab86a5e",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/dashboard/login": {
+    "date": "2026-09-28",
+    "hash": "7df5a0f3deacbed46b2aa357926b5f2bf4aa4a09650f58621cf298318e9c4319",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/dashboard": {
+    "date": "2026-09-28",
+    "hash": "26b3c0dbfe34205a5ea87e96e8a160a667d20f0a86faf5f2b541ed73536d0088",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/designer-furniture": {
+    "date": "2026-12-01",
+    "hash": "cf6fcebe544c5fb4d2c24982625fe252773e75ebc4f3dab7446c19e87135ffe3",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/eof-group/furniture": {
+    "date": "2026-11-25",
+    "hash": "4f38bd10793940c6c6cf15c9fbf2493b7d92f1e6de156fb20ed03b5491482f68",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/eof-group/lease-review": {
+    "date": "2026-10-19",
+    "hash": "56ef00aedab2227e6298140b762caf20394a513ebebf22fe8719654937c96b5e",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/eof-group/newcastle": {
+    "date": "2026-11-25",
+    "hash": "602d4d46a2ccdcdc6ba4f4e62001d966108dd2b2580cba119c91a0a6638eb685",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/eof-group": {
+    "date": "2026-11-25",
+    "hash": "00e598cc6f72422e619dc5ffce740862e6e5bd0c68e015db3bc5fd2c279ccc92",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/eof-group/tenant-representation": {
+    "date": "2026-11-25",
+    "hash": "d79ccf2f6e0ea3cd18f58069d2818cdf2f7a8ac09f44d94ea3421b1b046f532f",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/flourish/office-electrical-test-and-tag": {
+    "date": "2026-10-12",
+    "hash": "21ef4344bac3b3599df49cf67ea765a5690357bc71ea1a9a01e821a643001854",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/flourish/office-fire-compliance": {
+    "date": "2026-10-12",
+    "hash": "1c441a9ca0368c8320668211bef23d5f82fcd001d44b96b3451d62354b016a03",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/flourish/office-first-aid-compliance": {
+    "date": "2026-10-12",
+    "hash": "2e999c33de224b38fc9de8c8b5e5528c4acb00f96037a84942a424dbdd8336a7",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/flourish/office-plant-hire-newcastle": {
+    "date": "2026-10-12",
+    "hash": "1835e64710f8bb4d68a9867283a08508e304bbdb3e3d08764ce67c7ebde796a0",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/flourish": {
+    "date": "2026-11-25",
+    "hash": "18bae736f8dfe559ac6c636d52bbf0c093e2692598b10f548ad1ee4214d1f85b",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/free-space-plan": {
+    "date": "2026-12-18",
+    "hash": "faa4a004c6a5b90abfcfc01bda7b92e1020e336ad0dd81bfe2494e3e2878e5c4",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/furniture": {
+    "date": "2026-12-18",
+    "hash": "b8ac6f687f6bd5b637557cd2d1c70b59c1511e2d3e55712a75ce222ce50ccbca",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/insights/lease-costs": {
+    "date": "2026-10-22",
+    "hash": "3cb90e1092eecda23487f9fb4a30c69c0bbb9372114dbe2c658d4f3a110f24de",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/lease-checklist": {
+    "date": "2026-10-15",
+    "hash": "79c0a8350a5290c3d11b5c6ec23115e307426ca989ddd28bc6eb4882dc955c39",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/lease-health-check": {
+    "date": "2026-10-19",
+    "hash": "5431737d832e92d4b60fb3e2ac67cd2f1f9bb125f406505f5ea740d21acafda6",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/lease-review": {
+    "date": "2026-10-19",
+    "hash": "56ef00aedab2227e6298140b762caf20394a513ebebf22fe8719654937c96b5e",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/leaseintel": {
+    "date": "2026-10-19",
+    "hash": "56ef00aedab2227e6298140b762caf20394a513ebebf22fe8719654937c96b5e",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/market-snapshot": {
+    "date": "2026-10-19",
+    "hash": "e60834bd2bd898c876adf866a61e6266316da2f8d3f9abc545c069a94019b44a",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/newcastle-commercial-property": {
+    "date": "2026-11-08",
+    "hash": "7f4198571d0cc9c8aca5c07408eb5f08ba7298950a0f63fb7efa5f509fec502f",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/not-for-profit-lease-support": {
+    "date": "2026-12-16",
+    "hash": "398fe2ae6bddb76614b7801e351e601e92a2a9f8940fb2ef0036801dc9edccc6",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/office-fitout": {
+    "date": "2026-12-14",
+    "hash": "316937567ea1e27ec0d26c0d695355ca4757c910e966af81cb7365737acd2eb7",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/office-fitout-central-coast": {
+    "date": "2026-11-17",
+    "hash": "62cf4f53b4c7e71310d6d279d0f74b634441b04fe109f12691b8197bf9c221ff",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/office-furniture-central-coast": {
+    "date": "2026-11-30",
+    "hash": "5863a3d50a0a8d261d470a455b336218a5ce9b17dd025e02bbb02b0d11ccf9ac",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/": {
+    "date": "2026-12-18",
+    "hash": "4d99d3c81b2f7802732a67817403cfaa82897cd4baac72617cd00051c358516a",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/privacy": {
+    "date": "2026-12-16",
+    "hash": "094c194a9d9559b2e568dc4ff9d681c88f03743b3e209c4a26ed4028c6822781",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/refer": {
+    "date": "2026-10-15",
+    "hash": "6e68895b3add13ae9a41511244e6530c6efd04b5e42758b166b57550c2ce68c5",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/resources/cap-rate-calculator": {
+    "date": "2026-11-08",
+    "hash": "8bfde29d6ad8f27c232dbbf6e89bfdec3b57b6e817cca838f138397a36a5a75b",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/resources/commercial-rent-calculator": {
+    "date": "2026-11-08",
+    "hash": "a2a78b7b2cdf2d4ef44d2099500769744d1a7ed6a9f0dc281cb9a19074fdd913",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/resources/fitout-estimator": {
+    "date": "2026-12-11",
+    "hash": "101ef546e88f508ce2981c0990592a283ee2c51ae4e839480bdec3db4beceb35",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/resources/furniture-quote": {
+    "date": "2026-11-25",
+    "hash": "64e365716f972c4aee27046eb1d2a2132dd51abd68b786dfa773bdda1b6a245c",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/resources/health-check": {
+    "date": "2026-11-25",
+    "hash": "6e2d0eeb4663c2705b3b1e08a92eb6455c8c1aef23211b8a15dbab27f1486a4a",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/resources/land-tax-calculator": {
+    "date": "2026-11-25",
+    "hash": "ceb6473e425a134d9e51bc8c278fd12d207e2ddfab1ad60193d4a9cb76da8c58",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/resources/lease-comparison": {
+    "date": "2026-11-25",
+    "hash": "e9a25174a0ff4b8e788e98f9acc0be2ce80a513f50d87a21fa468b2a039556e7",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/resources/lease-review": {
+    "date": "2026-11-25",
+    "hash": "ae5919459d2abf297de2f508d5ec5d48afd135f91477e8a793c2d5980a05c2cb",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/resources/lease-vs-buy": {
+    "date": "2026-10-15",
+    "hash": "12421cf8905100515c811bbed862e279aa67930cf05a32badca1b209666f180f",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/resources/office-size-calculator": {
+    "date": "2026-11-25",
+    "hash": "8ee3b0e6feab585b126bb54a2c291d42e238cebe3a236673b459fa3f499e5898",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/resources": {
+    "date": "2026-12-10",
+    "hash": "0bfb4db184db05d16c57f0215bb8dabcfb79376c618e8608f03475daa016cb97",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/resources/purchase-checklist": {
+    "date": "2026-11-25",
+    "hash": "bbcf6158c0096394651a29af7f418d25fb632b58aa4c0a2fce5d2a59eebc1a8d",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/resources/relocate-quiz": {
+    "date": "2026-11-25",
+    "hash": "f292143b0f5fa407c4d366fb8659d70c593680f37b40fe556ee659bf0c520216",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/resources/rental-yield-calculator": {
+    "date": "2026-12-11",
+    "hash": "460a1c0bec424170aa55438b3100851fda622382fa54e54e57db4fc91720c610",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/resources/stamp-duty-calculator": {
+    "date": "2026-11-25",
+    "hash": "6d5e791e7e37e84f1a4321908c6aa9e78a846dff55e47beb2d3583d3ccec13fd",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/resources/workspace-builder": {
+    "date": "2026-11-25",
+    "hash": "b8c731978917fc905511fc0248970cb9bbdba43dfadcce6592eccf2a7bd6dfc4",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/tenant-rep/guarantee": {
+    "date": "2026-10-15",
+    "hash": "5ec7f14c5aff43fbca2353e17528e5dd013a7ba4df9a275dd1fdbf9739c1fb00",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/tenant-rep/newcastle": {
+    "date": "2026-10-20",
+    "hash": "b50c8934ea5c644b8abca67e40d2d3e01dfa021354d8837d9acbe4c2abe35532",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/tenant-rep/packages": {
+    "date": "2026-11-08",
+    "hash": "911cdb0d20304f7482c99c53d7635bd62dcfcae7f85b757c52f6fdac2e889ced",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/tenant-rep": {
+    "date": "2026-12-11",
+    "hash": "0e38442544dca08b0a2ca3edcb81eaae2a61fa209fe85b2b3da054b218f35081",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/tenant-rep/payment": {
+    "date": "2026-10-15",
+    "hash": "457f1c400e37e4ec370e5d1b7fca2ed13a4de10152a0c74e6c1c9a844d5395b2",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/tenant-rep/start": {
+    "date": "2026-10-15",
+    "hash": "e1fa2ebef7543213a7963fc99e42969a5a1fef89100b20ddbdaa778f1c45414f",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/terms": {
+    "date": "2026-11-25",
+    "hash": "956798c132016e5fb1e40d5db2808d7a3b2f78b55d029bad474417137e2b3f0d",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/tools/critical-dates": {
+    "date": "2026-11-08",
+    "hash": "428206ad485a4f628d60350b90a4943aebb2879a32349ce84833fcb5c3b7c92a",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/tools/lease-cost-calculator": {
+    "date": "2026-11-08",
+    "hash": "2454696e934583e2647f4f3e850424ba0d218bec84173114b5bf7fb559b95fb4",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/tools/space-planner": {
+    "date": "2026-11-08",
+    "hash": "67841081cd431365822f5b356a49215ee0a902f1ce696c8c6a3a045792b50243",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/tools/time-cost-calculator": {
+    "date": "2026-11-08",
+    "hash": "cc77dc6515c833ec67872c98f24878dd6d2c7e1d7f8c2196d2fcf1ea9d7bc1bf",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/videos": {
+    "date": "2026-11-21",
+    "hash": "181398932ea461d4c02b9edd8a047c40455a48c4eb7e59f2a2ad8bccfbf72f35",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/wholesale": {
+    "date": "2026-11-25",
+    "hash": "468a7a2e428365df24000ac1a411e2a766b29f24aba67bb3bf594c76536e9e9f",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/about/key-facts": {
+    "date": "2026-12-23",
+    "hash": "27d091fe5786ffd6de9b83c4e9f7660e7cbc1f1e011d73d90f08d09e3427fbf6",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  }
+}

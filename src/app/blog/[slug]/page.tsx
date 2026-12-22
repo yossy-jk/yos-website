@@ -13,6 +13,7 @@ import { safeContentDate } from '@/lib/sitemap-content'
 import ContentBreadcrumbs from '@/components/ContentBreadcrumbs'
 import { ORGANIZATION_SCHEMA } from '@/lib/site-schema'
 import { SEARCH_EXCLUDED_BLOG_SLUGS } from '@/lib/search-policy'
+import { markdownAddress } from '@/lib/markdown-address'
 import { absoluteAssetUrl } from '@/lib/page-seo'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: post.metaTitle || `${post.title} | Your Office Space`,
     description: post.metaDescription || post.excerpt,
-    alternates: { canonical: `https://www.yourofficespace.au/blog/${post.slug}` },
+    alternates: { canonical: `https://www.yourofficespace.au/blog/${post.slug}`, ...(!SEARCH_EXCLUDED_BLOG_SLUGS.some(excluded => excluded === post.slug) ? { types: { 'text/markdown': markdownAddress(`https://www.yourofficespace.au/blog/${post.slug}`) } } : {}) },
     robots: SEARCH_EXCLUDED_BLOG_SLUGS.some(slug => slug === post.slug) ? { index: false, follow: true } : undefined,
     openGraph: {
 

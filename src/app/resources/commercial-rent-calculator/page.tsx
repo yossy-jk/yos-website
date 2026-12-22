@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Nav from '@/components/Nav'
@@ -10,7 +11,7 @@ import CommercialRentCalculator from './CommercialRentCalculator'
 
 const title = 'Commercial Rent & Lease Cost Calculator | Your Office Space'
 const description = 'Free commercial rent calculator. See monthly and annual rent, outgoings, GST, a full lease schedule, effective rent after incentives and what the rent means for value.'
-export const metadata: Metadata = withPageSeo({ title, description, robots: { index: true, follow: true }, alternates: { canonical: 'https://www.yourofficespace.au/resources/commercial-rent-calculator' }, openGraph: { title, description, url: 'https://www.yourofficespace.au/resources/commercial-rent-calculator', siteName: 'Your Office Space', locale: 'en_AU', type: 'website', images: [{ url: '/og/og-resources.png', width: 1200, height: 630, alt: 'Commercial property planning tools from Your Office Space' }] }, twitter: { card: 'summary_large_image', title, description, images: ['/og/og-resources.png'] } })
+export const metadata: Metadata = withPageSeo({ title, description, robots: { index: true, follow: true }, alternates: { canonical: 'https://www.yourofficespace.au/resources/commercial-rent-calculator' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/resources/commercial-rent-calculator') } }, openGraph: { title, description, url: 'https://www.yourofficespace.au/resources/commercial-rent-calculator', siteName: 'Your Office Space', locale: 'en_AU', type: 'website', images: [{ url: '/og/og-resources.png', width: 1200, height: 630, alt: 'Commercial property planning tools from Your Office Space' }] }, twitter: { card: 'summary_large_image', title, description, images: ['/og/og-resources.png'] } })
 const faqs = [
   { question: "What's the difference between a net and gross lease?", answer: 'A net lease generally charges outgoings on top of base rent. A gross lease generally includes agreed outgoings in the rent. Actual inclusions, exclusions and adjustments depend on the lease, so check its wording rather than relying only on the label.' },
   { question: 'What are outgoings in a commercial lease?', answer: 'Outgoings are property operating costs that may be payable under the lease, such as rates, insurance or strata costs. Not every category is recoverable in every lease. Confirm the permitted charges, allocation and estimates with your solicitor.' },

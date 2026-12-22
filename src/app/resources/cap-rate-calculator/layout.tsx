@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import { withPageSeo } from '@/lib/page-seo'
 import type { Metadata } from 'next'
 
@@ -5,7 +6,7 @@ export const metadata: Metadata = withPageSeo({
   robots: { index: true, follow: true },
   title: 'Cap Rate Calculator for Commercial Property | Your Office Space',
   description: 'Calculate cap rate, indicative capitalised value or annual NOI from your own assumptions. Free Australian commercial property tool with an NOI helper and clear limits.',
-  alternates: { canonical: 'https://www.yourofficespace.au/resources/cap-rate-calculator' },
+  alternates: { canonical: 'https://www.yourofficespace.au/resources/cap-rate-calculator' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/resources/cap-rate-calculator') } },
   openGraph: {
     title: 'Cap Rate Calculator for Commercial Property | Your Office Space',
     description: 'Calculate cap rate, indicative capitalised value or annual NOI from your own assumptions. Free Australian commercial property tool with an NOI helper and clear limits.',

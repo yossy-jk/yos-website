@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import { withPageSeo } from "@/lib/page-seo";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -20,8 +21,7 @@ export async function generateMetadata({
     title: `${item?.title || "Catalogue"} | Your Office Space`,
     description: item?.description,
     alternates: {
-      canonical: `https://www.yourofficespace.au/catalogues/${catalogue}`,
-    },
+      canonical: `https://www.yourofficespace.au/catalogues/${catalogue}`, types: { 'text/markdown': markdownAddress(`https://www.yourofficespace.au/catalogues/${catalogue}`) } },
     openGraph: {
       images: [
         {

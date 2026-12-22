@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import Link from 'next/link'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
@@ -12,7 +13,7 @@ import styles from './page.module.css'
 export const metadata = withPageSeo({
   title: 'How We Work, Business Facts & Project Evidence | YOS',
   description: 'Check the people, business facts, fees and published client projects behind Your Office Space, Newcastle’s outsourced property and workplace team.',
-  alternates: { canonical: `${SITE_URL}/about/how-we-work` },
+  alternates: { canonical: `${SITE_URL}/about/how-we-work` , types: { 'text/markdown': markdownAddress(`${SITE_URL}/about/how-we-work`) } },
 })
 
 export default function HowWeWorkPage() {

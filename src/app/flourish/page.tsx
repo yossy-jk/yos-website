@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import Link from 'next/link'
 import Image from 'next/image'
 import Nav from '@/components/Nav'
@@ -12,7 +13,7 @@ import { SITE_URL } from '@/lib/site-schema'
 export const metadata = withPageSeo({
   title: 'Flourish Workplace Services Newcastle | Your Office Space',
   description: 'Keep your Newcastle workplace working well with commercial cleaning, office plant hire and coordinated electrical, fire and first aid support.',
-  alternates: { canonical: 'https://www.yourofficespace.au/flourish' },
+  alternates: { canonical: 'https://www.yourofficespace.au/flourish' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/flourish') } },
   openGraph: { images: [{ url: '/images/furniture/space-cogc-wide.jpg', alt: 'Workplace greenery and commercial office furniture' }] },
 })
 

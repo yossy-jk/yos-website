@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import VideoResources from '@/components/VideoResources'
 import BlogTopicGuides from '@/components/BlogTopicGuides'
 import { getAllCaseStudies } from '@/lib/case-studies'
@@ -21,7 +22,7 @@ export const metadata = withPageSeo({
   title: 'Resources & Insights | Your Office Space',
   description: 'Commercial property tools, practical guides and approved client case studies to help Australian businesses plan their next workplace decision.',
   twitter: { card: 'summary_large_image', title: 'Resources | Your Office Space', description: 'Commercial property tools, workplace planning guides and approved Your Office Space client case studies.' },
-  alternates: { canonical: 'https://www.yourofficespace.au/resources' },
+  alternates: { canonical: 'https://www.yourofficespace.au/resources' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/resources') } },
   openGraph: {
     title: 'Resources & Insights | Your Office Space',
     description: 'Commercial property tools, workplace planning guides and approved Your Office Space client case studies.',
