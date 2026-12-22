@@ -1,3 +1,4 @@
+import ServiceDecisionGuide from '@/components/ServiceDecisionGuide'
 import { markdownAddress } from '@/lib/markdown-address'
 import FlourishServices from '@/components/FlourishServices'
 import BlogVideo from '@/components/BlogVideo'
@@ -101,7 +102,7 @@ export default function CleaningPage() {
           <FadeIn delay={200}>
             <p className="text-white/80 font-light leading-relaxed max-w-2xl mb-8 sm:mb-12"
               style={{ fontSize: 'clamp(1.05rem, 2vw, 1.375rem)' }}>
-              Commercial and office cleaning for Newcastle CBD and Lake Macquarie, with a documented Scope of Works, consistent teams wherever possible and quality assurance overseen by Sarah.
+              The Flourish Team provides commercial and office cleaning in Newcastle CBD and Lake Macquarie. Sarah oversees the agreed Scope of Works, client communication and monthly quality assurance. Tell us about your premises, tasks, frequency and access so we can discuss the work and provide a scope-based quote.
             </p>
           </FadeIn>
           <FadeIn delay={300}>
@@ -118,6 +119,8 @@ export default function CleaningPage() {
           </FadeIn>
         </div>
       </section>
+      <ServiceDecisionGuide id="cleaning-decision-guide" title="Before you compare cleaning quotes" facts={[["Scope", "An agreed Scope of Works, visit pattern, access arrangements and monthly quality assurance overseen by Sarah."], ["Where we work", "Ongoing commercial and office cleaning in Newcastle CBD and Lake Macquarie."], ["How pricing works", "A site inspection and written proposal confirm tasks, frequency, periodic work, consumables and exclusions. Compare the same scope across quotes."], ["Your next step", "Send the address, approximate area, current cleaning needs and access requirements. We discuss the site and confirm the proposed service before work starts."]]} evidence={{"href": "/case-studies/ginger-grain-builders-clean-nelson-bay", "label": "See the Ginger Grain builders clean for Total Fitouts Newcastle", "note": "A completed two-day, approximately 150 m\u00b2 builders clean for an existing client in Nelson Bay. Extraction cleaning was excluded. This one-off project does not extend our ongoing cleaning service area."}} />
+
 
       <nav aria-label="Commercial cleaning page sections" className="bg-warm-grey border-b border-black/10">
         <div className="max-w-screen-xl mx-auto flex flex-wrap gap-x-8 gap-y-3" style={{ ...PAD, paddingTop: 24, paddingBottom: 24 }}>
