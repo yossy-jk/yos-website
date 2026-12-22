@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import Link from 'next/link'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
@@ -6,7 +7,7 @@ import ContactForm from '@/components/ContactForm'
 import ServiceFaq from '@/components/ServiceFaq'
 import { withPageSeo } from '@/lib/page-seo'
 import { ORGANIZATION_ID, SITE_URL } from '@/lib/site-schema'
-export const metadata = withPageSeo({ title: "Office Furniture Central Coast | Desks, Chairs & Planning", description: "Plan Central Coast office furniture with YOS. Compare desks, chairs, workstations, storage, delivery and optional installation, or shop Your Office Furniture.", alternates: { canonical: 'https://www.yourofficespace.au/office-furniture-central-coast' } })
+export const metadata = withPageSeo({ title: "Office Furniture Central Coast | Desks, Chairs & Planning", description: "Plan Central Coast office furniture with YOS. Compare desks, chairs, workstations, storage, delivery and optional installation, or shop Your Office Furniture.", alternates: { canonical: 'https://www.yourofficespace.au/office-furniture-central-coast' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/office-furniture-central-coast') } } })
 const section = { padding: 'clamp(3rem,7vw,6rem) 0' }
 const heading = { fontSize: 'clamp(1.9rem,4vw,3rem)', lineHeight: 1.15, marginBottom: 24 }
 const linkClass = 'text-dark-teal font-semibold underline underline-offset-4'

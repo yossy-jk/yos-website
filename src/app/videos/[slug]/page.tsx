@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Nav from '@/components/Nav'
@@ -11,7 +12,7 @@ export function generateStaticParams() { return getVideoResources().map(({ slug 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const resource = getVideoResource((await params).slug)
   if (!resource) return {}
-  return withPageSeo({ title: `${resource.video.name} | YOS Video`, description: resource.video.description, alternates: { canonical: `${SITE_URL}${resource.href}` }, openGraph: { title: resource.video.name, description: resource.video.description, url: `${SITE_URL}${resource.href}`, type: 'website', images: [{ url: resource.video.poster, width: resource.video.width, height: resource.video.height, alt: resource.video.name }] } })
+  return withPageSeo({ title: `${resource.video.name} | YOS Video`, description: resource.video.description, alternates: { canonical: `${SITE_URL}${resource.href}` , types: { 'text/markdown': markdownAddress(`${SITE_URL}${resource.href}`) } }, openGraph: { title: resource.video.name, description: resource.video.description, url: `${SITE_URL}${resource.href}`, type: 'website', images: [{ url: resource.video.poster, width: resource.video.width, height: resource.video.height, alt: resource.video.name }] } })
 }
 export default async function WatchPage({ params }: { params: Promise<{ slug: string }> }) {
   const resource = getVideoResource((await params).slug)

@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import { ORGANIZATION_SCHEMA } from '@/lib/site-schema'
 import { withPageSeo } from '@/lib/page-seo'
 import type { Metadata } from 'next'
@@ -8,7 +9,7 @@ import MarketSnapshotPageContent from './MarketSnapshotPageContent'
 export const metadata: Metadata = withPageSeo({
   title: 'Newcastle Office Market Snapshot, May 2026 | Your Office Space',
   description: 'Read the May 2026 Newcastle office market snapshot, with practical rent, vacancy and supply questions. Ask YOS for a current, brief-specific assessment.',
-  alternates: { canonical: 'https://www.yourofficespace.au/market-snapshot' },
+  alternates: { canonical: 'https://www.yourofficespace.au/market-snapshot' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/market-snapshot') } },
   openGraph: {
     title: 'Newcastle Office Market Snapshot, May 2026 | Your Office Space',
     description: 'Read the May 2026 Newcastle office market snapshot, with practical rent, vacancy and supply questions. Ask YOS for a current, brief-specific assessment.',

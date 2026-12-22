@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import Link from 'next/link'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
@@ -9,7 +10,7 @@ import styles from './page.module.css'
 export const metadata = withPageSeo({
   title: 'Work or Partner with YOS | Tenant Reps, Furniture Referrals & Cleaning',
   description: 'Join the YOS network. We actively welcome interest from tenant representatives, furniture referral partners and cleaning team members. Tell us about your skills and where you work.',
-  alternates: { canonical: 'https://www.yourofficespace.au/about/work-with-yos' },
+  alternates: { canonical: 'https://www.yourofficespace.au/about/work-with-yos' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/about/work-with-yos') } },
 })
 
 const roles = [

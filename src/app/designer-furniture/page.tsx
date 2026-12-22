@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import Image from 'next/image'
 import Link from 'next/link'
 import Nav from '@/components/Nav'
@@ -17,7 +18,7 @@ const faqs = [
 export const metadata = withPageSeo({
   title: 'Custom Powder Coated Furniture Frames for Designers | YOS',
   description: 'Plan 2027 workplace projects with custom powder coating at no extra cost on all workstation and table frames. Made to order, allow 10 to 12 weeks.',
-  alternates: { canonical: 'https://www.yourofficespace.au/designer-furniture' },
+  alternates: { canonical: 'https://www.yourofficespace.au/designer-furniture' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/designer-furniture') } },
   openGraph: { images: [{ url: '/images/blog/powdercoat/frames-hero.png', width: 1920, height: 1080, alt: 'Workstation frames shown in teal, sage and terracotta' }] },
 })
 export default function DesignerFurniturePage() {

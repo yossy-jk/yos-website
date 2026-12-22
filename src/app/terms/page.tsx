@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import PublicEmailLink from '@/components/PublicEmailLink'
 import { ORGANIZATION_SCHEMA } from '@/lib/site-schema'
 import { withPageSeo } from '@/lib/page-seo'
@@ -9,7 +10,7 @@ import SectionLabel from '@/components/SectionLabel'
 export const metadata = withPageSeo({
   title: 'Terms & Conditions | Your Office Space',
   description: 'Terms and conditions governing use of the Your Office Space website and engagement of its services, including LeaseIntel™.',
-  alternates: { canonical: 'https://www.yourofficespace.au/terms' },
+  alternates: { canonical: 'https://www.yourofficespace.au/terms' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/terms') } },
   openGraph: {
     title: 'Terms & Conditions | Your Office Space',
     description: 'Terms and conditions governing use of the Your Office Space website and engagement of its services.',

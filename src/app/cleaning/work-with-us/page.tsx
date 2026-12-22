@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import { withPageSeo } from '@/lib/page-seo'
 import type { Metadata } from 'next'
 import Nav from '@/components/Nav'
@@ -9,7 +10,7 @@ import { BroomIcon, ChairIcon, HandshakeIcon, CheckIcon } from '@/components/Ico
 export const metadata: Metadata = withPageSeo({
   title: 'Commission Sales Partners | Your Office Space',
   description: 'Earn serious commission selling commercial cleaning and office furniture in Newcastle and the Hunter Valley. No base, no cap, just results.',
-  alternates: { canonical: 'https://www.yourofficespace.au/cleaning/work-with-us' },
+  alternates: { canonical: 'https://www.yourofficespace.au/cleaning/work-with-us' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/cleaning/work-with-us') } },
   robots: { index: true, follow: true },
   openGraph: {
 

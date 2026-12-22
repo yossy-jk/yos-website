@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import Link from 'next/link'
 import ServiceEnquiry from '@/components/ServiceEnquiry'
 import WorkplaceGuides from '@/components/WorkplaceGuides'
@@ -16,7 +17,7 @@ import ServiceFaq from '@/components/ServiceFaq'
 export const metadata: Metadata = withPageSeo({
   title: 'Commercial Buyers Agent Newcastle & NSW | YOS',
   description: 'Commercial buyers agent in Newcastle and NSW. Buyer-side property search, due diligence coordination and negotiation for your business premises or commercial brief.',
-  alternates: { canonical: 'https://www.yourofficespace.au/buyers-agency' },
+  alternates: { canonical: 'https://www.yourofficespace.au/buyers-agency' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/buyers-agency') } },
   openGraph: {
     title: 'Commercial Buyers Agent Newcastle & NSW | YOS',
     description: 'Commercial property buying support in NSW, from the brief and search through due diligence coordination, negotiation and handover.',

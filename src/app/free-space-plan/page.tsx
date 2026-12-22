@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import Image from 'next/image'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
@@ -15,7 +16,7 @@ const FAQS = [
   { question: 'Is the free space plan construction documentation?', answer: 'No. It is an initial planning aid. Detailed design, site verification, approvals, engineering and construction documentation are separately scoped with the appropriate professionals.' },
   { question: 'Do I have to appoint YOS or a builder?', answer: 'Submitting the form is a request to discuss the free space plan. It does not sign an agency, project management or building agreement. Any further service is agreed separately.' },
 ] as const
-export const metadata = withPageSeo({ title: 'Free Office Space Plan Newcastle | Your Office Space', description: 'See how your workplace could fit together before you commit. Request a free initial space plan for your Newcastle or Hunter business before engaging a builder.', alternates: { canonical: 'https://www.yourofficespace.au/free-space-plan' } })
+export const metadata = withPageSeo({ title: 'Free Office Space Plan Newcastle | Your Office Space', description: 'See how your workplace could fit together before you commit. Request a free initial space plan for your Newcastle or Hunter business before engaging a builder.', alternates: { canonical: 'https://www.yourofficespace.au/free-space-plan' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/free-space-plan') } } })
 
 export default function FreeSpacePlanPage() {
   return <><Nav /><main id="main-content" tabIndex={-1}>

@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import layoutStyles from './contact-layout.module.css'
 import PublicEmailLink from '@/components/PublicEmailLink'
 import DiscoveryBooking from '@/components/DiscoveryBooking'
@@ -20,7 +21,7 @@ const PAD    = { paddingLeft: 'clamp(1.25rem,3vw,2rem)', paddingRight: 'clamp(1.
 export const metadata = withPageSeo({
   title: 'Contact Your Office Space | Tenant-Side Commercial Advisory',
   description: 'Talk to Your Office Space about tenant representation in NSW, FitOut and furniture Australia-wide, or commercial cleaning in Newcastle and Lake Macquarie.',
-  alternates: { canonical: 'https://www.yourofficespace.au/contact' },
+  alternates: { canonical: 'https://www.yourofficespace.au/contact' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/contact') } },
   twitter: { card: 'summary_large_image', title: 'Contact | Your Office Space', description: 'Get in touch with Your Office Space. First conversation is always free.' },
   openGraph: {
     title: 'Contact Your Office Space | Tenant-Side Commercial Advisory',

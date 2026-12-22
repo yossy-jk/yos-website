@@ -5,5 +5,16 @@
       "path": "/api/checklist-follow-ups",
       "schedule": "7,22,37,52 * * * *"
     }
+  ],
+  "headers": [
+    {
+      "source": "/((?!api/|_next/|dashboard/).*)",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "Accept, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch, Accept-Encoding"
+        }
+      ]
+    }
   ]
 }

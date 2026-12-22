@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import { connection } from 'next/server'
 import { nfpApplicationsOpen, NFP_OFFER_CLOSES_AT } from '@/lib/nfp-offer'
 import Image from 'next/image'
@@ -15,7 +16,7 @@ import styles from './property-support.module.css'
 export const metadata = withPageSeo({
   title: 'Not-for-Profit Property Support Newcastle 2027 | YOS',
   description: 'Property strategy and tenant representation for Newcastle and Hunter not-for-profits. Apply by 23 December for pro bono support in 2027, valued at $5,000 to $10,000 ex GST.',
-  alternates: { canonical: 'https://www.yourofficespace.au/not-for-profit-lease-support' },
+  alternates: { canonical: 'https://www.yourofficespace.au/not-for-profit-lease-support' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/not-for-profit-lease-support') } },
 })
 
 const benefits = [

@@ -1,3 +1,4 @@
+import contentDates from '@/lib/content-dates.generated.json'
 import { getVideoResources } from '@/lib/video-resources'
 import { CATALOGUES } from '@/lib/catalogues'
 import { TENANT_OFFER } from '@/lib/tenant-offer'
@@ -15,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const tenantRoutes = TENANT_OFFER.approvedForPublication ? ['/tenant-rep/packages', '/tenant-rep/guarantee', '/lease-health-check', '/tools/lease-cost-calculator', '/tools/time-cost-calculator', '/tools/critical-dates', '/lease-checklist', '/refer', '/insights/lease-costs'].map(route => ({url: `${BASE}${route}`,changeFrequency:'monthly' as const,priority:0.7})) : []
   // Static lastModified dates reflect documented meaningful page releases; never the build date.
-  return [
+  const entries: MetadataRoute.Sitemap = [
     { url: `${BASE}/free-space-plan`, lastModified: '2026-11-25', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/designer-furniture`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.75 },
     ...tenantRoutes,
@@ -73,4 +74,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.65,
     })),
   ]
+  return entries.map(entry => {
+    const route = new URL(entry.url).pathname
+    const sourceDate = (contentDates as Record<string, string>)[route]
+    // Published article/video dates remain their editorial source of truth.
+    if (route.startsWith('/blog/') || route.startsWith('/case-studies/') || route.startsWith('/videos/')) return entry
+    const existing = entry.lastModified ? String(entry.lastModified).slice(0, 10) : ''
+    return sourceDate && sourceDate > existing ? { ...entry, lastModified: sourceDate } : entry
+  })
 }

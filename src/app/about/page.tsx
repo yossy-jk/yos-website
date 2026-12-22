@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import { COMPANY_POSITIONING, COMPANY_TAGLINE, COMPANY_FAQS } from '@/lib/company-record'
 import { CLIENT_REVIEWS } from '@/lib/client-reviews'
 import CompanyPurpose from '@/components/CompanyPurpose'
@@ -16,7 +17,7 @@ import { ORGANIZATION_ID } from '@/lib/site-schema'
 export const metadata = withPageSeo({
   title: 'About Our Outsourced Property Team Newcastle | YOS',
   description: COMPANY_POSITIONING + ' Established in 2025.',
-  alternates: { canonical: 'https://www.yourofficespace.au/about' },
+  alternates: { canonical: 'https://www.yourofficespace.au/about' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/about') } },
   twitter: { card: 'summary_large_image', title: 'About | Your Office Space Newcastle', description: COMPANY_POSITIONING },
   openGraph: {
     title: 'About | Your Office Space Newcastle',

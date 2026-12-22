@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import Link from 'next/link'
 import { CLIENT_REVIEWS } from '@/lib/client-reviews'
 import { getCaseStudyBySlug } from '@/lib/case-studies'
@@ -24,7 +25,7 @@ import BlogTopicGuides from '@/components/BlogTopicGuides'
 export const metadata: Metadata = withPageSeo({
   title: 'Office & Commercial Furniture Newcastle | YOS',
   description: 'Office furniture Newcastle and Hunter: desks, seating, storage and acoustic panels, with product selection and site-specific supply and installation coordination.',
-  alternates: { canonical: 'https://www.yourofficespace.au/furniture' },
+  alternates: { canonical: 'https://www.yourofficespace.au/furniture' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/furniture') } },
   openGraph: {
     title: 'Office & Commercial Furniture Newcastle | YOS',
     description: 'Commercial furniture specified, quoted, delivered and installed around your people, space, budget and programme.',

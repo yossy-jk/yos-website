@@ -56,10 +56,12 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      { source: '/_agent-content/:path*', headers: [{ key: 'Content-Type', value: 'text/markdown; charset=utf-8' }] },
       {
         source: '/(.*)',
         headers: [
           ...(process.env.VERCEL_ENV === "preview" ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
+          { key: 'Vary', value: 'Accept' },
           // Prevent clickjacking
           { key: 'X-Frame-Options', value: 'DENY' },
           // Prevent MIME sniffing

@@ -91,7 +91,7 @@ for (const relativePath of publicDiscoverySurfaces) {
 
 requireText('src/app/buyers-agency/page.tsx', 'Structure Ready, Finance Ready', 'buyer readiness proposition')
 requireText('src/app/buyers-agency/page.tsx', 'YOS does not provide legal, tax, financial, credit or investment advice.', 'professional-advice disclaimer')
-forbidText('src/app/robots.ts', "'/buyers-agency'", 'Buyers Agency crawler exclusion')
+forbidText('public/robots.txt', 'Disallow: /buyers-agency', 'Buyers Agency crawler exclusion')
 forbidPattern('src/app/buyers-agency/page.tsx', /60%\+|12\+|100%|three times|fee guarantee|best commercial deals/i, 'unverified referral-page claim')
 
 const publicClaimPattern = /more than half|over 50%|74%|\b3x\b|three times (?:the|our|that) fee|fee guarantee|100\+|12\+ years/i

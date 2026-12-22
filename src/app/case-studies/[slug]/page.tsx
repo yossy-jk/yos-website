@@ -1,3 +1,4 @@
+import { markdownAddress } from '@/lib/markdown-address'
 import styles from '../case-studies.module.css'
 import Image from 'next/image'
 import ContentBreadcrumbs from '@/components/ContentBreadcrumbs'
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: cs.metaTitle || `${cs.title} | Your Office Space`,
     description: cs.metaDescription || cs.excerpt,
-    alternates: { canonical: `https://www.yourofficespace.au/case-studies/${cs.slug}` },
+    alternates: { canonical: `https://www.yourofficespace.au/case-studies/${cs.slug}` , types: { 'text/markdown': markdownAddress(`https://www.yourofficespace.au/case-studies/${cs.slug}`) } },
     openGraph: {
 
   images: [{ url: absoluteAssetUrl(cs.heroImage || '/og/og-case-studies.png'), alt: cs.title }],

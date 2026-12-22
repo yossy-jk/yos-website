@@ -1,0 +1,618 @@
+[
+  {
+    "path": "/free-space-plan",
+    "parity": "passed"
+  },
+  {
+    "path": "/designer-furniture",
+    "parity": "passed"
+  },
+  {
+    "path": "/tenant-rep/packages",
+    "parity": "passed"
+  },
+  {
+    "path": "/tenant-rep/guarantee",
+    "parity": "passed"
+  },
+  {
+    "path": "/lease-health-check",
+    "parity": "passed"
+  },
+  {
+    "path": "/tools/lease-cost-calculator",
+    "parity": "passed"
+  },
+  {
+    "path": "/tools/time-cost-calculator",
+    "parity": "passed"
+  },
+  {
+    "path": "/tools/critical-dates",
+    "parity": "passed"
+  },
+  {
+    "path": "/lease-checklist",
+    "parity": "passed"
+  },
+  {
+    "path": "/refer",
+    "parity": "passed"
+  },
+  {
+    "path": "/insights/lease-costs",
+    "parity": "passed"
+  },
+  {
+    "path": "/office-fitout-central-coast",
+    "parity": "passed"
+  },
+  {
+    "path": "/office-furniture-central-coast",
+    "parity": "passed"
+  },
+  {
+    "path": "/videos",
+    "parity": "passed"
+  },
+  {
+    "path": "/videos/office-fitout-quote-comparison-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/videos/commercial-lease-renewal",
+    "parity": "passed"
+  },
+  {
+    "path": "/videos/office-fitout-project-management",
+    "parity": "passed"
+  },
+  {
+    "path": "/videos/office-make-good-planning",
+    "parity": "passed"
+  },
+  {
+    "path": "/videos/commercial-office-cleaning-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/catalogues/furniture",
+    "parity": "passed"
+  },
+  {
+    "path": "/catalogues/acoustics",
+    "parity": "passed"
+  },
+  {
+    "path": "/",
+    "parity": "passed"
+  },
+  {
+    "path": "/business-communications-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/buyers-agency",
+    "parity": "passed"
+  },
+  {
+    "path": "/cleaning/work-with-us",
+    "parity": "passed"
+  },
+  {
+    "path": "/cleaning/work-with-us/cleaning",
+    "parity": "passed"
+  },
+  {
+    "path": "/tenant-rep",
+    "parity": "passed"
+  },
+  {
+    "path": "/tenant-rep/newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/office-fitout",
+    "parity": "passed"
+  },
+  {
+    "path": "/commercial-construction",
+    "parity": "passed"
+  },
+  {
+    "path": "/furniture",
+    "parity": "passed"
+  },
+  {
+    "path": "/cleaning",
+    "parity": "passed"
+  },
+  {
+    "path": "/about/work-with-yos",
+    "parity": "passed"
+  },
+  {
+    "path": "/about/how-we-work",
+    "parity": "passed"
+  },
+  {
+    "path": "/about",
+    "parity": "passed"
+  },
+  {
+    "path": "/contact",
+    "parity": "passed"
+  },
+  {
+    "path": "/privacy",
+    "parity": "passed"
+  },
+  {
+    "path": "/terms",
+    "parity": "passed"
+  },
+  {
+    "path": "/market-snapshot",
+    "parity": "passed"
+  },
+  {
+    "path": "/newcastle-commercial-property",
+    "parity": "passed"
+  },
+  {
+    "path": "/not-for-profit-lease-support",
+    "parity": "passed"
+  },
+  {
+    "path": "/resources",
+    "parity": "passed"
+  },
+  {
+    "path": "/resources/rental-yield-calculator",
+    "parity": "passed"
+  },
+  {
+    "path": "/resources/cap-rate-calculator",
+    "parity": "passed"
+  },
+  {
+    "path": "/resources/commercial-rent-calculator",
+    "parity": "passed"
+  },
+  {
+    "path": "/resources/lease-review",
+    "parity": "passed"
+  },
+  {
+    "path": "/resources/fitout-estimator",
+    "parity": "passed"
+  },
+  {
+    "path": "/resources/lease-comparison",
+    "parity": "passed"
+  },
+  {
+    "path": "/resources/office-size-calculator",
+    "parity": "passed"
+  },
+  {
+    "path": "/resources/workspace-builder",
+    "parity": "passed"
+  },
+  {
+    "path": "/resources/furniture-quote",
+    "parity": "passed"
+  },
+  {
+    "path": "/resources/relocate-quiz",
+    "parity": "passed"
+  },
+  {
+    "path": "/resources/health-check",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog",
+    "parity": "passed"
+  },
+  {
+    "path": "/case-studies",
+    "parity": "passed"
+  },
+  {
+    "path": "/tools/space-planner",
+    "parity": "passed"
+  },
+  {
+    "path": "/flourish",
+    "parity": "passed"
+  },
+  {
+    "path": "/flourish/office-plant-hire-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/flourish/office-electrical-test-and-tag",
+    "parity": "passed"
+  },
+  {
+    "path": "/flourish/office-fire-compliance",
+    "parity": "passed"
+  },
+  {
+    "path": "/flourish/office-first-aid-compliance",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-lease-newcastle-2027-fewer-deals-better-leases",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-fitout-newcastle-2027-planning-guide",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-refurbishment-vs-fitout-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/small-office-fitout-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/experienced-office-furniture-newcastle-joe-kelley",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/humanscale-office-furniture-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-christmas-shutdown-checklist",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-furniture-aftercare-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-furniture-supplier-experience-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/thinkingworks-office-furniture-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/acoustic-desk-screens-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/acoustic-wall-panels-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/diy-commercial-lease-vs-tenant-representative-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/diy-office-furniture-pickup-assembly-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/hanging-acoustic-ceiling-panels-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/workplace-acoustics-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/custom-powder-coated-office-furniture-2027",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-furniture-delivery-installation-australia",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/after-hours-office-cleaning-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-cleaning-frequency-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/newcastle-office-furniture-workplace-examples",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/landlord-tenant-fitout-works-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-fitout-approvals-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-fitout-design-brief-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-fitout-readiness-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-fitout-variations-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-refurbishment-newcastle-stay-open",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/central-coast-office-fitout-furniture-planning",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/best-office-furniture-companies-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/tenant-representatives-commercial-buyers-agents-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/compare-office-construction-quotes-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/free-commercial-property-tools-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/rental-income-commercial-property-value-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/new-commercial-property-newcastle-2027-2028",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/boardroom-office-furniture-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/commercial-cleaning-cost-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/how-long-to-find-office-space-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-fitout-timeline-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/switch-commercial-cleaning-company-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-chairs-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-desks-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-fitout-newcastle-planning-checklist",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/christmas-office-refresh-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/flexible-office-layout-hybrid-teams-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/commercial-lease-renewal-newcastle-timeline",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/buy-office-furniture-before-lease-expiry",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/commercial-buyers-agent-brief-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/commercial-construction-project-manager-vs-builder-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/compare-office-furniture-quotes-installed-cost",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-furniture-budget-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-furniture-installation-checklist-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-furniture-reuse-audit-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/standard-modified-custom-office-furniture-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/tenant-representation-brief-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/adaptable-office-furniture-growth-relocation",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/buying-business-premises-five-year-fit",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/commercial-cleaning-scope-busier-office",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-fitout-handover-checklist",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/renew-or-relocate-commercial-lease",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/height-adjustable-desks-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-furniture-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-relocation-checklist",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/tenant-rep-vs-leasing-agent-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/gross-lease-vs-net-lease-newcastle-guide",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/residential-vs-commercial-construction-nsw",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/commercial-furniture-supplier-guide-australia",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-fitout-guide-australia-2026",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/not-for-profit-office-space-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/landlord-leverage-60-days",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/12-months-lease-strategy",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/buying-vs-leasing-commercial-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/commercial-lease-negotiation-tips-australia",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/commercial-tenant-rights-nsw",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/how-to-negotiate-rent-free-period-commercial-lease",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/hunter-valley-commercial-property-market-2026",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/make-good-obligations-commercial-lease-cost",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/net-effective-rent-commercial-lease-explained",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/off-market-commercial-property-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-space-per-person-australia",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/what-is-tenant-representation-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/commercial-fitout-cost-newcastle-2026",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/commercial-cleaning-newcastle-what-to-expect",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/buying-commercial-property-newcastle-2026",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/how-to-compare-commercial-leases",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/office-fitout-cost-guide-australia-2026",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/what-good-commercial-cleaning-looks-like",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/how-to-buy-commercial-property-australia",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/5-questions-before-signing-commercial-lease",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/commercial-property-due-diligence-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/case-studies/cardiff-reception-makeover-office-furniture-newcastle",
+    "parity": "passed"
+  },
+  {
+    "path": "/case-studies/ginger-grain-builders-clean-nelson-bay",
+    "parity": "passed"
+  },
+  {
+    "path": "/case-studies/dbt-boardroom-refresh",
+    "parity": "passed"
+  },
+  {
+    "path": "/case-studies/recovery-station-east-maitland-tenant-representation",
+    "parity": "passed"
+  }
+]

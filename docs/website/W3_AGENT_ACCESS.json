@@ -1,0 +1,812 @@
+[
+  {
+    "path": "/",
+    "userAgent": "Chrome",
+    "status": 200,
+    "milliseconds": 109,
+    "rawMainSha256": "548bf6365fa4b56f121c9006240d37451622810e89a3acb22811cd06cae5b86e",
+    "rawMainCharacters": 8306,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/",
+    "userAgent": "Googlebot",
+    "status": 200,
+    "milliseconds": 125,
+    "rawMainSha256": "548bf6365fa4b56f121c9006240d37451622810e89a3acb22811cd06cae5b86e",
+    "rawMainCharacters": 8306,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/",
+    "userAgent": "Bingbot",
+    "status": 200,
+    "milliseconds": 125,
+    "rawMainSha256": "548bf6365fa4b56f121c9006240d37451622810e89a3acb22811cd06cae5b86e",
+    "rawMainCharacters": 8306,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/",
+    "userAgent": "OAI-SearchBot",
+    "status": 200,
+    "milliseconds": 108,
+    "rawMainSha256": "548bf6365fa4b56f121c9006240d37451622810e89a3acb22811cd06cae5b86e",
+    "rawMainCharacters": 8306,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/",
+    "userAgent": "ChatGPT-User",
+    "status": 200,
+    "milliseconds": 83,
+    "rawMainSha256": "548bf6365fa4b56f121c9006240d37451622810e89a3acb22811cd06cae5b86e",
+    "rawMainCharacters": 8306,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/",
+    "userAgent": "GPTBot",
+    "status": 200,
+    "milliseconds": 112,
+    "rawMainSha256": "548bf6365fa4b56f121c9006240d37451622810e89a3acb22811cd06cae5b86e",
+    "rawMainCharacters": 8306,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/",
+    "userAgent": "PerplexityBot",
+    "status": 200,
+    "milliseconds": 84,
+    "rawMainSha256": "548bf6365fa4b56f121c9006240d37451622810e89a3acb22811cd06cae5b86e",
+    "rawMainCharacters": 8306,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/",
+    "userAgent": "Claude-SearchBot",
+    "status": 200,
+    "milliseconds": 83,
+    "rawMainSha256": "548bf6365fa4b56f121c9006240d37451622810e89a3acb22811cd06cae5b86e",
+    "rawMainCharacters": 8306,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/",
+    "userAgent": "Claude-User",
+    "status": 200,
+    "milliseconds": 84,
+    "rawMainSha256": "548bf6365fa4b56f121c9006240d37451622810e89a3acb22811cd06cae5b86e",
+    "rawMainCharacters": 8306,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/",
+    "userAgent": "ClaudeBot",
+    "status": 403,
+    "milliseconds": 72,
+    "rawMainSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rawMainCharacters": 0,
+    "sameMainAsChrome": false
+  },
+  {
+    "path": "/tenant-rep",
+    "userAgent": "Chrome",
+    "status": 200,
+    "milliseconds": 86,
+    "rawMainSha256": "bd50e60dbf0ff0831fd5a9800af68335f356d5c30223338ddd2017e19c6f56e1",
+    "rawMainCharacters": 15340,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/tenant-rep",
+    "userAgent": "Googlebot",
+    "status": 200,
+    "milliseconds": 74,
+    "rawMainSha256": "bd50e60dbf0ff0831fd5a9800af68335f356d5c30223338ddd2017e19c6f56e1",
+    "rawMainCharacters": 15340,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/tenant-rep",
+    "userAgent": "Bingbot",
+    "status": 200,
+    "milliseconds": 79,
+    "rawMainSha256": "bd50e60dbf0ff0831fd5a9800af68335f356d5c30223338ddd2017e19c6f56e1",
+    "rawMainCharacters": 15340,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/tenant-rep",
+    "userAgent": "OAI-SearchBot",
+    "status": 200,
+    "milliseconds": 89,
+    "rawMainSha256": "bd50e60dbf0ff0831fd5a9800af68335f356d5c30223338ddd2017e19c6f56e1",
+    "rawMainCharacters": 15340,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/tenant-rep",
+    "userAgent": "ChatGPT-User",
+    "status": 200,
+    "milliseconds": 67,
+    "rawMainSha256": "bd50e60dbf0ff0831fd5a9800af68335f356d5c30223338ddd2017e19c6f56e1",
+    "rawMainCharacters": 15340,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/tenant-rep",
+    "userAgent": "GPTBot",
+    "status": 200,
+    "milliseconds": 85,
+    "rawMainSha256": "bd50e60dbf0ff0831fd5a9800af68335f356d5c30223338ddd2017e19c6f56e1",
+    "rawMainCharacters": 15340,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/tenant-rep",
+    "userAgent": "PerplexityBot",
+    "status": 200,
+    "milliseconds": 75,
+    "rawMainSha256": "bd50e60dbf0ff0831fd5a9800af68335f356d5c30223338ddd2017e19c6f56e1",
+    "rawMainCharacters": 15340,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/tenant-rep",
+    "userAgent": "Claude-SearchBot",
+    "status": 200,
+    "milliseconds": 94,
+    "rawMainSha256": "bd50e60dbf0ff0831fd5a9800af68335f356d5c30223338ddd2017e19c6f56e1",
+    "rawMainCharacters": 15340,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/tenant-rep",
+    "userAgent": "Claude-User",
+    "status": 200,
+    "milliseconds": 88,
+    "rawMainSha256": "bd50e60dbf0ff0831fd5a9800af68335f356d5c30223338ddd2017e19c6f56e1",
+    "rawMainCharacters": 15340,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/tenant-rep",
+    "userAgent": "ClaudeBot",
+    "status": 403,
+    "milliseconds": 55,
+    "rawMainSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rawMainCharacters": 0,
+    "sameMainAsChrome": false
+  },
+  {
+    "path": "/office-fitout",
+    "userAgent": "Chrome",
+    "status": 200,
+    "milliseconds": 109,
+    "rawMainSha256": "86ef36ad0cb1d5b41cef66d654413dc7a482d8f9bbbbe08b2a3d40f1fe738ccf",
+    "rawMainCharacters": 18526,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/office-fitout",
+    "userAgent": "Googlebot",
+    "status": 200,
+    "milliseconds": 76,
+    "rawMainSha256": "86ef36ad0cb1d5b41cef66d654413dc7a482d8f9bbbbe08b2a3d40f1fe738ccf",
+    "rawMainCharacters": 18526,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/office-fitout",
+    "userAgent": "Bingbot",
+    "status": 200,
+    "milliseconds": 87,
+    "rawMainSha256": "86ef36ad0cb1d5b41cef66d654413dc7a482d8f9bbbbe08b2a3d40f1fe738ccf",
+    "rawMainCharacters": 18526,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/office-fitout",
+    "userAgent": "OAI-SearchBot",
+    "status": 200,
+    "milliseconds": 68,
+    "rawMainSha256": "86ef36ad0cb1d5b41cef66d654413dc7a482d8f9bbbbe08b2a3d40f1fe738ccf",
+    "rawMainCharacters": 18526,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/office-fitout",
+    "userAgent": "ChatGPT-User",
+    "status": 200,
+    "milliseconds": 119,
+    "rawMainSha256": "86ef36ad0cb1d5b41cef66d654413dc7a482d8f9bbbbe08b2a3d40f1fe738ccf",
+    "rawMainCharacters": 18526,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/office-fitout",
+    "userAgent": "GPTBot",
+    "status": 200,
+    "milliseconds": 121,
+    "rawMainSha256": "86ef36ad0cb1d5b41cef66d654413dc7a482d8f9bbbbe08b2a3d40f1fe738ccf",
+    "rawMainCharacters": 18526,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/office-fitout",
+    "userAgent": "PerplexityBot",
+    "status": 200,
+    "milliseconds": 86,
+    "rawMainSha256": "86ef36ad0cb1d5b41cef66d654413dc7a482d8f9bbbbe08b2a3d40f1fe738ccf",
+    "rawMainCharacters": 18526,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/office-fitout",
+    "userAgent": "Claude-SearchBot",
+    "status": 200,
+    "milliseconds": 102,
+    "rawMainSha256": "86ef36ad0cb1d5b41cef66d654413dc7a482d8f9bbbbe08b2a3d40f1fe738ccf",
+    "rawMainCharacters": 18526,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/office-fitout",
+    "userAgent": "Claude-User",
+    "status": 200,
+    "milliseconds": 89,
+    "rawMainSha256": "86ef36ad0cb1d5b41cef66d654413dc7a482d8f9bbbbe08b2a3d40f1fe738ccf",
+    "rawMainCharacters": 18526,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/office-fitout",
+    "userAgent": "ClaudeBot",
+    "status": 403,
+    "milliseconds": 64,
+    "rawMainSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rawMainCharacters": 0,
+    "sameMainAsChrome": false
+  },
+  {
+    "path": "/furniture",
+    "userAgent": "Chrome",
+    "status": 200,
+    "milliseconds": 85,
+    "rawMainSha256": "c275c90bc7bcc79aa0b09b56d47730a7943887d7a41aaa6aeb79714bfd465f45",
+    "rawMainCharacters": 27314,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/furniture",
+    "userAgent": "Googlebot",
+    "status": 200,
+    "milliseconds": 97,
+    "rawMainSha256": "c275c90bc7bcc79aa0b09b56d47730a7943887d7a41aaa6aeb79714bfd465f45",
+    "rawMainCharacters": 27314,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/furniture",
+    "userAgent": "Bingbot",
+    "status": 200,
+    "milliseconds": 152,
+    "rawMainSha256": "c275c90bc7bcc79aa0b09b56d47730a7943887d7a41aaa6aeb79714bfd465f45",
+    "rawMainCharacters": 27314,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/furniture",
+    "userAgent": "OAI-SearchBot",
+    "status": 200,
+    "milliseconds": 150,
+    "rawMainSha256": "c275c90bc7bcc79aa0b09b56d47730a7943887d7a41aaa6aeb79714bfd465f45",
+    "rawMainCharacters": 27314,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/furniture",
+    "userAgent": "ChatGPT-User",
+    "status": 200,
+    "milliseconds": 91,
+    "rawMainSha256": "c275c90bc7bcc79aa0b09b56d47730a7943887d7a41aaa6aeb79714bfd465f45",
+    "rawMainCharacters": 27314,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/furniture",
+    "userAgent": "GPTBot",
+    "status": 200,
+    "milliseconds": 103,
+    "rawMainSha256": "c275c90bc7bcc79aa0b09b56d47730a7943887d7a41aaa6aeb79714bfd465f45",
+    "rawMainCharacters": 27314,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/furniture",
+    "userAgent": "PerplexityBot",
+    "status": 200,
+    "milliseconds": 105,
+    "rawMainSha256": "c275c90bc7bcc79aa0b09b56d47730a7943887d7a41aaa6aeb79714bfd465f45",
+    "rawMainCharacters": 27314,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/furniture",
+    "userAgent": "Claude-SearchBot",
+    "status": 200,
+    "milliseconds": 105,
+    "rawMainSha256": "c275c90bc7bcc79aa0b09b56d47730a7943887d7a41aaa6aeb79714bfd465f45",
+    "rawMainCharacters": 27314,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/furniture",
+    "userAgent": "Claude-User",
+    "status": 200,
+    "milliseconds": 104,
+    "rawMainSha256": "c275c90bc7bcc79aa0b09b56d47730a7943887d7a41aaa6aeb79714bfd465f45",
+    "rawMainCharacters": 27314,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/furniture",
+    "userAgent": "ClaudeBot",
+    "status": 403,
+    "milliseconds": 47,
+    "rawMainSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rawMainCharacters": 0,
+    "sameMainAsChrome": false
+  },
+  {
+    "path": "/cleaning",
+    "userAgent": "Chrome",
+    "status": 200,
+    "milliseconds": 96,
+    "rawMainSha256": "386c3332b98c5345b6be8a7720bddd05a69d57782d7bc76aa023e314af723747",
+    "rawMainCharacters": 14180,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/cleaning",
+    "userAgent": "Googlebot",
+    "status": 200,
+    "milliseconds": 129,
+    "rawMainSha256": "386c3332b98c5345b6be8a7720bddd05a69d57782d7bc76aa023e314af723747",
+    "rawMainCharacters": 14180,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/cleaning",
+    "userAgent": "Bingbot",
+    "status": 200,
+    "milliseconds": 73,
+    "rawMainSha256": "386c3332b98c5345b6be8a7720bddd05a69d57782d7bc76aa023e314af723747",
+    "rawMainCharacters": 14180,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/cleaning",
+    "userAgent": "OAI-SearchBot",
+    "status": 200,
+    "milliseconds": 82,
+    "rawMainSha256": "386c3332b98c5345b6be8a7720bddd05a69d57782d7bc76aa023e314af723747",
+    "rawMainCharacters": 14180,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/cleaning",
+    "userAgent": "ChatGPT-User",
+    "status": 200,
+    "milliseconds": 175,
+    "rawMainSha256": "386c3332b98c5345b6be8a7720bddd05a69d57782d7bc76aa023e314af723747",
+    "rawMainCharacters": 14180,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/cleaning",
+    "userAgent": "GPTBot",
+    "status": 200,
+    "milliseconds": 109,
+    "rawMainSha256": "386c3332b98c5345b6be8a7720bddd05a69d57782d7bc76aa023e314af723747",
+    "rawMainCharacters": 14180,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/cleaning",
+    "userAgent": "PerplexityBot",
+    "status": 200,
+    "milliseconds": 109,
+    "rawMainSha256": "386c3332b98c5345b6be8a7720bddd05a69d57782d7bc76aa023e314af723747",
+    "rawMainCharacters": 14180,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/cleaning",
+    "userAgent": "Claude-SearchBot",
+    "status": 200,
+    "milliseconds": 65,
+    "rawMainSha256": "386c3332b98c5345b6be8a7720bddd05a69d57782d7bc76aa023e314af723747",
+    "rawMainCharacters": 14180,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/cleaning",
+    "userAgent": "Claude-User",
+    "status": 200,
+    "milliseconds": 124,
+    "rawMainSha256": "386c3332b98c5345b6be8a7720bddd05a69d57782d7bc76aa023e314af723747",
+    "rawMainCharacters": 14180,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/cleaning",
+    "userAgent": "ClaudeBot",
+    "status": 403,
+    "milliseconds": 59,
+    "rawMainSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rawMainCharacters": 0,
+    "sameMainAsChrome": false
+  },
+  {
+    "path": "/buyers-agency",
+    "userAgent": "Chrome",
+    "status": 200,
+    "milliseconds": 93,
+    "rawMainSha256": "74c85a2cda1099426bcd6cec14a8865e9ba8585f338e159d7d2a5c59ab9cb4f3",
+    "rawMainCharacters": 7983,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/buyers-agency",
+    "userAgent": "Googlebot",
+    "status": 200,
+    "milliseconds": 101,
+    "rawMainSha256": "74c85a2cda1099426bcd6cec14a8865e9ba8585f338e159d7d2a5c59ab9cb4f3",
+    "rawMainCharacters": 7983,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/buyers-agency",
+    "userAgent": "Bingbot",
+    "status": 200,
+    "milliseconds": 80,
+    "rawMainSha256": "74c85a2cda1099426bcd6cec14a8865e9ba8585f338e159d7d2a5c59ab9cb4f3",
+    "rawMainCharacters": 7983,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/buyers-agency",
+    "userAgent": "OAI-SearchBot",
+    "status": 200,
+    "milliseconds": 75,
+    "rawMainSha256": "74c85a2cda1099426bcd6cec14a8865e9ba8585f338e159d7d2a5c59ab9cb4f3",
+    "rawMainCharacters": 7983,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/buyers-agency",
+    "userAgent": "ChatGPT-User",
+    "status": 200,
+    "milliseconds": 66,
+    "rawMainSha256": "74c85a2cda1099426bcd6cec14a8865e9ba8585f338e159d7d2a5c59ab9cb4f3",
+    "rawMainCharacters": 7983,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/buyers-agency",
+    "userAgent": "GPTBot",
+    "status": 200,
+    "milliseconds": 79,
+    "rawMainSha256": "74c85a2cda1099426bcd6cec14a8865e9ba8585f338e159d7d2a5c59ab9cb4f3",
+    "rawMainCharacters": 7983,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/buyers-agency",
+    "userAgent": "PerplexityBot",
+    "status": 200,
+    "milliseconds": 90,
+    "rawMainSha256": "74c85a2cda1099426bcd6cec14a8865e9ba8585f338e159d7d2a5c59ab9cb4f3",
+    "rawMainCharacters": 7983,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/buyers-agency",
+    "userAgent": "Claude-SearchBot",
+    "status": 200,
+    "milliseconds": 83,
+    "rawMainSha256": "74c85a2cda1099426bcd6cec14a8865e9ba8585f338e159d7d2a5c59ab9cb4f3",
+    "rawMainCharacters": 7983,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/buyers-agency",
+    "userAgent": "Claude-User",
+    "status": 200,
+    "milliseconds": 71,
+    "rawMainSha256": "74c85a2cda1099426bcd6cec14a8865e9ba8585f338e159d7d2a5c59ab9cb4f3",
+    "rawMainCharacters": 7983,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/buyers-agency",
+    "userAgent": "ClaudeBot",
+    "status": 403,
+    "milliseconds": 43,
+    "rawMainSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rawMainCharacters": 0,
+    "sameMainAsChrome": false
+  },
+  {
+    "path": "/commercial-construction",
+    "userAgent": "Chrome",
+    "status": 200,
+    "milliseconds": 78,
+    "rawMainSha256": "58a51e7cfb2ce7eea0c1e8413f7df61734d57c87d256902c6d4bfde868ef07b0",
+    "rawMainCharacters": 6279,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/commercial-construction",
+    "userAgent": "Googlebot",
+    "status": 200,
+    "milliseconds": 83,
+    "rawMainSha256": "58a51e7cfb2ce7eea0c1e8413f7df61734d57c87d256902c6d4bfde868ef07b0",
+    "rawMainCharacters": 6279,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/commercial-construction",
+    "userAgent": "Bingbot",
+    "status": 200,
+    "milliseconds": 81,
+    "rawMainSha256": "58a51e7cfb2ce7eea0c1e8413f7df61734d57c87d256902c6d4bfde868ef07b0",
+    "rawMainCharacters": 6279,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/commercial-construction",
+    "userAgent": "OAI-SearchBot",
+    "status": 200,
+    "milliseconds": 96,
+    "rawMainSha256": "58a51e7cfb2ce7eea0c1e8413f7df61734d57c87d256902c6d4bfde868ef07b0",
+    "rawMainCharacters": 6279,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/commercial-construction",
+    "userAgent": "ChatGPT-User",
+    "status": 200,
+    "milliseconds": 77,
+    "rawMainSha256": "58a51e7cfb2ce7eea0c1e8413f7df61734d57c87d256902c6d4bfde868ef07b0",
+    "rawMainCharacters": 6279,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/commercial-construction",
+    "userAgent": "GPTBot",
+    "status": 200,
+    "milliseconds": 72,
+    "rawMainSha256": "58a51e7cfb2ce7eea0c1e8413f7df61734d57c87d256902c6d4bfde868ef07b0",
+    "rawMainCharacters": 6279,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/commercial-construction",
+    "userAgent": "PerplexityBot",
+    "status": 200,
+    "milliseconds": 75,
+    "rawMainSha256": "58a51e7cfb2ce7eea0c1e8413f7df61734d57c87d256902c6d4bfde868ef07b0",
+    "rawMainCharacters": 6279,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/commercial-construction",
+    "userAgent": "Claude-SearchBot",
+    "status": 200,
+    "milliseconds": 69,
+    "rawMainSha256": "58a51e7cfb2ce7eea0c1e8413f7df61734d57c87d256902c6d4bfde868ef07b0",
+    "rawMainCharacters": 6279,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/commercial-construction",
+    "userAgent": "Claude-User",
+    "status": 200,
+    "milliseconds": 74,
+    "rawMainSha256": "58a51e7cfb2ce7eea0c1e8413f7df61734d57c87d256902c6d4bfde868ef07b0",
+    "rawMainCharacters": 6279,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/commercial-construction",
+    "userAgent": "ClaudeBot",
+    "status": 403,
+    "milliseconds": 52,
+    "rawMainSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rawMainCharacters": 0,
+    "sameMainAsChrome": false
+  },
+  {
+    "path": "/flourish",
+    "userAgent": "Chrome",
+    "status": 200,
+    "milliseconds": 73,
+    "rawMainSha256": "731b1d9877fb75c1802f37ca7e4d0b925e8d411e6b7100407cd2e774e23491db",
+    "rawMainCharacters": 3252,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/flourish",
+    "userAgent": "Googlebot",
+    "status": 200,
+    "milliseconds": 68,
+    "rawMainSha256": "731b1d9877fb75c1802f37ca7e4d0b925e8d411e6b7100407cd2e774e23491db",
+    "rawMainCharacters": 3252,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/flourish",
+    "userAgent": "Bingbot",
+    "status": 200,
+    "milliseconds": 77,
+    "rawMainSha256": "731b1d9877fb75c1802f37ca7e4d0b925e8d411e6b7100407cd2e774e23491db",
+    "rawMainCharacters": 3252,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/flourish",
+    "userAgent": "OAI-SearchBot",
+    "status": 200,
+    "milliseconds": 78,
+    "rawMainSha256": "731b1d9877fb75c1802f37ca7e4d0b925e8d411e6b7100407cd2e774e23491db",
+    "rawMainCharacters": 3252,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/flourish",
+    "userAgent": "ChatGPT-User",
+    "status": 200,
+    "milliseconds": 78,
+    "rawMainSha256": "731b1d9877fb75c1802f37ca7e4d0b925e8d411e6b7100407cd2e774e23491db",
+    "rawMainCharacters": 3252,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/flourish",
+    "userAgent": "GPTBot",
+    "status": 200,
+    "milliseconds": 77,
+    "rawMainSha256": "731b1d9877fb75c1802f37ca7e4d0b925e8d411e6b7100407cd2e774e23491db",
+    "rawMainCharacters": 3252,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/flourish",
+    "userAgent": "PerplexityBot",
+    "status": 200,
+    "milliseconds": 76,
+    "rawMainSha256": "731b1d9877fb75c1802f37ca7e4d0b925e8d411e6b7100407cd2e774e23491db",
+    "rawMainCharacters": 3252,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/flourish",
+    "userAgent": "Claude-SearchBot",
+    "status": 200,
+    "milliseconds": 89,
+    "rawMainSha256": "731b1d9877fb75c1802f37ca7e4d0b925e8d411e6b7100407cd2e774e23491db",
+    "rawMainCharacters": 3252,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/flourish",
+    "userAgent": "Claude-User",
+    "status": 200,
+    "milliseconds": 89,
+    "rawMainSha256": "731b1d9877fb75c1802f37ca7e4d0b925e8d411e6b7100407cd2e774e23491db",
+    "rawMainCharacters": 3252,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/flourish",
+    "userAgent": "ClaudeBot",
+    "status": 403,
+    "milliseconds": 50,
+    "rawMainSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rawMainCharacters": 0,
+    "sameMainAsChrome": false
+  },
+  {
+    "path": "/business-communications-newcastle",
+    "userAgent": "Chrome",
+    "status": 200,
+    "milliseconds": 77,
+    "rawMainSha256": "e863e9538b077d1daa5d22d77559b80c76b1d5af7983a46ff79ca00e79dbfe2a",
+    "rawMainCharacters": 12466,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/business-communications-newcastle",
+    "userAgent": "Googlebot",
+    "status": 200,
+    "milliseconds": 104,
+    "rawMainSha256": "e863e9538b077d1daa5d22d77559b80c76b1d5af7983a46ff79ca00e79dbfe2a",
+    "rawMainCharacters": 12466,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/business-communications-newcastle",
+    "userAgent": "Bingbot",
+    "status": 200,
+    "milliseconds": 162,
+    "rawMainSha256": "e863e9538b077d1daa5d22d77559b80c76b1d5af7983a46ff79ca00e79dbfe2a",
+    "rawMainCharacters": 12466,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/business-communications-newcastle",
+    "userAgent": "OAI-SearchBot",
+    "status": 200,
+    "milliseconds": 71,
+    "rawMainSha256": "e863e9538b077d1daa5d22d77559b80c76b1d5af7983a46ff79ca00e79dbfe2a",
+    "rawMainCharacters": 12466,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/business-communications-newcastle",
+    "userAgent": "ChatGPT-User",
+    "status": 200,
+    "milliseconds": 77,
+    "rawMainSha256": "e863e9538b077d1daa5d22d77559b80c76b1d5af7983a46ff79ca00e79dbfe2a",
+    "rawMainCharacters": 12466,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/business-communications-newcastle",
+    "userAgent": "GPTBot",
+    "status": 200,
+    "milliseconds": 97,
+    "rawMainSha256": "e863e9538b077d1daa5d22d77559b80c76b1d5af7983a46ff79ca00e79dbfe2a",
+    "rawMainCharacters": 12466,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/business-communications-newcastle",
+    "userAgent": "PerplexityBot",
+    "status": 200,
+    "milliseconds": 95,
+    "rawMainSha256": "e863e9538b077d1daa5d22d77559b80c76b1d5af7983a46ff79ca00e79dbfe2a",
+    "rawMainCharacters": 12466,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/business-communications-newcastle",
+    "userAgent": "Claude-SearchBot",
+    "status": 200,
+    "milliseconds": 72,
+    "rawMainSha256": "e863e9538b077d1daa5d22d77559b80c76b1d5af7983a46ff79ca00e79dbfe2a",
+    "rawMainCharacters": 12466,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/business-communications-newcastle",
+    "userAgent": "Claude-User",
+    "status": 200,
+    "milliseconds": 96,
+    "rawMainSha256": "e863e9538b077d1daa5d22d77559b80c76b1d5af7983a46ff79ca00e79dbfe2a",
+    "rawMainCharacters": 12466,
+    "sameMainAsChrome": true
+  },
+  {
+    "path": "/business-communications-newcastle",
+    "userAgent": "ClaudeBot",
+    "status": 403,
+    "milliseconds": 50,
+    "rawMainSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rawMainCharacters": 0,
+    "sameMainAsChrome": false
+  }
+]
