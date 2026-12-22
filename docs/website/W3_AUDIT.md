@@ -10,7 +10,7 @@ The preview adds source-history dates for static pages and retains article, vide
 
 ## Every sitemap URL
 
-Complete machine-readable evidence is W3_AUDIT_DATA.json. Raw main text length is measured before JavaScript. Metadata below is the production baseline, not a claim that preview changes are live.
+Complete machine-readable evidence is W3_AUDIT_DATA.json. W3_FACT_INVENTORY.json records fact excerpts, logo alt text and structured-data identity fields across all 154 pages. Raw main text length is measured before JavaScript. Metadata below is the production baseline, not a claim that preview changes are live.
 
 | URL | Status | Canonical | Title | H1 | Description | Lastmod | JSON-LD types | Raw main chars |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
