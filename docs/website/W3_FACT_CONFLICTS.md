@@ -1,6 +1,6 @@
 # Fact conflicts for Joe
 
-No published fee, licence, price, guarantee, delivery charge, client name or service-area claim was changed. Public evidence is in W3_FACT_EVIDENCE.json, including failed or absent policy URLs. This is a review queue, not a declaration that differences are necessarily errors.
+No published fee, licence, price, guarantee, delivery charge, client name or service-area claim was changed. Public evidence is in W3_FACT_EVIDENCE.json, including failed or absent policy URLs. W3_FACT_INVENTORY.json additionally records all 154 sitemap pages, footer facts, schema identity fields and image alt text. This is a review queue, not a declaration that differences are necessarily errors.
 
 | Decision | Published versions / locations | Action |
 | --- | --- | --- |

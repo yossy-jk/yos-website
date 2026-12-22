@@ -1,0 +1,79 @@
+{
+  "base": "https://yos-website-git-codex-w3-a-d64837-joe-kelleys-projects-8f5ee275.vercel.app",
+  "testedAt": "2026-12-22T19:44:14.192Z",
+  "results": [
+    {
+      "path": "/tenant-rep",
+      "accept": "text/html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept",
+      "robots": "noindex, nofollow",
+      "link": "<https://www.yourofficespace.au/tenant-rep>; rel=\"canonical\", </tenant-rep.md>; rel=\"alternate\"; type=\"text/markdown\"",
+      "cache": "PRERENDER"
+    },
+    {
+      "path": "/tenant-rep",
+      "accept": "text/markdown",
+      "status": 200,
+      "contentType": "text/markdown; charset=utf-8",
+      "vary": "Accept, Accept",
+      "robots": "noindex, nofollow",
+      "link": "<https://www.yourofficespace.au/tenant-rep>; rel=\"canonical\", </tenant-rep.md>; rel=\"alternate\"; type=\"text/markdown\"",
+      "cache": "MISS"
+    },
+    {
+      "path": "/tenant-rep.md",
+      "accept": "*/*",
+      "status": 200,
+      "contentType": "text/markdown; charset=utf-8",
+      "vary": "Accept, Accept",
+      "robots": "noindex",
+      "link": "<https://www.yourofficespace.au/tenant-rep>; rel=\"canonical\", </tenant-rep.md>; rel=\"alternate\"; type=\"text/markdown\"",
+      "cache": "HIT"
+    },
+    {
+      "path": "/not-a-page.md",
+      "accept": "*/*",
+      "status": 404,
+      "contentType": "text/plain;charset=UTF-8",
+      "vary": "Accept, Accept",
+      "robots": "noindex, nofollow",
+      "link": null,
+      "cache": null
+    },
+    {
+      "path": "/tenant-rep",
+      "accept": "text/html,text/markdown;q=0.5",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept",
+      "robots": "noindex, nofollow",
+      "link": "<https://www.yourofficespace.au/tenant-rep>; rel=\"canonical\", </tenant-rep.md>; rel=\"alternate\"; type=\"text/markdown\"",
+      "cache": "HIT"
+    },
+    {
+      "path": "/tenant-rep",
+      "accept": "text/markdown;q=0",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept",
+      "robots": "noindex, nofollow",
+      "link": "<https://www.yourofficespace.au/tenant-rep>; rel=\"canonical\", </tenant-rep.md>; rel=\"alternate\"; type=\"text/markdown\"",
+      "cache": "HIT"
+    },
+    {
+      "path": "/tenant-rep",
+      "accept": "text/html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept",
+      "robots": "noindex, nofollow",
+      "link": "<https://www.yourofficespace.au/tenant-rep>; rel=\"canonical\", </tenant-rep.md>; rel=\"alternate\"; type=\"text/markdown\"",
+      "cache": "HIT"
+    }
+  ],
+  "applicationCommitTested": "4ea60f5",
+  "deploymentTested": "dpl_9RjpyrNnQoEmCiCFqoQ7aJ6KMTDa",
+  "authentication": "Existing Vercel CLI access; no protection disabled. Cookies and authentication headers excluded."
+}

@@ -282,3 +282,13 @@ Review carousels and accordions must be assessed as text plus browser interactio
 ## Structured data
 
 Existing W2 Organization IDs connect service, Article, BreadcrumbList and author data. The YOF brand relation is already present. Valid FAQ markup is retained. No self-serving Review or AggregateRating was added. JSON parsing is checked across every public sitemap page; this is not a Google rich-result eligibility guarantee. Before publication, compare any optional schema fields with visible content. No unsupported ISO certification, supplier showroom ownership or company tenure was added.
+
+## Preview validation
+
+All 154 rendered pages pass Markdown headings, value/contact/date and visible-word parity. The generated HTML alternate link is checked on every sitemap page. The static raw-HTML heading outline review found no skipped levels. Ninety isolated local requests, ten user agents across nine pages, returned identical main text. This demonstrates no application-level user-agent content switch; it does not resolve the production ClaudeBot firewall rejection.
+
+The main-text comparison matched production on 151/154 URLs. The two tenant package paths differ only because local checkout availability hides the live payment call-to-action; existing production behaviour was not edited. /blog differs only in month display, July/June versus Jul/Jun, under local Node/Intl versions. No fee or date value changed. W3_MAIN_CONTENT_COMPARISON.json records the comparison, not a claim of pixel equivalence.
+
+Local regression suite, credential scan, brand check and build passed. Lint: zero errors, 73 warnings. Axe: zero WCAG A/AA findings across 16 routes. Responsive integrity: 105 route/viewport combinations passed. The noindexed key-facts draft separately passed 390px and 1440px, one H1, no overflow and scoped axe zero. External and POST browser requests were blocked in that draft check.
+
+Seven authenticated preview CDN checks passed, including HTML then Markdown then HTML, q=0 rejection, HTML preference, .md canonical/noindex and unknown .md 404. Response-header append preserves Next RSC Vary tokens and adds Accept. Preview retains global noindex/nofollow intentionally; a separate local production-mode check confirms no noindex on the shared HTML or Markdown URL. Protected CI is required before any production approval. No production change was made.
