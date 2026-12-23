@@ -209,10 +209,10 @@ function renderBody(body: string, slug: string, exactCopy = false, bodyButton?: 
           </thead>}
           <tbody>
             {dataRows.map((row, ri) => (
-              <tr key={ri} style={{ background: ri % 2 === 0 ? 'white' : '#F9FAFB', borderBottom: '1px solid #F3F4F6' }}>
+              <tr key={ri}>
                 {row.map((cell, ci) => {
                   const Cell = !headers.some(Boolean) && ci === 0 ? 'th' : 'td'
-                  return <Cell scope={Cell === 'th' ? 'row' : undefined} key={ci} style={{ padding: '0.875rem 1.1rem', color: ci === 0 ? '#111827' : '#4B5563', fontWeight: ci === 0 ? 600 : 300, lineHeight: 1.6, verticalAlign: 'top' }}>
+                  return <Cell scope={Cell === 'th' ? 'row' : undefined} key={ci}>
                     {inlineRender(cell, slug, exactCopy)}
                   </Cell>
                 })}
@@ -274,7 +274,7 @@ function renderBody(body: string, slug: string, exactCopy = false, bodyButton?: 
     if (line.startsWith('## ')) {
       flushAll()
       elements.push(
-        <h2 key={key++} style={{ fontSize: 'clamp(1.35rem,2.5vw,1.75rem)', fontWeight: 900, color: '#0A0A0A', textTransform: exactCopy ? 'none' : 'uppercase', letterSpacing: '-0.01em', lineHeight: 1.15, marginTop: '3.5rem', marginBottom: '1.25rem', paddingTop: '0.5rem', borderTop: '2px solid #F3F4F6' }}>
+        <h2 key={key++} className={`${layoutStyles.articleHeading}${exactCopy ? ` ${layoutStyles.exactHeading}` : ''}`}>
           {line.replace('## ', '')}
         </h2>
       )
