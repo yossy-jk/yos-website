@@ -22,7 +22,21 @@ const staticRoutes=[]
 function walk(dir){for(const file of readdirSync(dir,{withFileTypes:true})){const full=path.join(dir,file.name);if(file.isDirectory())walk(full);else if(file.name==='page.tsx'){const route='/'+path.relative('src/app',dir);if(!route.includes('[')&&!route.startsWith('/dashboard')&&!route.startsWith('/eof-group'))staticRoutes.push(route==='/'?'/':route)}}}
 walk('src/app')
 try{
- const page=await browser.newPage();await page.evaluateOnNewDocument(()=>sessionStorage.setItem('yos-service-guide-dismissed','1'));await page.setCacheEnabled(false);await page.goto(base,{waitUntil:'domcontentloaded'});
+ let page=await browser.newPage()
+ const preparePage=async width=>{
+  await page.evaluateOnNewDocument(()=>sessionStorage.setItem('yos-service-guide-dismissed','1'))
+  await page.setCacheEnabled(false)
+  await page.setViewport({width,height:900})
+  await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}])
+  await page.setRequestInterception(true)
+  page.on('request',request=>{
+   const url=new URL(request.url())
+   if(request.method()==='GET'&&(url.origin===new URL(base).origin||['data:','blob:'].includes(url.protocol)))request.continue()
+   else request.abort()
+  })
+ }
+ await preparePage(1440)
+ await page.goto(base,{waitUntil:'domcontentloaded'})
  const report=await page.evaluate(async seeds=>{
   const xml=await (await fetch('/sitemap.xml')).text();const sitemap=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
   const queue=[...new Set([...seeds,...sitemap])],rows=[],docs=new Map(),checked=new Set();
@@ -56,10 +70,7 @@ try{
  for(const width of [390,1440]) {
   await page.setViewport({width,height:900})
   await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}])
-  // Never send test enquiries, registrations, uploads, or bookings, including in live verification.
-  await page.setRequestInterception(true)
-  page.removeAllListeners('request')
-  page.on('request',request=>request.method()==='POST'?request.abort():request.continue())
+  // All pages permit only same-origin GETs. Forms and external services stay untouched.
   for(const legacy of ['/lease-review','/leaseintel','/eof-group/lease-review']) {
    const response=await page.goto(base+legacy,{waitUntil:'networkidle2'})
    assert.equal(new URL(page.url()).pathname,'/lease-health-check',`${legacy}: must reach the consolidated Health Check`)
@@ -67,7 +78,14 @@ try{
    assert.ok(await page.$('main form input'),`${legacy}: Health Check form is available`)
    interactions.push({route:legacy,href:'/lease-health-check',width,permanentRedirect:true})
   }
+  let previousRoute
   for(const {route,href} of matrix.filter(item=>!process.env.LINK_AUDIT_FOCUS || item.route===process.env.LINK_AUDIT_FOCUS)) {
+   if(route!==previousRoute) {
+    await page.close()
+    page=await browser.newPage()
+    await preparePage(width)
+    previousRoute=route
+   }
    console.log(`CHECK ${route} → ${href} @ ${width}px`)
    await page.goto(base+route,{waitUntil:'networkidle2'})
    await settleLayout()
@@ -79,12 +97,15 @@ try{
    await link.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}))
    const expected=new URL(href,page.url())
    await link.click()
-   await page.waitForFunction((path,query,hash)=>{
+   try { await page.waitForFunction((path,query,hash)=>{
     if(location.pathname!==path||location.search!==query||location.hash!==hash)return false
     if(!hash)return [...document.querySelectorAll('form input, form select, form textarea')].some(e=>!e.disabled&&getComputedStyle(e).visibility!=='hidden'&&e.getBoundingClientRect().height>0)
     const e=document.getElementById(decodeURIComponent(hash.slice(1))),r=e?.getBoundingClientRect()
     return r&&r.top>=75&&r.top<140&&r.bottom>80
-   },{timeout:15000},expected.pathname,expected.search,expected.hash)
+   },{timeout:15000},expected.pathname,expected.search,expected.hash) } catch(error) {
+    console.error('Anchor state',await page.evaluate(hash=>({path:location.pathname,query:location.search,hash:location.hash,scrollY,ready:document.readyState,fonts:document.fonts.status,top:document.getElementById(hash.slice(1))?.getBoundingClientRect().top}),expected.hash))
+    throw error
+   }
    // Repeat same-page clicks after deliberately moving away; repeated hash links must still work.
    if(href.startsWith('#')) {
     await settleLayout()
