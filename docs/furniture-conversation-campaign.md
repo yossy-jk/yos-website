@@ -8,6 +8,8 @@ The main goal is a qualified human conversation with the YOS team. The page offe
 
 The page reuses approved DBT and Total Fitouts Google review excerpts with source links. The Cardiff reception photos show completed furniture work supplied and installed by Your Office Furniture for Total Fitouts Newcastle. The DBT scope is table, chairs and joinery in 2025 at Warners Bay. The wider Cardiff workstation stage is not reported as complete. The four existing logos represent relationships across YOS services, not four furniture testimonials. No new claims about size, savings, star totals or client outcomes are added.
 
+Joe also confirmed that the personal furniture service is a value add at no extra charge. The hero, a dedicated guided VIP service section and a matching FAQ now explain that benefit. Furniture, delivery, installation and any separately agreed design/project work remain quoted. No guaranteed savings or free fitout/design claim is made.
+
 ## Tracking review
 
 - The shared enquiry form emits `generate_lead` only after `/api/enquiry` returns accepted success, and not for preview responses. `service=Furniture`, `form_name=furniture_conversation` and the fixed `entry_page=/furniture/newcastle-maitland` distinguish this form.
