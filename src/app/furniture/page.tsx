@@ -69,6 +69,7 @@ const FURNITURE_REVIEW = CLIENT_REVIEWS.find(review => review.name === 'Nathan F
 
 export default function FurniturePage() {
   const boardroomCase = getCaseStudyBySlug('dbt-boardroom-refresh')
+  const customWorkstationCase = getCaseStudyBySlug('custom-workstation-broadmeadow-newcastle')
   return <><Nav /><main id="main-content" tabIndex={-1}>
       <ServiceSchema name="Office and Commercial Furniture" path="/furniture" description="Commercial furniture selection, supply and installation for workplace briefs across Australia." area="Australia" />
     <section className="hero-static relative min-h-[82vh] flex items-center overflow-hidden"><Image src="/images/furniture/space-liverpool-a.jpg" alt="Commercial workplace furnished with workstations and collaborative settings" fill preload sizes="100vw" className="object-cover" /><div className="absolute inset-0 bg-near-black/75" /><div className={`relative z-10 ${WRAP}`} style={{ ...PAD, ...SEC, paddingTop: 'clamp(8rem,12vw,11rem)' }}>
@@ -116,6 +117,11 @@ export default function FurniturePage() {
       <dl className="text-charcoal leading-relaxed" style={{ display: 'grid', gridTemplateColumns: 'auto minmax(0,1fr)', gap: '12px 20px', marginBottom: 24 }}><dt className="font-semibold">Location</dt><dd>Cardiff, Lake Macquarie</dd><dt className="font-semibold">Our role</dt><dd>Furniture supply and installation</dd><dt className="font-semibold">Completed</dt><dd>Reception stage</dd><dt className="font-semibold">Next stage</dt><dd>Height-adjustable desks and extra workstations for the growing team</dd></dl>
       <p className="text-charcoal leading-relaxed" style={{ marginBottom: 24 }}>The photographs show the completed reception. The wider desk and workstation stage is separate from the completed furniture shown here.</p><Link href="/case-studies/cardiff-reception-makeover-office-furniture-newcastle" className="inline-flex rounded-lg bg-action-teal text-white font-semibold text-center items-center justify-center" style={{ padding: '1rem 1.5rem', minHeight: 48, lineHeight: 1.5 }}>See the Cardiff furniture case study</Link></div>
     </div></section>
+
+    {customWorkstationCase && <section className="bg-warm-grey" style={SEC} aria-labelledby="custom-workstation-case"><div className={`${WRAP} grid lg:grid-cols-2 gap-10 items-center`} style={PAD}>
+      <Image src="/images/case-studies/powellect/completed-workstation.webp" alt="Completed custom corner workstation and wall-mounted bookcase at Powellect in Broadmeadow, Newcastle" width={960} height={1280} sizes="(min-width: 1024px) 45vw, 90vw" style={{ width: '100%', height: 'auto', maxHeight: 640, objectFit: 'contain', borderRadius: 16 }} />
+      <div><SectionLabel onLight>Custom furniture in Newcastle</SectionLabel><h2 id="custom-workstation-case" className="text-near-black font-bold leading-tight" style={{ fontSize: 'clamp(2rem,4vw,3rem)', marginTop: 20, marginBottom: 24 }}>A workstation designed around the room.</h2><p className="text-charcoal text-lg leading-relaxed" style={{ marginBottom: 24 }}>{customWorkstationCase.excerpt}</p><Button href={`/case-studies/${customWorkstationCase.slug}`} variant="outline">See the Broadmeadow workstation</Button></div>
+    </div></section>}
 
     {boardroomCase && <section className="bg-white" style={SEC} aria-labelledby="furniture-boardroom-case"><div className={`${WRAP} grid lg:grid-cols-2 gap-12`} style={PAD}>
       <div><SectionLabel onLight>Boardroom furniture in practice</SectionLabel><h2 id="furniture-boardroom-case" className="text-near-black leading-tight" style={{ scrollMarginTop: 136, fontSize: 'clamp(2rem,4vw,3rem)', marginTop: 20, marginBottom: 24 }}>A boardroom refurbishment at DBT’s Warners Bay headquarters.</h2>
