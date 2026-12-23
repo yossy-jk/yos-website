@@ -210,10 +210,10 @@
   "/tenant-rep": {
     "markdown": "/tenant-rep.md",
     "title": "Tenant Representation Newcastle & NSW | Your Office Space",
-    "summary": "The rent on the listing is only part of the commitment. We help you understand the costs, compare the options and negotiate with your business priorities in view.",
-    "contentSha256": "e101fbcf573baf9ba804d49396d260cbe123e1ccee4f3bccd5ba7c802dec8e1a",
+    "summary": "Your Office Space provides tenant representation for NSW businesses, including Newcastle and the Hunter. We help define your property brief, search and compare premises, negotiate commercial terms and coordinate the lease process alongside your solicitor. Start with a free Lease Health Check before committing.",
+    "contentSha256": "984203761abce777ee07740568bad6460344e0bcc6c44be8ca027bce33eb9046",
     "description": "Tenant-side lease support in Newcastle, Lake Macquarie and NSW. Understand costs, compare clear packages and start with a free Lease Health Check.",
-    "date": "2026-12-11"
+    "date": "2026-12-23"
   },
   "/tenant-rep/newcastle": {
     "markdown": "/tenant-rep/newcastle.md",
@@ -226,10 +226,10 @@
   "/office-fitout": {
     "markdown": "/office-fitout.md",
     "title": "Commercial Office Fitouts | Client-side Project Management",
-    "summary": "We act as your client-side project manager, connecting the brief, budget, design team, licensed contractors, programme and handover so you stay informed without becoming the project manager.",
-    "contentSha256": "56ac48b87bae9b5a20aa3b0764d9fb447c5263258e6ed45c1fd352dbfc09116a",
+    "summary": "Your Office Space provides client-side office fitout project management for Newcastle and Hunter businesses, with projects supported Australia-wide. We coordinate the brief, budget, appointed specialists and delivery decisions. Appointed builders and trades carry out construction. Our management scope and professional fees are agreed for your project.",
+    "contentSha256": "c9dd1d0def7667579d76c5a9133dc130d5a1bc0aed6474951f03a8a9f35aec0e",
     "description": "Commercial office fitout and design coordination from a Newcastle base. Client-side project management for the brief, budget, appointed contractors and handover.",
-    "date": "2026-12-14"
+    "date": "2026-12-23"
   },
   "/commercial-construction": {
     "markdown": "/commercial-construction.md",
@@ -243,17 +243,17 @@
     "markdown": "/furniture.md",
     "title": "Office & Commercial Furniture Newcastle | YOS",
     "summary": "Based in Newcastle, we specify, quote, supply and coordinate installation of office furniture for Newcastle, Lake Macquarie and Hunter workplaces, with projects supported Australia-wide. You can engage us for furniture only or as part of a wider workplace project. Ask us about acoustic wall panels, desk screens and hanging panels alongside your furniture brief.",
-    "contentSha256": "e800a7d0f6a4f7cdbda891ef5f95c40f3a1e03b1ad44ba5cfb0e699448112a3e",
+    "contentSha256": "49bafc36266226183e03eccabfa6dd4811ce29488a2642a567aa9a0d887d6b58",
     "description": "Office furniture Newcastle and Hunter: desks, seating, storage and acoustic panels, with product selection and site-specific supply and installation coordination.",
-    "date": "2026-12-18"
+    "date": "2026-12-23"
   },
   "/cleaning": {
     "markdown": "/cleaning.md",
     "title": "Commercial & Office Cleaning Newcastle | YOS",
-    "summary": "Commercial and office cleaning for Newcastle CBD and Lake Macquarie, with a documented Scope of Works, consistent teams wherever possible and quality assurance overseen by Sarah.",
-    "contentSha256": "80580896eacd46fe010531ea0581e15984c1a9be73dd094411856b5f358d0f7e",
+    "summary": "The Flourish Team provides commercial and office cleaning in Newcastle CBD and Lake Macquarie. Sarah oversees the agreed Scope of Works, client communication and monthly quality assurance. Tell us about your premises, tasks, frequency and access so we can discuss the work and provide a scope-based quote.",
+    "contentSha256": "ed572b90cbdd5a4df911dee6e623e64beef1bd7c85ab1583164dee0da9370662",
     "description": "Commercial and office cleaning for Newcastle CBD and Lake Macquarie. Clear task schedules, monthly quality audits and a tailored quote after a site inspection.",
-    "date": "2026-12-11"
+    "date": "2026-12-23"
   },
   "/about/work-with-yos": {
     "markdown": "/about/work-with-yos.md",

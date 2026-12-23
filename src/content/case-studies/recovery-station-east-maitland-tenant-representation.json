@@ -97,5 +97,15 @@
   "metaTitle": "Recovery Station Tenant Representation Case Study | East Maitland",
   "metaDescription": "How YOS helped Recovery Station secure approximately 100 m² of clinical and office space in East Maitland, with negotiated lease terms and landlord works.",
   "featured": true,
-  "published": true
+  "published": true,
+  "relatedLinks": [
+    {
+      "label": "Tenant representation in Newcastle and NSW",
+      "href": "/tenant-rep"
+    },
+    {
+      "label": "Start with a free Lease Health Check",
+      "href": "/tenant-rep#lease-health-check"
+    }
+  ]
 }
