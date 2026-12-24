@@ -62,11 +62,12 @@ function resolveService(requested?: string): Service | '' {
 /**
  * Contact form with confirmed direct YOS inbox delivery.
  */
-export default function ContactForm({ initialService, entryPage, fixedService = false, serviceLabel, submitLabel = 'Send Message →', messagePlaceholder = "Tell us what you're working on..." }: {
+export default function ContactForm({ initialService, entryPage, fixedService = false, serviceLabel, formName = 'contact_enquiry', submitLabel = 'Send Message →', messagePlaceholder = "Tell us what you're working on..." }: {
   initialService?: string
   entryPage?: string
   fixedService?: boolean
   serviceLabel?: string
+  formName?: 'contact_enquiry' | 'furniture_conversation'
   submitLabel?: string
   messagePlaceholder?: string
 }) {
@@ -74,6 +75,7 @@ export default function ContactForm({ initialService, entryPage, fixedService = 
   const [receipt, setReceipt] = useState<{ preview?: boolean; reference?: string }>({})
   const [sent, setSent] = useState(false)
   const receiptRef = useRef<HTMLDivElement>(null)
+  const submissionLocked = useRef(false)
   useEffect(() => {
     if (sent) receiptRef.current?.focus()
   }, [sent])
@@ -108,7 +110,9 @@ export default function ContactForm({ initialService, entryPage, fixedService = 
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (submissionLocked.current) return
     if (!validate()) return
+    submissionLocked.current = true
     setSubmitting(true)
     setSubmitError('')
 
@@ -122,13 +126,14 @@ export default function ContactForm({ initialService, entryPage, fixedService = 
     if (emailAccepted) {
       if (!result.preview) trackConversion('generate_lead', {
         service: fields.service,
-        form_name: 'contact_enquiry',
+        form_name: formName,
         entry_page: entryPage,
         email_delivery: emailAccepted,
       })
       setReceipt(result)
       setSent(true)
     } else {
+      submissionLocked.current = false
       setSubmitError('We could not confirm delivery. Please try again or call (02) 4092 0733.')
     }
   }

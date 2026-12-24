@@ -1,0 +1,50 @@
+.main { outline: none; }
+.wrap { max-width: 1180px; margin: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 1260px; margin: auto; padding: 1.25rem clamp(1.25rem, 4vw, 2.5rem); }
+.brand { width: clamp(140px, 22vw, 210px); height: auto; }
+.header a:last-child { font-size: .9rem; color: #145b50; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.hero { background: #f3f0ea; padding-block: clamp(2.5rem, 6vw, 5rem); }
+.heroGrid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.eyebrow { color: #145b50; font-size: .78rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; margin-bottom: 1rem; }
+.hero h1 { font-size: clamp(2.7rem, 5.5vw, 4.8rem); line-height: 1.04; letter-spacing: -.04em; margin-bottom: 1.5rem; max-width: 12ch; color: #1a1a1a; }
+.main p { line-height: 1.7; margin-bottom: 1rem; }
+.intro { font-size: 1.2rem; }
+.main h2 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); line-height: 1.12; margin-bottom: 1.4rem; color: #1a1a1a; }
+.main h3 { font-size: 1.6rem; line-height: 1.2; margin-bottom: 1rem; }
+.form { background: white; border: 1px solid #d4dfdc; border-radius: 1.25rem; padding: clamp(1.25rem, 3vw, 2.3rem); scroll-margin-top: 1.5rem; min-width: 0; box-shadow: 0 12px 40px #163d3410; }
+.form h2 { font-size: 2rem; }
+.form button[type='submit'] { background: #00796d; }
+.form button[type='submit']:hover { background: #145b50; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 1.75rem 0 1rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; background: #00796d; color: white !important; font-weight: 700; padding: 1rem 1.4rem; min-height: 50px; border-radius: .45rem; text-decoration: none !important; line-height: 1.4; text-align: center; }
+.button:hover { background: #145b50; }
+.main a:not(.button) { color: #145b50; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.main a:global(.discovery-booking-link) { color: white; text-decoration: none; }
+.main a:focus-visible, .header a:focus-visible { outline: 3px solid #00796d; outline-offset: 5px; }
+.note { font-size: .86rem; color: #555; }
+.section { padding-block: clamp(3rem, 6vw, 5rem); }
+.pale { background: #eef5f4; }
+.logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; }
+.logo { min-height: 112px; border: 1px solid #d4dfdc; border-radius: .6rem; display: flex; align-items: center; justify-content: center; padding: 1.25rem; background: white; }
+.logo img { max-height: 65px; width: 100%; height: auto; object-fit: contain; }
+.darkLogo { background: #1a1a1a; }
+.projectGrid, .planGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+.project { background: white; border-radius: .9rem; overflow: hidden; border: 1px solid #d4dfdc; }
+.projectPhoto { height: 330px; width: 100%; object-fit: cover; object-position: 50% 55%; }
+.cardBody { padding: clamp(1.25rem, 3vw, 2rem); }
+.boardroom { height: 330px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; background: #f3f0ea; }
+.boardroom p { font-size: 1.5rem; font-weight: 650; margin: 1.5rem 0 0; }
+.dbtLogo { width: min(280px, 100%); height: auto; }
+.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+.quotes figure { background: white; border-left: 4px solid #00796d; padding: 1.7rem; }
+.quotes blockquote { font-size: 1.15rem; line-height: 1.65; margin-bottom: 1rem; }
+.quotes figcaption { font-size: .85rem; line-height: 1.7; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding-left: 1.3rem; margin: 2rem 0; list-style: decimal; }
+.steps li { padding-left: .3rem; }
+.steps strong { font-size: 1.15rem; }
+.steps p { margin-top: .8rem; }
+.planGrid { align-items: center; }
+.planImage { height: auto; width: 100%; border-radius: .75rem; }
+.closing { background: #f3f0ea; }
+@media (max-width: 800px) { .heroGrid { grid-template-columns: 1fr; } .hero h1 { max-width: 18ch; } .form { max-width: 660px; } .logos { grid-template-columns: repeat(2, 1fr); } .steps { grid-template-columns: 1fr; gap: 1rem; } }
+@media (max-width: 600px) { .projectGrid, .planGrid, .quotes { grid-template-columns: 1fr; } .header a:last-child { max-width: 135px; text-align: right; } .actions { align-items: stretch; flex-direction: column; } .projectPhoto, .boardroom { height: 290px; } .logo { min-height: 92px; } }

@@ -17,7 +17,7 @@ jobs:
   verify:
     name: Security, accessibility, brand, lint, audit and build
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       PUPPETEER_SKIP_DOWNLOAD: 'true'
     steps:
