@@ -6,7 +6,7 @@ import ts from 'typescript'
 
 // Execute the real form handler with synthetic state and delivery responses.
 // No browser network, provider call or real contact data is used.
-function formFixture(sendEnquiry) {
+function formFixture(sendEnquiry, props = {}) {
   const states = [], refs = [], tracked = []
   let stateIndex = 0, refIndex = 0
   const exports = {}
@@ -28,14 +28,14 @@ function formFixture(sendEnquiry) {
     exports, require: name => { assert.ok(modules[name], name); return modules[name] },
     window: { requestAnimationFrame: fn => fn() }, document: { getElementById: () => ({ focus() {} }) },
   })
-  function render() { stateIndex = refIndex = 0; return exports.default({ initialService: 'Furniture', fixedService: true, entryPage: '/furniture/newcastle-maitland', formName: 'furniture_conversation' }) }
+  function render() { stateIndex = refIndex = 0; return exports.default({ initialService: 'Furniture', fixedService: true, entryPage: '/furniture/newcastle-maitland', formName: 'furniture_conversation', ...props }) }
   const descendants = node => !node || typeof node !== 'object' ? [] : [node, ...[node.props?.children].flat(Infinity).flatMap(descendants)]
   let tree = render()
   for (const [name, value] of [['name', 'Synthetic tester'], ['email', 'synthetic@example.invalid'], ['message', 'Synthetic furniture brief']]) {
     descendants(tree).find(node => node.props?.name === name).props.onChange({ target: { value } }); tree = render()
   }
   let lastSubmit = tree.props.onSubmit
-  return { submit: () => { lastSubmit = render().props.onSubmit ?? lastSubmit; return lastSubmit({ preventDefault() {} }) }, tracked, render }
+  return { submit: () => { lastSubmit = render().props.onSubmit ?? lastSubmit; return lastSubmit({ preventDefault() {} }) }, tracked, render, chooseNeed: value => { descendants(render()).find(node => node.props?.name === 'projectNeed').props.onChange({ target: { value } }) } }
 }
 
 test('concurrent and repeated accepted submissions generate one furniture lead without contact details', async () => {
@@ -89,4 +89,15 @@ test('calendar opening is intent only, with no lead or booking-completed event',
   view.props.onClick({ target: new Element(bookingUrl) }); assert.equal(tracked.length, 1)
   assert.equal(tracked[0][0], 'booking_open')
   assert.doesNotMatch(JSON.stringify(tracked), /generate_lead|booking_complete|meeting_held/)
+})
+
+
+test('optional furniture qualification reaches the enquiry without entering analytics', async () => {
+  let payload
+  const f = formFixture(async data => { payload = data; return { ok: true } }, { furnitureProjectQualification: true })
+  f.chooseNeed('Space planning and layout')
+  await f.submit()
+  assert.equal(payload.message, 'Furniture project help: Space planning and layout\n\nSynthetic furniture brief')
+  assert.equal(f.tracked.length, 1)
+  assert.doesNotMatch(JSON.stringify(f.tracked), /Space planning and layout|Synthetic furniture brief/)
 })

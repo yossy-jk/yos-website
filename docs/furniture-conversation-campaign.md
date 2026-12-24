@@ -36,3 +36,18 @@ Agree who responds and staffed launch hours before activation, without publishin
 ## Rollback
 
 Keep the campaign inactive until the site release and tracking checks pass. The existing `/furniture` hub remains the fallback. Revert this PR through a normal protected change if needed. No production permissions or external integration are required by the landing page itself.
+
+
+## Project qualification revision for review
+
+The production landing page is live, while this revision remains a preview proposal. The top of the revised page separates project help and project pricing from browsing and ordering through Your Office Furniture. The project CTA reaches the short form; a separate anchor reaches the existing 15-minute Microsoft Teams calendar, labelled Project Discovery Session on this page only. Other Clarity Call labels remain unchanged.
+
+The optional question covers space planning, choosing furniture and furniture project coordination. Its answer is included in the existing enquiry message for the team, with no new analytics personal data or CRM forwarding. Name and email remain the only required visitor fields. Enquiry or discovery opens access to project pricing, confirmed for the products, quantities and agreed scope, without a universal discount promise.
+
+The inactive Ads draft now uses the live `/furniture/newcastle-maitland` final URL and quote sitelink to `#furniture-conversation`. The draft still shows A$15 average daily budget and A$3 CPC ceiling. It remains inactive. Standard Search can bill up to twice its average daily budget, so A$15 supports the A$30 daily billed media ceiling at an unchanged budget. This is before any applicable tax and requires no additional campaigns or promotion spending. Do not accept Google's higher budget recommendation.
+
+Actual Google Analytics inspection: property 533947829, YOS Website stream, lists `generate_lead` as a key event active within the last 28 days. This proves collection exists, not that this newly published form has delivered an attributed lead. The app's synthetic checks verify success-only emission, rapid-submit deduplication, no preview lead and rejected-request retry. Phone and calendar opens remain intent only.
+
+A link to manager 560-815-5695 exists, but the draft's advertiser 112-730-8680 is not linked to this active property. A proposed link to 112-730-8680 is prepared at Review and submit, with Personalized Advertising OFF and Analytics access from Ads OFF, and auto-tagging selected. Submit has not been clicked. Owner confirmation at action time is needed because this creates a new cross-product data link under Google's terms. No advertising audiences or new access grants are proposed.
+
+Two legacy Ads primary actions remain: SUBMIT_LEAD_FORM (Website) and Contact Us (old GA4 property). Earlier inspection showed contact-page-view conditions. Do not launch or optimise to those goals. Once the correct link is authorised, import a narrowly scoped accepted furniture enquiry event once, count One, and use only that as the campaign's primary lead outcome. Do not count both base and derived events. Keep page views, store clicks, telephone clicks and calendar opens secondary. Negative keywords still require installation in an available campaign editor before launch; the creation wizard does not expose them. No ad publication is authorised by this review task.

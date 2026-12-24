@@ -62,12 +62,13 @@ function resolveService(requested?: string): Service | '' {
 /**
  * Contact form with confirmed direct YOS inbox delivery.
  */
-export default function ContactForm({ initialService, entryPage, fixedService = false, serviceLabel, formName = 'contact_enquiry', submitLabel = 'Send Message →', messagePlaceholder = "Tell us what you're working on..." }: {
+export default function ContactForm({ initialService, entryPage, fixedService = false, serviceLabel, formName = 'contact_enquiry', furnitureProjectQualification = false, submitLabel = 'Send Message →', messagePlaceholder = "Tell us what you're working on..." }: {
   initialService?: string
   entryPage?: string
   fixedService?: boolean
   serviceLabel?: string
   formName?: 'contact_enquiry' | 'furniture_conversation'
+  furnitureProjectQualification?: boolean
   submitLabel?: string
   messagePlaceholder?: string
 }) {
@@ -82,6 +83,7 @@ export default function ContactForm({ initialService, entryPage, fixedService = 
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const [honey, setHoney] = useState('')
+  const [projectNeed, setProjectNeed] = useState('')
   const [fields, setFields] = useState<ContactFields>({
     name: '', company: '', email: '', phone: '', service: resolveService(initialService), message: '',
   })
@@ -118,7 +120,7 @@ export default function ContactForm({ initialService, entryPage, fixedService = 
 
     const result = await sendEnquiry({
       name: fields.name, company: fields.company, email: fields.email,
-      phone: fields.phone, message: fields.message, entryPage,
+      phone: fields.phone, message: furnitureProjectQualification && projectNeed ? `Furniture project help: ${projectNeed}\n\n${fields.message}` : fields.message, entryPage,
       source: `Contact Form - ${fields.service}`, _honey: honey,
     })
     setSubmitting(false)
@@ -217,6 +219,7 @@ export default function ContactForm({ initialService, entryPage, fixedService = 
         </>}
       </div>}
       <input type="hidden" name="service" value={fields.service} />
+      {furnitureProjectQualification && <div><label htmlFor="contact-project-need" className={labelClass}>What would help most? <span className="font-normal">(optional)</span></label><select id="contact-project-need" name="projectNeed" value={projectNeed} onChange={event => setProjectNeed(event.target.value)} className={inputClass()}><option value="">Choose, or tell us when we talk</option><option>Space planning and layout</option><option>Choosing suitable furniture</option><option>Furniture project coordination</option><option>Help with several of these</option></select></div>}
 
       <div>
         <label htmlFor="contact-message" className={labelClass}>Anything else we should know? <span className="text-readable-grey font-normal">(optional)</span></label>
