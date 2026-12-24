@@ -1,0 +1,16 @@
+'use client'
+
+import DiscoveryBooking from './DiscoveryBooking'
+import { DISCOVERY_BOOKING_URL } from '@/lib/constants'
+import { trackConversion } from '@/lib/analytics'
+
+export default function FurnitureConversationBooking() {
+  return <div onClick={event => {
+    const target = event.target
+    if (!(target instanceof Element)) return
+    const link = target.closest('a')
+    if (link?.href !== DISCOVERY_BOOKING_URL) return
+    // Opening the calendar is intent, never evidence of a booked or held meeting.
+    trackConversion('booking_open', { service: 'Furniture', entry_page: '/furniture/newcastle-maitland', form_name: 'furniture_conversation' })
+  }}><DiscoveryBooking /></div>
+}

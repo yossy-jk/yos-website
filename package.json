@@ -42,7 +42,7 @@
     "test:enquiry-email": "node --test scripts/enquiry-email.test.mjs",
     "test:lease-upload": "node --test scripts/lease-upload.test.mjs",
     "test:catalogues": "node --test scripts/catalogue-interest.test.mjs",
-    "test:furniture-enquiry": "node --test scripts/furniture-enquiry.test.mjs",
+    "test:furniture-enquiry": "node --test scripts/furniture-enquiry.test.mjs scripts/furniture-conversation.test.mjs",
     "test:lease-consolidation": "node --test scripts/lease-consolidation.test.mjs",
     "test:cap-rate": "node --no-warnings --experimental-strip-types --test src/lib/cap-rate.test.ts",
     "test:service-checklist": "node --test scripts/service-checklist.test.mjs",
