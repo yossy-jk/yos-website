@@ -1,3 +1,4 @@
+import ServiceDecisionGuide from '@/components/ServiceDecisionGuide'
 import WorkplaceGuides from '@/components/WorkplaceGuides'
 import { TENANT_INTRO_TRANSCRIPT } from '@/lib/tenant-intro'
 import PlanningResources from '@/components/PlanningResources'
@@ -120,9 +121,7 @@ export default function Page() {
             One team on your side.
           </h1>
           <p className="tenant-intro">
-            The rent on the listing is only part of the commitment. We help you
-            understand the costs, compare the options and negotiate with your
-            business priorities in view.
+            Your Office Space provides tenant representation for NSW businesses, including Newcastle and the Hunter. We help define your property brief, search and compare premises, negotiate commercial terms and coordinate the lease process alongside your solicitor. Start with a free Lease Health Check before committing.
           </p>
           <div className="tenant-actions">
             <TenantCta />
@@ -137,6 +136,8 @@ export default function Page() {
           </Link>
         </div>
       </section>
+      <ServiceDecisionGuide id="tenant-rep-decision-guide" title="Before you commit to your next lease" facts={[["Scope", "Property brief, search, comparison and commercial negotiation, with lease-process coordination alongside your solicitor."], ["Where we work", "Tenant representation for NSW businesses, including Newcastle, Maitland and the Hunter."], ["How pricing works", "Published packages are based on premises area. Review the package inclusions, professional fees and guarantee terms before appointing us."], ["Responsibilities", "You make the property decision. Your solicitor advises on the lease and legal risks. Start with a free Lease Health Check; no agency agreement is signed online."]]} evidence={{"href": "/case-studies/recovery-station-east-maitland-tenant-representation", "label": "Read Recovery Station\u2019s East Maitland leasing story", "note": "Five potential properties considered, a split tenancy secured and the lease signed in August 2026. Recovery Station completed the final lease review."}} />
+
       <section className="tenant-section">
         <div className="tenant-wrap">
           <p className="tenant-eyebrow">Look beyond the asking rent</p>
