@@ -5,7 +5,7 @@ import { DISCOVERY_BOOKING_URL } from '@/lib/constants'
 
 const EMBED_URL = 'https://bookings.cloud.microsoft/owa/calendar/YourOfficeSpaceDiscovery2@NETORG18778963.onmicrosoft.com/bookings/?ismsaljsauthenabled'
 
-export default function DiscoveryBooking() {
+export default function DiscoveryBooking({ label = 'Book a Clarity Call' }: { label?: string }) {
   const [open, setOpen] = useState(false)
   const modal = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLAnchorElement>(null)
@@ -34,7 +34,7 @@ export default function DiscoveryBooking() {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
         event.preventDefault()
         setOpen(true)
-      }}>Book a Clarity Call</a>
+      }}>{label}</a>
       <p className="discovery-booking-note">Choose an available time in Joe Kelley’s Microsoft Bookings calendar and complete Microsoft’s confirmation to book your appointment.</p>
       {open && (
         <dialog ref={modal} className="discovery-dialog" aria-labelledby={titleId} aria-describedby={descriptionId} onCancel={event => { event.preventDefault(); setOpen(false) }} onClose={() => setOpen(false)}>

@@ -1,0 +1,14 @@
+.strip { margin-top: 1.75rem; }
+.controls { max-width: 1180px; margin: 0 auto 1rem; padding-inline: clamp(1.25rem, 4vw, 2.5rem); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.controls p { font-size: .85rem; color: #555; margin: 0; }
+.controls button { min-height: 44px; padding: .5rem .9rem; border: 1px solid #145b50; border-radius: .4rem; font-size: .85rem; font-weight: 650; color: #145b50; background: white; }
+.viewport { overflow-x: auto; padding: .5rem 0 1rem; }
+.viewport:focus-visible, .controls button:focus-visible { outline: 3px solid #00796d; outline-offset: 3px; }
+.track { display: flex; width: max-content; animation: client-scroll 48s linear infinite; }
+.group { display: flex; gap: 1rem; list-style: none; padding: 0 1rem 0 0; margin: 0; }
+.logo { width: 210px; height: 116px; flex: 0 0 210px; padding: 1.25rem; border: 1px solid #d4dfdc; border-radius: .7rem; display: flex; align-items: center; justify-content: center; background: white; }
+.logo img { width: 100%; height: auto; max-height: 65px; object-fit: contain; }
+.dark { background: #1a1a1a; }
+.paused, .viewport:hover .track, .viewport:focus-within .track { animation-play-state: paused; }
+@keyframes client-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .track { animation: none; } .duplicate, .controls button { display: none; } }
