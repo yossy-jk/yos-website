@@ -9,7 +9,9 @@ function scrollToHash() {
   try { id = decodeURIComponent(hash.slice(1)) } catch { return false }
   const target = document.getElementById(id) ?? document.querySelector(`[name="${CSS.escape(id)}"]`)
   if (!target) return false
-  target.scrollIntoView({ block: 'start' })
+  // Position the document directly so nested wrappers cannot add a second scroll.
+  const margin = Number.parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0
+  window.scrollTo({ top: Math.max(0, window.scrollY + target.getBoundingClientRect().top - margin), behavior: 'instant' })
   if (target instanceof HTMLElement && target.hasAttribute('tabindex')) target.focus({ preventScroll: true })
   return true
 }
