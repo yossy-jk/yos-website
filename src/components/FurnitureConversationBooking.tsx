@@ -12,5 +12,5 @@ export default function FurnitureConversationBooking() {
     if (link?.href !== DISCOVERY_BOOKING_URL) return
     // Opening the calendar is intent, never evidence of a booked or held meeting.
     trackConversion('booking_open', { service: 'Furniture', entry_page: '/furniture/newcastle-maitland', form_name: 'furniture_conversation' })
-  }}><DiscoveryBooking /></div>
+  }}><DiscoveryBooking label="Book a project discovery session" /></div>
 }
