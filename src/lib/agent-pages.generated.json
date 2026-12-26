@@ -227,7 +227,7 @@
     "markdown": "/office-fitout.md",
     "title": "Commercial Office Fitouts | Client-side Project Management",
     "summary": "Your Office Space provides client-side office fitout project management for Newcastle and Hunter businesses, with projects supported Australia-wide. We coordinate the brief, budget, appointed specialists and delivery decisions. Appointed builders and trades carry out construction. Our management scope and professional fees are agreed for your project.",
-    "contentSha256": "c9dd1d0def7667579d76c5a9133dc130d5a1bc0aed6474951f03a8a9f35aec0e",
+    "contentSha256": "2ca382916f15db2d7aad1328dcaec1e0fc86712d2eee466f8cf5b470cd6d031e",
     "description": "Commercial office fitout and design coordination from a Newcastle base. Client-side project management for the brief, budget, appointed contractors and handover.",
     "date": "2026-12-23"
   },
@@ -235,7 +235,7 @@
     "markdown": "/commercial-construction.md",
     "title": "Office & Commercial Construction Newcastle | YOS",
     "summary": "Your Office Space helps business owners manage commercial construction projects in Newcastle and the Hunter. We coordinate the client’s brief, consultants, appointed contractors and decisions, from planning through handover.",
-    "contentSha256": "73957588db5dab10d7a6bfecfbfe5d08014ce285d10f615655a9ec1ee92941b6",
+    "contentSha256": "f9f7aeb55b602837bcdf155e6b9db7337ed160160c991f391807c73804748645",
     "description": "Client-side commercial construction project management in Newcastle and the Hunter. YOS coordinates your brief, consultants, appointed contractors and handover.",
     "date": "2026-11-25"
   },
@@ -243,7 +243,7 @@
     "markdown": "/furniture.md",
     "title": "Office & Commercial Furniture Newcastle | YOS",
     "summary": "Based in Newcastle, we specify, quote, supply and coordinate installation of office furniture for Newcastle, Lake Macquarie and Hunter workplaces, with projects supported Australia-wide. You can engage us for furniture only or as part of a wider workplace project. Ask us about acoustic wall panels, desk screens and hanging panels alongside your furniture brief.",
-    "contentSha256": "99e7c833f3774cfb3c843d5107ffc5f1bab108e85e51cba4af49c0159359900f",
+    "contentSha256": "80af42a9dcfc93301ce9234925e53206f73570d8cd8608c077574c71b777b972",
     "description": "Office furniture Newcastle and Hunter: desks, seating, storage and acoustic panels, with product selection and site-specific supply and installation coordination.",
     "date": "2026-12-23"
   },
@@ -343,13 +343,21 @@
     "description": "Estimate commercial rental yield from your purchase price, weekly rent, vacancy, owner-paid outgoings and management fee assumptions. Not a valuation.",
     "date": "2026-12-11"
   },
+  "/resources/stamp-duty-calculator": {
+    "markdown": "/resources/stamp-duty-calculator.md",
+    "title": "Commercial Stamp Duty Calculator NSW & Australia | Your Office Space",
+    "summary": "Estimate commercial property transfer duty using the 2026-27 general-rate assumptions checked on 26 December 2026. Enter the dutiable value confirmed with your solicitor, generally the higher of consideration and market value. This is a planning estimate, not an assessment.",
+    "contentSha256": "73779b3798bdcd615336233b1fe8b444a9b2867fc2d68ab4899c01eb80a4b275",
+    "description": "Calculate stamp duty on commercial property purchases across NSW, VIC, QLD, WA and SA. 2026-27 general-rate estimates, official sources and state-specific assumptions.",
+    "date": "2026-12-26"
+  },
   "/resources/cap-rate-calculator": {
     "markdown": "/resources/cap-rate-calculator.md",
     "title": "Cap Rate Calculator for Commercial Property | Your Office Space",
     "summary": "Choose what to calculate, then enter the other two values. All income is annual and amounts are in Australian dollars. This is an income scenario tool, not a property valuation.",
     "contentSha256": "9e86045e5b022a726be95decdc29e791762684a04d5d77d41bcc3e65b63632af",
     "description": "Calculate cap rate, indicative capitalised value or annual NOI from your own assumptions. Free Australian commercial property tool with an NOI helper and clear limits.",
-    "date": "2026-11-08"
+    "date": "2026-12-26"
   },
   "/resources/commercial-rent-calculator": {
     "markdown": "/resources/commercial-rent-calculator.md",
@@ -373,7 +381,7 @@
     "summary": "Indicative planning allowances, not a quote. Estimate office fitout cost from floor area, shell condition, specification and selected furniture or room allowances. The result uses this tool’s model assumptions, not live Newcastle trade quotes or a complete project budget. All figures are ex GST; confirm exclusions and project-specific pricing before committing.",
     "contentSha256": "0774ce83607ab821a6ea35c8fd420c96610ae28ad0170e5e71a7227217d60492",
     "description": "Explore an indicative office fitout budget using planning assumptions. Confirm your project scope and quotes. Free results, with no email required.",
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "/resources/lease-comparison": {
     "markdown": "/resources/lease-comparison.md",
@@ -427,7 +435,7 @@
     "markdown": "/blog.md",
     "title": "Blog | Your Office Space",
     "summary": "Practical insights on commercial leasing, fitout, furniture, cleaning, and the property market. No fluff.",
-    "contentSha256": "cdcde89c111b8a208d4fc91041c18298d5b4814aade2c616cfa3496c9f5fdd02",
+    "contentSha256": "b160e7ac106b8e5651406cfb59eff552d988f9b35f020cc3794ab385114af5af",
     "description": "Newcastle commercial and office FitOut, office furniture, commercial cleaning and office construction guides, plus practical leasing and buying insights.",
     "date": "2026-12-11"
   },
@@ -1011,7 +1019,7 @@
     "markdown": "/blog/commercial-furniture-supplier-guide-australia.md",
     "title": "Choosing a Commercial Furniture Supplier | Checklist | YOS",
     "summary": "Compare supplier scope, product evidence, installed costs and aftercare. Includes a Newcastle office brief and a practical supplier selection checklist.",
-    "contentSha256": "0e8e64439c9a9686e1675942841133b886b20a34608ed33082da54053b4dd273",
+    "contentSha256": "cbe52fa530ce8a90edf26c307dcb5ca04d3b2a3724dfdd0382c705c84d15688b",
     "description": "Choose a commercial furniture supplier with a clear brief, comparable installed quotes and delivery checks. Practical guidance for Newcastle and Australian offices.",
     "date": "2026-12-11T00:00:00.000Z"
   },
@@ -1051,7 +1059,7 @@
     "markdown": "/blog/buying-vs-leasing-commercial-newcastle.md",
     "title": "Buying vs Leasing Commercial Property in Newcastle | Your Office Space",
     "summary": "A lot of Newcastle business owners ask whether they should buy their premises or keep leasing. The answer depends on a few specific factors, and getting it wrong either way is an expensive mistake. Here's how to think through it.",
-    "contentSha256": "baeffaed911d9a352c40ecddc9b06b1ba81ddc2148ef10b55484405f371a1209",
+    "contentSha256": "068488df87fe5ef2c8e6fcec0707e0c92f9da91d7a9a49005408e973804510fd",
     "description": "Should you buy or lease your Newcastle commercial premises? A practical breakdown of the numbers, the market, and how to make the right call for your business.",
     "date": "2026-04-21T00:00:00.000Z"
   },
@@ -1062,6 +1070,14 @@
     "contentSha256": "5dc4460fc303f183ac8d5de8683d6f12595d24c8d7055c69fba3fb5c285d0f67",
     "description": "Prepare a commercial lease negotiation with a business brief, comparable costs, clear assumptions and adviser questions. Newcastle-based tenant-side support across NSW.",
     "date": "2026-12-11T00:00:00.000Z"
+  },
+  "/blog/commercial-property-stamp-duty-australia-guide": {
+    "markdown": "/blog/commercial-property-stamp-duty-australia-guide.md",
+    "title": "Commercial Property Stamp Duty 2026-27 | YOS",
+    "summary": "Understand commercial transfer duty, check current NSW examples and identify the state-specific questions to take to your solicitor.",
+    "contentSha256": "94749356ddfa9d11244c3524d955a300d3c97c5f754de466e8c3e7c8bdf1a273",
+    "description": "Plan commercial property transfer duty for Newcastle and interstate purchases. Current NSW examples, state-specific rules and official revenue sources.",
+    "date": "2026-12-26T00:00:00.000Z"
   },
   "/blog/commercial-tenant-rights-nsw": {
     "markdown": "/blog/commercial-tenant-rights-nsw.md",
@@ -1107,7 +1123,7 @@
     "markdown": "/blog/off-market-commercial-property-newcastle.md",
     "title": "Off-Market Commercial Property Newcastle | Your Office Space",
     "summary": "Some of the best commercial property deals in Newcastle never appear on listings sites. Here's why off-market stock exists and how buyers agents get access to it.",
-    "contentSha256": "e3d13cbcc03a50fa42b86c1cb40bed6074327e4195cca03fc1feff06a727ce8d",
+    "contentSha256": "437ec3c17d30c426bf97293ca6eeab145846787165765d7b95ebad1a17d6faa6",
     "description": "The best commercial properties in Newcastle often never reach the open market. Here's why off-market exists and how a buyers agent gets you access.",
     "date": "2026-04-21T00:00:00.000Z"
   },
@@ -1179,7 +1195,7 @@
     "markdown": "/blog/how-to-buy-commercial-property-australia.md",
     "title": "How to Buy Commercial Property in Australia | Your Office Space",
     "summary": "Commercial property buying is fundamentally different from residential. The due diligence is harder, the risks are less obvious, and the selling agent is not on your side. Here's what you need to know.",
-    "contentSha256": "da7afe4ecc3cdad1b77ca90c4b1a63759e96e261db64bdfb11c9d36ac13fe18d",
+    "contentSha256": "3a75545ce5ca3f9059f261d75174313f867acc9ada387a6198a8ca7139c9731b",
     "description": "What residential buyers get wrong about commercial property. Due diligence checklist, common traps, and what a commercial buyers agent actually does for you.",
     "date": "2026-03-28T00:00:00.000Z"
   },

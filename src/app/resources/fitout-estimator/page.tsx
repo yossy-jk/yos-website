@@ -5,6 +5,7 @@ import { ORGANIZATION_SCHEMA } from '@/lib/site-schema'
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import ContentBreadcrumbs from '@/components/ContentBreadcrumbs'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import { CheckIcon } from '@/components/Icons'
@@ -158,6 +159,7 @@ export default function FitoutEstimatorPage() {
         )}
         <div className="flex-1 max-w-screen-xl mx-auto w-full"
           style={{ paddingLeft: 'clamp(1.5rem,8vw,10rem)', paddingRight: 'clamp(1.5rem,8vw,10rem)', paddingTop: 'clamp(4rem,8vw,7rem)', paddingBottom: 'clamp(5rem,10vw,8rem)' }}>
+          <ContentBreadcrumbs section="Resources" sectionPath="/resources" title="Fitout estimator" path="/resources/fitout-estimator" />
           {/* Step header - shown only inside the estimator, above the form */}
           <div style={{ marginBottom: '3.5rem' }}>
             {step === 0 ? (
