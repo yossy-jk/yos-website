@@ -210,9 +210,9 @@
     "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
   },
   "/resources/cap-rate-calculator": {
-    "date": "2026-11-08",
-    "hash": "8bfde29d6ad8f27c232dbbf6e89bfdec3b57b6e817cca838f138397a36a5a75b",
-    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+    "date": "2026-12-26",
+    "hash": "b7eb8820e0a1512e3029dcd500db23dd3bbfabb401199a65bae2353b39de9507",
+    "provenance": "Reviewed commercial duty formulas and official source assumptions, or added visible resource breadcrumbs, 26 December 2026."
   },
   "/resources/commercial-rent-calculator": {
     "date": "2026-11-08",
@@ -220,9 +220,9 @@
     "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
   },
   "/resources/fitout-estimator": {
-    "date": "2026-12-25",
-    "hash": "bb1e47f122e1a31a08973dd10599328a428bce0137f88d8036ddd9f8427a40cc",
-    "provenance": "Direct answer added from the actual Search Console query-to-page mapping, 25 December 2026."
+    "date": "2026-12-26",
+    "hash": "a1ca7e274dc430be4ff8571a975a6f9f5f8830619a4187f180f72c813156c119",
+    "provenance": "Reviewed commercial duty formulas and official source assumptions, or added visible resource breadcrumbs, 26 December 2026."
   },
   "/resources/furniture-quote": {
     "date": "2026-11-25",
@@ -280,9 +280,9 @@
     "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
   },
   "/resources/stamp-duty-calculator": {
-    "date": "2026-11-25",
-    "hash": "6d5e791e7e37e84f1a4321908c6aa9e78a846dff55e47beb2d3583d3ccec13fd",
-    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+    "date": "2026-12-26",
+    "hash": "abbd3015773ba150393970dfbadccc3d8f2b137575aa607bc9219243c4367e0e",
+    "provenance": "Reviewed commercial duty formulas and official source assumptions, or added visible resource breadcrumbs, 26 December 2026."
   },
   "/resources/workspace-builder": {
     "date": "2026-11-25",

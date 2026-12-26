@@ -172,6 +172,10 @@
     "parity": "passed"
   },
   {
+    "path": "/resources/stamp-duty-calculator",
+    "parity": "passed"
+  },
+  {
     "path": "/resources/cap-rate-calculator",
     "parity": "passed"
   },
@@ -529,6 +533,10 @@
   },
   {
     "path": "/blog/commercial-lease-negotiation-tips-australia",
+    "parity": "passed"
+  },
+  {
+    "path": "/blog/commercial-property-stamp-duty-australia-guide",
     "parity": "passed"
   },
   {
