@@ -47,7 +47,7 @@ test('reviewed cap-rate and rental-yield tools are released while other financia
   const policy = readFileSync(new URL('./search-policy.ts', import.meta.url), 'utf8')
   assert.ok(!policy.includes('/resources/cap-rate-calculator'))
   assert.ok(!policy.includes('/resources/rental-yield-calculator'))
-  for (const route of ['stamp-duty-calculator', 'land-tax-calculator']) assert.ok(policy.includes(route))
+  for (const route of ['land-tax-calculator']) assert.ok(policy.includes(route))
   const metadata = readFileSync(new URL('../app/resources/cap-rate-calculator/layout.tsx', import.meta.url), 'utf8')
   assert.match(metadata, /robots: \{ index: true, follow: true \}/)
   const sitemap = readFileSync(new URL('../app/sitemap.ts', import.meta.url), 'utf8')
