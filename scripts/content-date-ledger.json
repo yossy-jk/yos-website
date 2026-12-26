@@ -358,5 +358,10 @@
     "date": "2026-12-23",
     "hash": "27d091fe5786ffd6de9b83c4e9f7660e7cbc1f1e011d73d90f08d09e3427fbf6",
     "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/furniture/newcastle-maitland": {
+    "date": "2026-12-24",
+    "hash": "697aad3cbb146b2e876d8800cbc42046a47391de018ae8a2077452e0af55e9ef",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
   }
 }
