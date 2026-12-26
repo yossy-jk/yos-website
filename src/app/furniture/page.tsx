@@ -124,7 +124,7 @@ export default function FurniturePage() {
         <div className="furniture-case-actions flex flex-col sm:items-start gap-4"><Button href={`/case-studies/${boardroomCase.slug}`} variant="outline">Read the DBT case study</Button><Button href="#furniture-enquiry" variant="primary">Discuss boardroom furniture</Button></div>
       </div>
       <figure className="bg-warm-grey rounded-2xl" style={{ padding: 'clamp(1.5rem,3vw,2.5rem)' }}>
-        {boardroomCase.logo && <Image src={boardroomCase.logo} alt="Dynamic Business Technologies client logo" width={320} height={160} className="object-contain" style={{ maxWidth: '100%', height: 'auto', marginBottom: 28 }} />}
+        {boardroomCase.logo && <Image src={boardroomCase.logo} alt="Dynamic Business Technologies client logo" width={1000} height={198} sizes="320px" className="object-contain" style={{ width: 320, maxWidth: '100%', height: 'auto', marginBottom: 28 }} />}
         {boardroomCase.quote?.approvedForPublication && <><blockquote className="text-near-black text-xl leading-relaxed">“{boardroomCase.quote.text}”</blockquote><figcaption className="text-charcoal leading-relaxed" style={{ marginTop: 24 }}>{boardroomCase.quote.attribution}{boardroomCase.quote.source && <><br /><a href={boardroomCase.quote.source} target="_blank" rel="noopener noreferrer" className="text-action-teal font-semibold underline underline-offset-4" style={{ display: 'inline-block', marginTop: 16 }}>Read the original Google review<span className="sr-only"> (opens in a new tab)</span></a></>}</figcaption></>}
       </figure>
     </div></section>}

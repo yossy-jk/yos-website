@@ -136,8 +136,8 @@
   },
   "/furniture": {
     "date": "2026-12-23",
-    "hash": "5904a41814f678e861b2426d99e5c2cf2c8290e69bab7ef898cbc3d8fd1fd057",
-    "provenance": "Service scope, pricing approach, responsibilities and published project evidence reviewed and updated on 23 December 2026."
+    "hash": "db5181626953958bd5d42b6d7e9f2b10e912b4662e257668ca45002d22e90644",
+    "provenance": "2026-12-26: corrected the DBT logo intrinsic dimensions to prevent a delayed-load layout shift. Editorial copy is unchanged, so the substantive content date remains 2026-12-23."
   },
   "/insights/lease-costs": {
     "date": "2026-10-22",
@@ -357,6 +357,11 @@
   "/about/key-facts": {
     "date": "2026-12-23",
     "hash": "27d091fe5786ffd6de9b83c4e9f7660e7cbc1f1e011d73d90f08d09e3427fbf6",
+    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+  },
+  "/furniture/newcastle-maitland": {
+    "date": "2026-12-24",
+    "hash": "697aad3cbb146b2e876d8800cbc42046a47391de018ae8a2077452e0af55e9ef",
     "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
   }
 }
