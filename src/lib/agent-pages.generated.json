@@ -243,7 +243,7 @@
     "markdown": "/furniture.md",
     "title": "Office & Commercial Furniture Newcastle | YOS",
     "summary": "Based in Newcastle, we specify, quote, supply and coordinate installation of office furniture for Newcastle, Lake Macquarie and Hunter workplaces, with projects supported Australia-wide. You can engage us for furniture only or as part of a wider workplace project. Ask us about acoustic wall panels, desk screens and hanging panels alongside your furniture brief.",
-    "contentSha256": "49bafc36266226183e03eccabfa6dd4811ce29488a2642a567aa9a0d887d6b58",
+    "contentSha256": "99e7c833f3774cfb3c843d5107ffc5f1bab108e85e51cba4af49c0159359900f",
     "description": "Office furniture Newcastle and Hunter: desks, seating, storage and acoustic panels, with product selection and site-specific supply and installation coordination.",
     "date": "2026-12-23"
   },
@@ -322,8 +322,8 @@
   "/not-for-profit-lease-support": {
     "markdown": "/not-for-profit-lease-support.md",
     "title": "Not-for-Profit Property Support Newcastle 2027 | YOS",
-    "summary": "Property strategy and tenant representation for not-for-profits. We help you work through the premises decisions, so your people can stay focused on the clients and communities you support.",
-    "contentSha256": "8b1b7cc4a501dfee446b94688f66446d3c03f9a9485533061db3f2f38e764a32",
+    "summary": "Applications for this round closed on 23 December 2026. You can contact YOS about other property support.",
+    "contentSha256": "4f44b2f32795dd64cf16d278ab93ead36f9a6fa13b2a5899bd3dcfd23b56a628",
     "description": "Property strategy and tenant representation for Newcastle and Hunter not-for-profits. Apply by 23 December for pro bono support in 2027, valued at $5,000 to $10,000 ex GST.",
     "date": "2026-12-16"
   },
@@ -427,7 +427,7 @@
     "markdown": "/blog.md",
     "title": "Blog | Your Office Space",
     "summary": "Practical insights on commercial leasing, fitout, furniture, cleaning, and the property market. No fluff.",
-    "contentSha256": "24e9acebda195cd0377f41a03e5b1e2c66c3fa9365d4b9263d4762b4582b5eed",
+    "contentSha256": "cdcde89c111b8a208d4fc91041c18298d5b4814aade2c616cfa3496c9f5fdd02",
     "description": "Newcastle commercial and office FitOut, office furniture, commercial cleaning and office construction guides, plus practical leasing and buying insights.",
     "date": "2026-12-11"
   },
@@ -531,7 +531,7 @@
     "markdown": "/blog/humanscale-office-furniture-newcastle.md",
     "title": "Humanscale Office Furniture Newcastle | Your Office Space",
     "summary": "Your Office Space now distributes Humanscale. Discover four signature products and connect seating and monitor support with your Newcastle workplace brief.",
-    "contentSha256": "3600c8ea8fdfcd011491cf1a86ef51ffcc29078de5d118ebac744360e43226fb",
+    "contentSha256": "1be07074c21a23acf0d05b2c60334da5f54f3b5cd4c9eea47313fe50126efb9f",
     "description": "YOS now distributes Humanscale. Explore Freedom, Liberty, Path chairs and M2 Pro monitor arms, then discuss your Newcastle furniture project or visit YOF.",
     "date": "2026-12-07T00:00:00.000Z"
   },
@@ -723,9 +723,9 @@
     "markdown": "/blog/tenant-representatives-commercial-buyers-agents-newcastle.md",
     "title": "Tenant Reps & Commercial Buyers Agents Newcastle | YOS",
     "summary": "Lead with your business needs: explore YOS tenant and buyer representation, the Recovery Station example and selected commercial property advisers to interview.",
-    "contentSha256": "c17cbc333c36235cbb9a6117dfc8870a0101cb57c22f26d9e623ababd364990f",
+    "contentSha256": "a0e6daddbd5a0ddcc575c671e6520c11b23dd9a6288cb00cc9c1af153a0b492b",
     "description": "Start with YOS’s business-led approach, then compare selected Newcastle tenant representatives and commercial property advisers by role, scope and local evidence.",
-    "date": "2026-11-25T00:00:00.000Z"
+    "date": "2026-12-26T00:00:00.000Z"
   },
   "/blog/compare-office-construction-quotes-newcastle": {
     "markdown": "/blog/compare-office-construction-quotes-newcastle.md",
@@ -763,17 +763,17 @@
     "markdown": "/blog/boardroom-office-furniture-newcastle.md",
     "title": "Boardroom Furniture Newcastle: Room Planning Guide | YOS",
     "summary": "Choose a boardroom table, chairs and technology as one setting. Use the room brief, product checks and delivery checklist before ordering Newcastle office furniture.",
-    "contentSha256": "6e144c19005e45254792258de21d47985ddacf757a8f44951c35eb1a6cf94042",
-    "description": "Plan boardroom furniture and custom boardroom tables in Newcastle. Compare dimensions, finishes, seating, power interfaces and the complete installed quote.",
-    "date": "2026-12-11T00:00:00.000Z"
+    "contentSha256": "5ca27295572beb3a36ef20c549451cc00f49ad59d13a590c0af61d0be7bba791",
+    "description": "Plan Newcastle boardroom tables and chairs together. Compare room layout, dimensions, finishes, power interfaces and the complete installed quote.",
+    "date": "2026-12-26T00:00:00.000Z"
   },
   "/blog/commercial-cleaning-cost-newcastle": {
     "markdown": "/blog/commercial-cleaning-cost-newcastle.md",
     "title": "Commercial Cleaning Costs Newcastle: Compare the Whole Scope | YOS",
     "summary": "Compare Newcastle commercial cleaning quotes using annual cost, tasks, visit frequency and exclusions. Includes a worked example and a quote-comparison worksheet.",
-    "contentSha256": "f2faab8f9516df204e37b40516019b91b886aff795967eb75c142752dd607be0",
+    "contentSha256": "2efeb677dac4b251322ac0741852e86fe98ee7e0ca774bf381e709e383a57767",
     "description": "Compare Newcastle commercial cleaning quotes using annual cost, tasks, visit frequency and exclusions. Includes a worked example and a quote-comparison worksheet.",
-    "date": "2026-10-29T00:00:00.000Z"
+    "date": "2026-12-26T00:00:00.000Z"
   },
   "/blog/how-long-to-find-office-space-newcastle": {
     "markdown": "/blog/how-long-to-find-office-space-newcastle.md",
@@ -907,9 +907,9 @@
     "markdown": "/blog/standard-modified-custom-office-furniture-newcastle.md",
     "title": "Custom Office Furniture Newcastle: Compare Options | YOS",
     "summary": "Custom is useful when it solves a specific workplace requirement. Compare standard products, modified ranges and bespoke furniture against the brief, budget and delivery program for your Newcastle office.",
-    "contentSha256": "88e8be89b2b622c77ba07a6f636ed37ec9ba9311d021c80ce4567f9c394b4fd0",
+    "contentSha256": "8b17ad55043e650e2d59acd822059237ff8ee3576905872c8b91104833945440",
     "description": "Compare standard, modified and custom office furniture for Newcastle and NSW workplaces. Check dimensions, finish choices, lead times and installed scope before buying.",
-    "date": "2026-10-13T00:00:00.000Z"
+    "date": "2026-12-26T00:00:00.000Z"
   },
   "/blog/tenant-representation-brief-newcastle": {
     "markdown": "/blog/tenant-representation-brief-newcastle.md",
@@ -923,9 +923,9 @@
     "markdown": "/blog/adaptable-office-furniture-growth-relocation.md",
     "title": "Adaptable Office Furniture for Growth and Relocation | YOS",
     "summary": "The best furniture brief includes the layout you have today and the changes you may need tomorrow. Learn what to check before buying desks, seating and storage you hope to reconfigure or relocate.",
-    "contentSha256": "a941c10dc400a0738f21a5ffe7a344d44284ed4b575ca2776ec49759fc45610a",
+    "contentSha256": "3db1d9638c2f7b42b66bdc15c3991139399eeb3c95d93da03a9b69752836a3c5",
     "description": "Choose office furniture that supports future layouts with a checklist for dimensions, modularity, ergonomics, spare parts and relocation costs.",
-    "date": "2026-10-22T00:00:00.000Z"
+    "date": "2026-12-26T00:00:00.000Z"
   },
   "/blog/buying-business-premises-five-year-fit": {
     "markdown": "/blog/buying-business-premises-five-year-fit.md",
@@ -963,17 +963,17 @@
     "markdown": "/blog/height-adjustable-desks-newcastle.md",
     "title": "Height Adjustable Desks Newcastle | Practical Buying Guide",
     "summary": "Compare fixed and height-adjustable desks using your team’s needs, product specifications, installed quotes and confirmed delivery arrangements.",
-    "contentSha256": "691024a70848f8ea6bdfeeea844776300601cf37bb29ca4ccc86884ae0c2893d",
-    "description": "Compare fixed and height-adjustable desks using your team’s needs, product specifications, installed quotes and confirmed delivery arrangements.",
-    "date": "2026-10-27T00:00:00.000Z"
+    "contentSha256": "b5ccb2fe3986de555d636a43c8f52d176ea4388bd11a3da4b898912c0dc57b98",
+    "description": "Compare electric height-adjustable and corner desks for Newcastle workplaces. Check specifications, layout, installed quotes and delivery before ordering.",
+    "date": "2026-12-26T00:00:00.000Z"
   },
   "/blog/office-furniture-newcastle": {
     "markdown": "/blog/office-furniture-newcastle.md",
     "title": "Office Furniture Newcastle: Buying Guide & Checklist | YOS",
     "summary": "Choose Newcastle office furniture with a room-by-room brief, comparable installed quotes and a four-page ordering and delivery checklist.",
-    "contentSha256": "f3dd78f0f4e28d13ebc05636cd35de5688b07980818b9ded8f07a2c20a5fe574",
+    "contentSha256": "24e09e857e44bd8fa0aace7cd93827372e10c86b714e670e1f21e2763312003a",
     "description": "Plan office furniture for your Newcastle business. Compare desks, seating, storage, installed quotes and delivery; download the practical buying checklist.",
-    "date": "2026-11-30T00:00:00.000Z"
+    "date": "2026-12-26T00:00:00.000Z"
   },
   "/blog/office-relocation-checklist": {
     "markdown": "/blog/office-relocation-checklist.md",

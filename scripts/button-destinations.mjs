@@ -1,7 +1,7 @@
 import puppeteer from 'puppeteer'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import {readdirSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
+import {readdirSync,readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
 import path from 'node:path'
 const configuredBase=process.env.LINK_AUDIT_BASE
 const base=configuredBase || 'http://127.0.0.1:3104'
@@ -59,6 +59,40 @@ try{
  }
  const settleLayout=async()=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))})
  const interactions=[]
+ // A late-loading logo must not move a section destination under the fixed header.
+ const logoPage=await browser.newPage()
+ try {
+  const logo=JSON.parse(readFileSync('src/content/case-studies/dbt-boardroom-refresh.json','utf8')).logo
+  let heldLogo
+  await logoPage.setViewport({width:390,height:900})
+  await logoPage.setCacheEnabled(false)
+  await logoPage.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}])
+  await logoPage.evaluateOnNewDocument(()=>sessionStorage.setItem('yos-service-guide-dismissed','1'))
+  await logoPage.setRequestInterception(true)
+  const isLogo=request=>request.resourceType()==='image'&&(new URL(request.url()).searchParams.get('url')||new URL(request.url()).pathname)===logo
+  logoPage.on('request',request=>{
+   if(isLogo(request)){heldLogo=request;return}
+   const url=new URL(request.url())
+   if(request.method()==='GET'&&(url.origin===new URL(base).origin||['data:','blob:'].includes(url.protocol)))request.continue()
+   else request.abort()
+  })
+  const logoRequest=logoPage.waitForRequest(isLogo,{timeout:30000})
+  await logoPage.goto(base+'/furniture',{waitUntil:'domcontentloaded'})
+  await logoPage.evaluate(()=>document.fonts.ready)
+  const logoImage=await logoPage.$('img[alt="Dynamic Business Technologies client logo"]')
+  assert.ok(logoImage,'The confirmed boardroom project logo is present')
+  await logoImage.evaluate(image=>image.scrollIntoView({block:'center',behavior:'instant'}))
+  await logoRequest
+  await logoPage.$eval('main a[href="#furniture-ranges"]',link=>link.click())
+  await logoPage.waitForFunction(()=>location.hash==='#furniture-ranges'&&document.getElementById('furniture-ranges').getBoundingClientRect().top>=75&&document.getElementById('furniture-ranges').getBoundingClientRect().top<140)
+  const before=await logoPage.$eval('#furniture-ranges',element=>element.getBoundingClientRect().top)
+  await heldLogo.continue()
+  await logoImage.evaluate(async image=>{await image.decode();await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))})
+  const after=await logoPage.$eval('#furniture-ranges',element=>element.getBoundingClientRect().top)
+  assert.ok(Math.abs(after-before)<2,`Loading the project logo moved the heading by ${after-before}px`)
+  assert.ok(after>=75&&after<140,'The furniture heading stays below the fixed header after the logo loads')
+  interactions.push({route:'/furniture',width:390,action:'Delayed project logo preserves section destination',before,after})
+ } finally {await logoPage.close()}
  const matrix=report.pages.flatMap(row=>[...new Set(row.anchors.filter(a=>a.region==='main'&&a.href.startsWith('#')).map(a=>a.href))].map(href=>({route:row.route,href})))
  matrix.push(...[
   ['/','/contact#contact-enquiry'],['/','/cleaning#cleaning-quote-form'],['/about','/contact#contact-enquiry'],['/resources','/contact#contact-enquiry'],['/tenant-rep/newcastle','/lease-health-check'],
