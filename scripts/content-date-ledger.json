@@ -136,8 +136,8 @@
   },
   "/furniture": {
     "date": "2026-12-23",
-    "hash": "5904a41814f678e861b2426d99e5c2cf2c8290e69bab7ef898cbc3d8fd1fd057",
-    "provenance": "Service scope, pricing approach, responsibilities and published project evidence reviewed and updated on 23 December 2026."
+    "hash": "db5181626953958bd5d42b6d7e9f2b10e912b4662e257668ca45002d22e90644",
+    "provenance": "2026-12-26: corrected the DBT logo intrinsic dimensions to prevent a delayed-load layout shift. Editorial copy is unchanged, so the substantive content date remains 2026-12-23."
   },
   "/insights/lease-costs": {
     "date": "2026-10-22",
