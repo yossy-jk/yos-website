@@ -220,9 +220,9 @@
     "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
   },
   "/resources/fitout-estimator": {
-    "date": "2026-12-26",
-    "hash": "a1ca7e274dc430be4ff8571a975a6f9f5f8830619a4187f180f72c813156c119",
-    "provenance": "Reviewed commercial duty formulas and official source assumptions, or added visible resource breadcrumbs, 26 December 2026."
+    "date": "2026-12-29",
+    "hash": "19a48ec8f23e522d9c0b45cb68d27e2ce9591f22d222ec133c11ec2fd72cbe6e",
+    "provenance": "2026-12-29: approved direct cost answer, scope checks and Newcastle guide link; calculator allowances unchanged."
   },
   "/resources/furniture-quote": {
     "date": "2026-11-25",
