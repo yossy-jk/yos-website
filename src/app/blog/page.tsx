@@ -45,8 +45,9 @@ async function listing(query: BlogQuery) {
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const state = await listing(await searchParams)
-  const title = `${state.label ? `${state.label} Articles` : 'Blog'}${state.filter.page > 1 ? `, Page ${state.filter.page}` : ''} | Your Office Space`
-  const description = state.label ? `Browse ${state.label.toLowerCase()} articles and practical workplace planning guides from Your Office Space.` : String(baseMetadata.description)
+  const title = `${state.label ? `${state.label} Articles` : 'Blog'}${state.filter.page > 1 ? `, Page ${state.filter.page} | YOS` : ' | Your Office Space'}`
+  const summary = state.label ? `Browse ${state.label.toLowerCase()} articles and practical workplace planning guides from Your Office Space.` : 'Newcastle workplace guides on leasing, fitout, furniture, cleaning and commercial property from Your Office Space.'
+  const description = state.filter.page > 1 ? `${summary} Page ${state.filter.page} of ${state.totalPages}.` : summary
   const canonical = `https://www.yourofficespace.au${blogListingHref(state.filter)}`
   return { ...baseMetadata, title, description,
     alternates: { canonical, ...(!state.label && state.filter.page === 1 ? { types: { 'text/markdown': 'https://www.yourofficespace.au/blog.md' } } : {}) },
