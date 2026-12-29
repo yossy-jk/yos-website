@@ -360,8 +360,13 @@
     "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
   },
   "/furniture/newcastle-maitland": {
-    "date": "2026-12-24",
-    "hash": "697aad3cbb146b2e876d8800cbc42046a47391de018ae8a2077452e0af55e9ef",
-    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+    "date": "2026-12-29",
+    "hash": "8b6dc948618db44a63170d6861d20e696b31a84a6649e3425279454c18dc9da4",
+    "provenance": "2026-12-29: office image hero and separate furniture project enquiry journey, retaining accepted-only enquiry tracking."
+  },
+  "/furniture/newcastle-maitland/enquiry": {
+    "date": "2026-12-29",
+    "hash": "03ecf25d6a83a013a3f7f6414ddc9ab40a134ccfd9944286d40e30f09ae78fa8",
+    "provenance": "2026-12-29: office image hero and separate furniture project enquiry journey, retaining accepted-only enquiry tracking."
   }
 }
