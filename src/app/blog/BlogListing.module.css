@@ -1,0 +1,14 @@
+.controls { background:#f0f4f3; padding:28px clamp(24px,8vw,96px); }
+.inner { max-width:1280px; margin:auto; }
+.controls h2 { color:#0a0a0a; font-size:1.2rem; font-weight:800; margin:0 0 16px; }
+.filters, .pagination { display:flex; flex-wrap:wrap; gap:10px; list-style:none; margin:0; padding:0; }
+.controls .filter, .pagination .page { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 16px; border:1px solid #63716c; border-radius:4px; color:#173b32; background:white; font-weight:600; text-decoration:none; }
+.controls .selected, .pagination [aria-current='page'] { background:#173b32; color:white; border-color:#173b32; }
+.controls a:focus-visible, .pagination a:focus-visible { outline:3px solid #00796d; outline-offset:4px; }
+.summary { color:#374151; margin:20px 0 0; line-height:1.7; }
+.pager { padding:24px clamp(24px,8vw,96px) 48px; background:white; }
+.pagination { justify-content:center; }
+.articles { scroll-margin-top:120px; }
+
+.filters li { flex:1 1 145px; min-width:0; }
+.controls .filter { width:100%; text-align:center; font-size:0.9rem; line-height:1.5; }

@@ -15,9 +15,9 @@
     "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
   },
   "/blog": {
-    "date": "2026-11-09",
-    "hash": "7e2134a92e5fd6d82474b8f8a36973d429d0ac9bc99ab349b7a9dff749db0ef9",
-    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+    "date": "2026-12-29",
+    "hash": "c6fbf71f357f77998b84b73798a917a48c744bfe6e25fe0376a7c2ad690f253d",
+    "provenance": "2026-12-29: server-rendered categories and topic filtering, 12-article pagination and compact topic directory."
   },
   "/business-communications-newcastle": {
     "date": "2026-11-25",
@@ -135,9 +135,9 @@
     "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
   },
   "/furniture": {
-    "date": "2026-12-23",
-    "hash": "db5181626953958bd5d42b6d7e9f2b10e912b4662e257668ca45002d22e90644",
-    "provenance": "2026-12-26: corrected the DBT logo intrinsic dimensions to prevent a delayed-load layout shift. Editorial copy is unchanged, so the substantive content date remains 2026-12-23."
+    "date": "2026-12-29",
+    "hash": "1cd859a4f0e97287a971cd9d9de17b4b2b945474b8bbcdec13a78306769008fb",
+    "provenance": "2026-12-29 preview: earlier visual furniture categories, verified YOF product selection and moved approved local project evidence. Not a live-publication claim."
   },
   "/insights/lease-costs": {
     "date": "2026-10-22",

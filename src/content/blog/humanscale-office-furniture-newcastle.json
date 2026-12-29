@@ -46,23 +46,23 @@
   "sources": [
     {
       "title": "Humanscale Freedom Headrest",
-      "url": "https://www.humanscale.com/products/seating/freedom-headrest-executive-chair/featured-products",
-      "note": "Manufacturer product information reviewed 7 December 2026. Local configurations and availability require confirmation."
+      "url": "https://www.humanscale.com/products/seating/freedom-headrest-executive-chair",
+      "note": "Manufacturer product information reviewed 7 December 2026. Official product-page link checked 29 December 2026. Local configurations and availability require confirmation."
     },
     {
       "title": "Humanscale Liberty Task",
       "url": "https://www.humanscale.com/products/seating/liberty-task-office-chair",
-      "note": "Manufacturer product information reviewed 7 December 2026. Local configurations and availability require confirmation."
+      "note": "Manufacturer product information reviewed 7 December 2026. Official product-page link checked 29 December 2026. Local configurations and availability require confirmation."
     },
     {
       "title": "Humanscale Path",
-      "url": "https://www.humanscale.com/products/seating/path-task-office-chair/featured-products",
-      "note": "Manufacturer product information reviewed 7 December 2026. Local configurations and availability require confirmation."
+      "url": "https://www.humanscale.com/products/seating/path-task-office-chair",
+      "note": "Manufacturer product information reviewed 7 December 2026. Official product-page link checked 29 December 2026. Local configurations and availability require confirmation."
     },
     {
       "title": "Humanscale M2 Pro",
-      "url": "https://www.humanscale.com/products/monitor-arms/m-21/featured-products",
-      "note": "Manufacturer product information reviewed 7 December 2026. Local configurations and availability require confirmation."
+      "url": "https://www.humanscale.com/products/monitor-arms/m-21",
+      "note": "Manufacturer product information reviewed 7 December 2026. Official product-page link checked 29 December 2026. Local configurations and availability require confirmation."
     }
   ],
   "bodyImages": [
@@ -102,5 +102,5 @@
       "caption": "M2 Pro monitor arm, as presented on the Humanscale Freedom product page. Image: Humanscale. Confirm the current model and monitor compatibility."
     }
   ],
-  "updatedDate": "2026-12-07"
+  "updatedDate": "2026-12-29"
 }
