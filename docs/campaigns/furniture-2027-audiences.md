@@ -40,3 +40,11 @@ Verification includes synthetic expiry/malformed record tests, independent choic
 Primary reference: https://developers.google.com/tag-platform/security/guides/consent (reviewed 30 December 2026). Meta developer consent documentation could not be fetched in this session and must be verified during dataset qualification. Do not describe the provider integration as complete.
 
 The current Google loader is mounted inside OptionalAnalytics. Before future activation, separate the advertising-loader gate from analytics permission so an advertising choice cannot override an analytics opt-out, and an analytics choice cannot imply advertising permission. Check browser requests and provider diagnostics rather than relying on preferences alone.
+
+## Compact first-visit notice, review revision
+
+The notice offers equally prominent Accept all and Reject optional actions, plus Manage choices and an accessible close button. Closing or managing the notice acknowledges only that the notice was seen; it never grants advertising permission. Explicit Accept all records analytics plus Google and Meta choices; Reject optional denies all three. Existing analytics opt-out behaviour is retained until a visitor makes a choice, and GPC remains overriding. No provider is activated by this revision.
+
+The owner requested automatic analytics and advertising. Automatic advertising permission has not been implemented or represented as compliant merely because a popup is shown. The proposed review version uses explicit advertising choices. Any alternative opt-out approach requires assessment of actual data flows, applicable visitor jurisdictions and provider policies before implementation. Google requires prior consent for personalised advertising for EEA, UK and Swiss users. OAIC guidance says notice alone does not establish consent.
+
+References: https://www.oaic.gov.au/privacy/your-privacy-rights/your-personal-information/consent-to-the-handling-of-personal-information and https://www.google.com/about/company/user-consent-policy-help/ (reviewed 30 December 2026).

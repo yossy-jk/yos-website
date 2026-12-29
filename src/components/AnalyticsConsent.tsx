@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
 import AdvertisingPrivacyChoices from '@/components/AdvertisingPrivacyChoices'
+import PrivacyEntryNotice from '@/components/PrivacyEntryNotice'
+import { saveAdvertisingChoices } from '@/lib/advertising-preferences'
 
 import { type Consent, STORAGE_KEY, CONSENT_EVENT, getAnalyticsConsent as getConsentSnapshot, setMemoryConsent } from '@/lib/analytics-consent'
 import { analyticsAllowed, discardQueuedConversions, publicAnalyticsPath } from '@/lib/analytics'
@@ -85,6 +87,12 @@ export default function AnalyticsConsent() {
     <>
       {/* Analytics is on by default (opt-out). It stays off when declined or when the browser sends Global Privacy Control. */}
       {consent !== 'declined' && measurementPermitted && !paymentReceipt && <OptionalAnalytics />}
+
+      {hydrated && !paymentReceipt && !showPanel && <PrivacyEntryNotice
+        onAcceptAll={() => { saveAdvertisingChoices({ google: true, meta: true }); saveConsent('accepted') }}
+        onRejectOptional={() => { saveAdvertisingChoices({ google: false, meta: false }); saveConsent('declined') }}
+        onManage={() => setPreferencesOpen(true)}
+      />}
 
       {showPanel ? (
         <section
