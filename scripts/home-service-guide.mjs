@@ -1,3 +1,4 @@
+import { dismissPrivacyNotice } from './qa-privacy.mjs'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
@@ -31,6 +32,7 @@ try {
     await page.setRequestInterception(true)
     page.on('request', request => request.method() === 'POST' ? request.abort() : request.continue())
     await page.goto(base, { waitUntil: 'networkidle2' })
+    await dismissPrivacyNotice(page);
     await page.waitForSelector('#home-service-guide-overlay')
     assert.equal(await page.$('.analytics-consent-panel'), null)
     assert.equal(await page.$('.analytics-consent-trigger'), null)
@@ -59,6 +61,7 @@ try {
     assert.equal(await page.$('#home-service-guide-overlay'), null, 'Dismissal survives revisits in this session.')
     if ([320, 1440].includes(width)) for (const href of links) {
       await page.goto(base, { waitUntil: 'networkidle2' })
+      await dismissPrivacyNotice(page);
       await page.click('.home-guide-trigger')
       await page.waitForSelector('#home-service-guide-overlay')
       const link = await page.$(`#home-service-guide-overlay a[href="${href}"]`)
@@ -72,6 +75,7 @@ try {
       assert.equal(await page.$('#home-service-guide-overlay'), null)
     }
     await page.goto(base, { waitUntil: 'networkidle2' })
+    await dismissPrivacyNotice(page);
     const settings = await page.$('.footer-privacy-settings')
     await settings.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }))
     await settings.click()

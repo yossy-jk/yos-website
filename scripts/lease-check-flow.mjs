@@ -1,3 +1,4 @@
+import { dismissPrivacyNotice } from './qa-privacy.mjs'
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -51,6 +52,7 @@ try {
     const clickText = async text => page.evaluate(text => [...document.querySelectorAll('main button')].find(b => b.textContent.trim() === text)?.click(), text)
     console.log(`CHECK Health Check @ ${width}`)
     await page.goto(base + '/lease-health-check', { waitUntil: 'networkidle2' })
+    await dismissPrivacyNotice(page);
     assert.equal(await page.$('#health_check-email'), null)
     await page.select('#health-intent', 'stay')
     await clickSelector('form button[type=submit]')
@@ -99,6 +101,7 @@ try {
 
     console.log(`CHECK Risk Review @ ${width}`)
     await page.goto(base + '/resources/lease-review', { waitUntil: 'networkidle2' })
+    await dismissPrivacyNotice(page);
     await clickText('Start the checker')
     for (let i = 0; i < 10; i++) {
       await page.waitForSelector('main button[aria-pressed]')

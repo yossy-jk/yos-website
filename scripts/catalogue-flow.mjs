@@ -1,3 +1,4 @@
+import { dismissPrivacyNotice } from './qa-privacy.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import puppeteer from 'puppeteer'
@@ -27,6 +28,7 @@ try {
    }return r.continue()
   })
   await page.goto(`${base}/catalogues/${id}`,{waitUntil:'networkidle2'})
+  await dismissPrivacyNotice(page);
   await page.waitForFunction(()=>document.querySelector('.catalogue-page-image img')?.naturalWidth>0)
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
   assert.equal(await page.$$eval('select[aria-label="Catalogue page"] option',items=>items.length),pages)
