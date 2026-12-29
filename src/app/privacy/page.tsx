@@ -72,7 +72,7 @@ export default function PrivacyPage() {
           </FadeIn>
           <FadeIn delay={220}>
             <p className="text-white/25 font-light mt-6" style={{ fontSize: '0.82rem' }}>
-              Last updated: 30 November 2026
+              Last updated: 30 December 2026
             </p>
           </FadeIn>
         </div>
@@ -129,7 +129,14 @@ export default function PrivacyPage() {
                 <li>To protect the website from abuse (rate limiting).</li>
                 <li>With your permission, to understand which pages and resources are useful and improve the website.</li>
               </ul>
-              <p>We don&apos;t sell your data. We don&apos;t use it for advertising. Full stop.</p>
+              <p>We don&apos;t sell your data. Advertising collection is currently inactive. Optional Google and Meta advertising preferences are separate from enquiries, email marketing and website analytics.</p>
+            </PrivacySection>
+
+            <PrivacySection title="Optional Google and Meta advertising preferences">
+              <p>You can record separate Google and Meta advertising choices under Privacy settings in the footer. Both start off. Accepting analytics, sending an enquiry or opening a booking calendar does not provide advertising consent. Global Privacy Control keeps both advertising choices off.</p>
+              <p>If advertising collection is enabled in future, Google advertising permission would allow advertising cookies and ad-visit information to support campaign measurement and relevant YOS advertising on Google services. Meta permission would allow advertising cookies and ad-visit information for campaign measurement and relevant YOS advertising on Facebook and Instagram. The two providers would have separate audiences. No provider advertising collection is activated by the current preference controls.</p>
+              <p>Your versioned choices and the time you save them are stored locally in this browser for up to 180 days. Missing, expired or invalid records mean no advertising permission. Turn either choice off at any time through Privacy settings. Withdrawal stops future use of that permission and clears advertising cookies accessible to this website; it does not automatically erase data a provider may already hold.</p>
+              <p>We will not upload enquiry names, email addresses, phone numbers, project selections or free-text briefs to these visitor audiences. The proposed audiences are for consenting ad visitors, with no retrospective identification of earlier anonymous browsing. Read <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a> and <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta’s privacy policy</a> for their practices.</p>
             </PrivacySection>
 
             <PrivacySection title="Third parties we use">

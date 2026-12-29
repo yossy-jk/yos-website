@@ -26,3 +26,15 @@ Before collection: provide a separate optional advertising consent choice, expla
 Use a fixed allowlisted campaign marker if a campaign event is needed. Do not store or forward raw query strings, fragments or personal information. Campaign markers indicate acquisition context, not verified advertising attribution on their own.
 
 Validate one event per eligible visit, consent changes, enquiry exclusion and absence of events on previews. Only then create the separate provider audiences and verify membership diagnostics. Retargeting ad activation and any Meta budget are separate decisions; this branch does not change the Google budget or launch Meta ads.
+
+## Consent controls preparation, 30 December 2026
+
+The separate consent preview adds versioned local browser preferences, independent provider choices, 180-day expiry, missing/invalid record denial, Global Privacy Control override, same-page withdrawal and cross-tab withdrawal. Analytics opt-out remains separate and unchanged. Preferences contain only version, savedAt and two booleans. Neither advertising integration is activated. The current UI and privacy policy state that provider advertising collection is inactive.
+
+No Meta pixel ID is guessed or added. No Google personalisation grant or Google signals is enabled. No provider audience, customer list or retargeting campaign is created by this code. Preview choices do not carry to the production origin.
+
+Before activation, the correct GTM container must be inspected for all existing ad tags and duplicate loaders. Google recommends a GTM consent template with setDefaultConsentState and updateConsentState, not treating queued gtag updates as the entire GTM enforcement mechanism. The existing Google loader is unchanged; the preview never grants advertising consent. Future provider integration must load and send only after its own permission, honour private-route exclusions and GPC, and stop collection on expiry and withdrawal. Meta account, dataset and actual deployed pixel behaviour remain unverified pending sign-in.
+
+Verification includes synthetic expiry/malformed record tests, independent choices, GPC, blocked storage, same-page and cross-tab revocation, and mobile/desktop accessibility. No real visitor events or enquiries are used in these tests.
+
+Primary reference: https://developers.google.com/tag-platform/security/guides/consent (reviewed 30 December 2026). Meta developer consent documentation could not be fetched in this session and must be verified during dataset qualification. Do not describe the provider integration as complete.

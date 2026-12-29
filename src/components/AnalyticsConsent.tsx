@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
+import AdvertisingPrivacyChoices from '@/components/AdvertisingPrivacyChoices'
 
 import { type Consent, STORAGE_KEY, CONSENT_EVENT, getAnalyticsConsent as getConsentSnapshot, setMemoryConsent } from '@/lib/analytics-consent'
 import { analyticsAllowed, discardQueuedConversions, publicAnalyticsPath } from '@/lib/analytics'
@@ -90,11 +91,11 @@ export default function AnalyticsConsent() {
           role="region"
           aria-label="Privacy choices"
           className="analytics-consent-panel fixed inset-x-4 z-[100] mx-auto overflow-y-auto rounded-lg bg-near-black text-white shadow-2xl"
-          style={{ maxWidth: '46rem', border: '1px solid rgba(255,255,255,0.16)', padding: 'clamp(1.25rem,4vw,2rem)' }}
+          style={{ maxWidth: '46rem', maxHeight: 'calc(100dvh - 2rem)', border: '1px solid rgba(255,255,255,0.16)', padding: 'clamp(1.25rem,4vw,2rem)' }}
         >
           <h2 className="font-bold mb-2" style={{ fontSize: '1.1rem' }}>Your privacy choices</h2>
           <p className="text-white/65 font-light mb-5" style={{ fontSize: '0.86rem', lineHeight: 1.7 }}>
-            We use Google Analytics to see which pages help people, so we can keep improving the site. It counts pages viewed, device type and approximate location. No advertising, and we never sell your data. Analytics stays off automatically if your browser sends a Global Privacy Control signal.
+            We use Google Analytics to see which pages help people, so we can keep improving the site. It counts pages viewed, device type and approximate location. Advertising choices are separate, and we never sell your data. Analytics stays off automatically if your browser sends a Global Privacy Control signal.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
             <button
@@ -117,6 +118,8 @@ export default function AnalyticsConsent() {
               Read our privacy policy
             </Link>
           </div>
+          <AdvertisingPrivacyChoices />
+          <button type="button" className="mt-5 underline text-sm font-semibold" onClick={() => setPreferencesOpen(false)}>Close privacy choices</button>
         </section>
       ) : null}
     </>
