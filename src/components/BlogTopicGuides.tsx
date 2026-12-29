@@ -3,7 +3,7 @@ import { BLOG_CLUSTERS, getBlogCluster, type BlogClusterId } from '@/lib/blog-cl
 import { getPublicPosts } from '@/lib/blog'
 import styles from './BlogTopicGuides.module.css'
 
-export default function BlogTopicGuides({ clusterId }: { clusterId?: BlogClusterId }) {
+export default function BlogTopicGuides({ clusterId, compact = false }: { clusterId?: BlogClusterId; compact?: boolean }) {
   const clusters = clusterId ? BLOG_CLUSTERS.filter(cluster => cluster.id === clusterId) : BLOG_CLUSTERS
   const posts = new Map(getPublicPosts().map(post => [post.slug, post]))
   return <section className={styles.section} aria-label={clusterId ? `${clusters[0].shortLabel} planning guides` : 'Newcastle workplace guides by topic'}>
@@ -20,7 +20,8 @@ export default function BlogTopicGuides({ clusterId }: { clusterId?: BlogCluster
             <p>{cluster.description}</p>
             {!clusterId && <Link href={cluster.serviceHref} className={styles.service}>{cluster.serviceLabel}</Link>}
             {links(first)}
-            {remaining.length > 0 && <details><summary>More {cluster.shortLabel.toLowerCase()} guides ({remaining.length})</summary>{links(remaining)}</details>}
+            {compact && remaining.length > 0 && <p><Link prefetch={false} href={`/blog?topic=${cluster.id}#articles`}>Browse all {cluster.shortLabel.toLowerCase()} articles</Link></p>}
+            {!compact && remaining.length > 0 && <details><summary>More {cluster.shortLabel.toLowerCase()} guides ({remaining.length})</summary>{links(remaining)}</details>}
             {clusterId && <Link href={`/blog#${cluster.id}`} className={styles.directoryLink}>Browse the {cluster.shortLabel.toLowerCase()} collection</Link>}
           </div>
         })}

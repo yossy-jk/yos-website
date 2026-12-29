@@ -1,4 +1,9 @@
-import { markdownAddress } from '@/lib/markdown-address'
+import type { Metadata } from 'next'
+import { cache } from 'react'
+import { notFound } from 'next/navigation'
+import { BLOG_CLUSTERS } from '@/lib/blog-clusters'
+import { BLOG_DIVISIONS, blogListingFilter, blogListingHref, paginateBlog, type BlogQuery } from '@/lib/blog-listing'
+import styles from './BlogListing.module.css'
 import BlogTopicGuides from '@/components/BlogTopicGuides'
 import { getBlogCluster } from '@/lib/blog-clusters'
 import { withPageSeo } from '@/lib/page-seo'
@@ -9,10 +14,10 @@ import Footer from '@/components/Footer'
 import BlogEmailCapture from '@/components/BlogEmailCapture'
 import { getAllPublicPostsAsync, DIVISION_LABELS, DIVISION_COLORS, DIVISION_HERO_IMAGES, SAFE_DIVISION } from '@/lib/blog'
 
-export const metadata = withPageSeo({
+const baseMetadata = withPageSeo({
   title: 'Blog | Your Office Space',
   description: 'Newcastle commercial and office FitOut, office furniture, commercial cleaning and office construction guides, plus practical leasing and buying insights.',
-  alternates: { canonical: 'https://www.yourofficespace.au/blog' , types: { 'text/markdown': markdownAddress('https://www.yourofficespace.au/blog') } },
+  alternates: { canonical: 'https://www.yourofficespace.au/blog' , types: { 'text/markdown': 'https://www.yourofficespace.au/blog.md' } },
   twitter: { card: 'summary_large_image', title: 'Blog | Your Office Space', description: 'Commercial property insights for Australian business owners. Lease guides, fitout costs, cleaning standards and more.' },
   openGraph: {
     title: 'Blog | Your Office Space',
@@ -27,22 +32,36 @@ export const metadata = withPageSeo({
 
 export const revalidate = 3600 // re-check Redis every hour
 
-export default async function BlogPage() {
-  const raw = await getAllPublicPostsAsync()
-  const posts = (raw || []).filter(Boolean).map((x) => {
-    const o = x as unknown as Record<string, unknown>
-    return { ...o,
-      slug: String(o.slug || ''),
-      title: String(o.title || 'Untitled'),
-      excerpt: String(o.excerpt || String(o.body || '').slice(0, 160)),
-      body: String(o.body || o.excerpt || ''),
-      date: String(o.date || new Date().toISOString().slice(0, 10)),
-      division: String(o.division || 'general'),
-      tags: Array.isArray(o.tags) ? o.tags : [],
-    }
-  }).filter((x) => x.slug) as typeof raw
-  const featured = posts[0]
-  const rest = posts.slice(1)
+const loadPosts = cache(getAllPublicPostsAsync)
+type Props = { searchParams: Promise<BlogQuery> }
+
+async function listing(query: BlogQuery) {
+  const filter = blogListingFilter(query, BLOG_CLUSTERS)
+  const posts = (await loadPosts()).filter(post => post?.slug)
+  const result = paginateBlog(posts, filter)
+  const label = filter.topic?.shortLabel || (filter.division ? DIVISION_LABELS[SAFE_DIVISION(filter.division)] : undefined)
+  return { filter, label, ...result }
+}
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const state = await listing(await searchParams)
+  const title = `${state.label ? `${state.label} Articles` : 'Blog'}${state.filter.page > 1 ? `, Page ${state.filter.page}` : ''} | Your Office Space`
+  const description = state.label ? `Browse ${state.label.toLowerCase()} articles and practical workplace planning guides from Your Office Space.` : String(baseMetadata.description)
+  const canonical = `https://www.yourofficespace.au${blogListingHref(state.filter)}`
+  return { ...baseMetadata, title, description,
+    alternates: { canonical, ...(!state.label && state.filter.page === 1 ? { types: { 'text/markdown': 'https://www.yourofficespace.au/blog.md' } } : {}) },
+    openGraph: { ...baseMetadata.openGraph, title, description, url: canonical },
+    twitter: { ...baseMetadata.twitter, title, description },
+    robots: state.outOfRange ? { index: false, follow: true } : { index: true, follow: true },
+  }
+}
+
+export default async function BlogPage({ searchParams }: Props) {
+  const state = await listing(await searchParams)
+  if (state.outOfRange) notFound()
+  const { filter, label, items, total, totalPages, start } = state
+  const featured = filter.page === 1 ? items[0] : undefined
+  const rest = featured ? items.slice(1) : items
 
   return (
     <>
@@ -55,21 +74,32 @@ export default async function BlogPage() {
         <div className="max-w-screen-xl mx-auto" style={{ paddingLeft: 'clamp(1.5rem,8vw,6rem)', paddingRight: 'clamp(1.5rem,8vw,6rem)' }}>
           <p style={{ color: '#00B5A5', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '1.25rem' }}>Insights</p>
           <h1 style={{ color: 'white', fontWeight: 900, fontSize: 'clamp(2.5rem,6vw,5rem)', lineHeight: 1.0, letterSpacing: '-0.02em', textTransform: 'uppercase', marginBottom: '1.25rem' }}>
-            The YOS Blog
+            {label ? `${label} articles` : 'The YOS Blog'}
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.5)', fontWeight: 300, fontSize: '1rem', lineHeight: 1.8, maxWidth: '36rem' }}>
-            Practical insights on commercial leasing, fitout, furniture, cleaning, and the property market. No fluff.
+            {label ? `Browse practical ${label.toLowerCase()} guides. Choose an article below, or change categories to explore another workplace question.` : 'Practical insights on commercial leasing, fitout, furniture, cleaning, and the property market. No fluff.'}
           </p>
         </div>
       </section>
 
-      <BlogTopicGuides />
+      <section className={styles.controls} aria-labelledby="blog-filter-heading">
+        <div className={styles.inner}>
+          <h2 id="blog-filter-heading">Browse articles by category</h2>
+          <nav aria-label="Article categories"><ul className={styles.filters}>
+            <li><Link prefetch={false} className={`${styles.filter} ${!filter.division && !filter.topic ? styles.selected : ''}`} href="/blog#articles" aria-current={!filter.division && !filter.topic ? 'page' : undefined}>All articles</Link></li>
+            {BLOG_DIVISIONS.map(division => <li key={division}><Link prefetch={false} className={`${styles.filter} ${filter.division === division ? styles.selected : ''}`} href={`${blogListingHref({ division })}#articles`} aria-current={filter.division === division ? 'page' : undefined}>{DIVISION_LABELS[division]}</Link></li>)}
+          </ul></nav>
+          <p className={styles.summary}>{total ? `Showing ${start + 1}-${start + items.length} of ${total} articles${label ? ` in ${label}` : ''}.` : 'No articles in this category yet. Choose another category above.'}</p>
+        </div>
+      </section>
+      {!label && filter.page === 1 && <BlogTopicGuides compact />}
+      <div id="articles" className={styles.articles} />
 
       {/* ─── FEATURED POST ────────────────────────── */}
       {featured && (
         <section style={{ background: '#0A0A0A', paddingBottom: 'clamp(4rem,8vw,6rem)' }}>
           <div className="max-w-screen-xl mx-auto" style={{ paddingLeft: 'clamp(1.5rem,8vw,6rem)', paddingRight: 'clamp(1.5rem,8vw,6rem)' }}>
-            <Link href={`/blog/${featured.slug}`} style={{ textDecoration: 'none', display: 'block' }} className="group">
+            <Link prefetch={false} data-blog-article={featured.slug} href={`/blog/${featured.slug}`} style={{ textDecoration: 'none', display: 'block' }} className="group">
               {/* Two-col on lg+, stacked on mobile */}
               <div className="flex flex-col lg:flex-row" style={{ borderRadius: '1rem', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)' }}>
                 {/* Image, fixed height on mobile, auto on desktop */}
@@ -117,14 +147,14 @@ export default async function BlogPage() {
       {rest.length > 0 && (
         <section style={{ background: 'white', paddingTop: 'clamp(4rem,8vw,6rem)', paddingBottom: 'clamp(5rem,10vw,9rem)' }}>
           <div className="max-w-screen-xl mx-auto" style={{ paddingLeft: 'clamp(1.5rem,8vw,6rem)', paddingRight: 'clamp(1.5rem,8vw,6rem)' }}>
-            <p style={{ color: '#00796D', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '2.5rem' }}>All articles</p>
+            <h2 style={{ color: '#00796D', fontSize: '1.2rem', fontWeight: 700, marginBottom: '2.5rem' }}>{label ? `More ${label.toLowerCase()} articles` : 'Latest articles'}</h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" style={{ gap: '2rem' }}>
               {rest.map(post => {
                 const readTime = Math.max(2, Math.round(String(post.body || post.excerpt || '').split(' ').length / 200))
                 const imgSrc = post.heroImage || DIVISION_HERO_IMAGES[SAFE_DIVISION(post.division)]
                 return (
-                  <Link key={post.slug} href={`/blog/${post.slug}`}
+                  <Link prefetch={false} data-blog-article={post.slug} key={post.slug} href={`/blog/${post.slug}`}
                     style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', borderRadius: '0.875rem', overflow: 'hidden', border: '1px solid #E5E7EB', background: 'white' }}
                     className="group hover:border-teal transition-colors duration-200">
 
@@ -175,6 +205,12 @@ export default async function BlogPage() {
           </div>
         </section>
       )}
+
+      {totalPages > 1 && <nav className={styles.pager} aria-label="Article pages"><ol className={styles.pagination}>
+        {filter.page > 1 && <li><Link prefetch={false} className={styles.page} href={`${blogListingHref({ ...filter, page: filter.page - 1 })}#articles`} rel="prev">Previous</Link></li>}
+        {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => <li key={page}>{page === filter.page ? <span className={styles.page} aria-current="page" aria-label={`Page ${page}, current page`}>{page}</span> : <Link prefetch={false} className={styles.page} href={`${blogListingHref({ ...filter, page })}#articles`} aria-label={`Page ${page}`}>{page}</Link>}</li>)}
+        {filter.page < totalPages && <li><Link prefetch={false} className={styles.page} href={`${blogListingHref({ ...filter, page: filter.page + 1 })}#articles`} rel="next">Next</Link></li>}
+      </ol></nav>}
 
       {/* ─── EMAIL CAPTURE ────────────────────────── */}
       <section style={{ background: '#F9FAFB', paddingTop: 'clamp(4rem,8vw,7rem)', paddingBottom: 'clamp(4rem,8vw,7rem)' }}>

@@ -15,9 +15,9 @@
     "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
   },
   "/blog": {
-    "date": "2026-11-09",
-    "hash": "7e2134a92e5fd6d82474b8f8a36973d429d0ac9bc99ab349b7a9dff749db0ef9",
-    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+    "date": "2026-12-29",
+    "hash": "c6fbf71f357f77998b84b73798a917a48c744bfe6e25fe0376a7c2ad690f253d",
+    "provenance": "2026-12-29: server-rendered categories and topic filtering, 12-article pagination and compact topic directory."
   },
   "/business-communications-newcastle": {
     "date": "2026-11-25",
