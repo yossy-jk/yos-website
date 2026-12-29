@@ -100,18 +100,14 @@
     },
     {
       "title": "Knight Frank Newcastle: Hamilton Healthcare Hub",
-      "url": "https://www.knightfrankportfolio.com.au/",
-      "note": "Leasing portfolio checked 31 October 2026. Proposed healthcare destination; confirm suite availability, terms and timing with the leasing agent."
-    },
-    {
-      "title": "Knight Frank leasing advertisement: 98 Donald Street, Hamilton",
-      "url": "https://www.realcommercial.com.au/for-lease/property-hamilton-healthcare-hub-98-donald-street-hamilton-nsw-2303-505194220",
-      "note": "The marketing description and listing summary show different upper suite areas. The article flags this discrepancy rather than treating every size as currently available."
+      "url": "https://www.knightfrank.com.au/properties/commercial/to-let/98-donald-street-hamilton-nsw-2303/g91421",
+      "note": "Direct leasing-agent listing checked 29 December 2026. The article retains its dated planning assumptions. The listing summary and description show different upper suite areas; confirm availability, area, terms and timing with the agent."
     },
     {
       "title": "AVIDPM: 364-366 Hunter Street",
       "url": "https://avidpm.com.au/364-366-hunter-st/",
       "note": "Project description checked 31 October 2026. Tenure, pricing and completion timing are not confirmed here."
     }
-  ]
+  ],
+  "updatedDate": "2026-12-29"
 }

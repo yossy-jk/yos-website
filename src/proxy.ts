@@ -1,4 +1,6 @@
 import agentPages from '@/lib/agent-pages.generated.json'
+import { BLOG_CLUSTERS } from '@/lib/blog-clusters'
+import { blogListingFilter, blogListingHref, blogQueryFromUrl } from '@/lib/blog-listing'
 import { prefersMarkdown } from '@/lib/markdown-negotiation'
 /**
  * YOS dashboard route protection.
@@ -47,6 +49,18 @@ export function proxy(req: NextRequest) {
   const pages = agentPages as Record<string, { markdown: string }>
   const page = pages[pathname]
   const alias = pathname === '/index.md' ? '/' : pathname.endsWith('.md') ? pathname.slice(0, -3) : null
+  // A filtered or paginated archive has different content from the generated
+  // first-page Markdown. Keep its canonical in sync and serve its actual HTML.
+  if (['GET', 'HEAD'].includes(req.method) && (pathname === '/blog' || alias === '/blog')) {
+    const archivePath = blogListingHref(blogListingFilter(blogQueryFromUrl(req.nextUrl.searchParams), BLOG_CLUSTERS))
+    if (archivePath !== '/blog') {
+      if (alias !== null) return new NextResponse('Not found', { status: 404, headers: { 'X-Robots-Tag': 'noindex' } })
+      const response = NextResponse.next()
+      response.headers.set('Vary', 'Accept')
+      response.headers.set('Link', `<https://www.yourofficespace.au${archivePath}>; rel="canonical"`)
+      return response
+    }
+  }
   if (['GET', 'HEAD'].includes(req.method) && (page || alias !== null)) {
     const selected = page || (alias !== null ? pages[alias] : undefined)
     if (alias !== null && !selected) return new NextResponse('Not found', { status: 404 })

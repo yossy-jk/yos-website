@@ -6,7 +6,7 @@ const sitemapResponse = await fetch(`${base}/sitemap.xml`)
 if (!sitemapResponse.ok) throw new Error('Sitemap cannot be fetched')
 const xml = await sitemapResponse.text()
 const sitemapUrls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].replaceAll('&amp;', '&'))
-const additional = ['/resources/lease-vs-buy', '/resources/stamp-duty-calculator', '/resources/rental-yield-calculator', '/resources/cap-rate-calculator', '/resources/land-tax-calculator', '/resources/purchase-checklist', '/blog/commercial-property-stamp-duty-australia-guide', '/dashboard/login', '/tenant-rep/brief/seo-audit-invalid-token']
+const additional = ['/blog?page=2', '/blog?division=furniture', '/blog?division=furniture&page=2', '/blog?division=cleaning', '/blog?topic=office-fitout-newcastle', '/resources/lease-vs-buy', '/resources/stamp-duty-calculator', '/resources/rental-yield-calculator', '/resources/cap-rate-calculator', '/resources/land-tax-calculator', '/resources/purchase-checklist', '/blog/commercial-property-stamp-duty-australia-guide', '/dashboard/login', '/tenant-rep/brief/seo-audit-invalid-token']
 const paths = [...new Set([...sitemapUrls.map(url => new URL(url).pathname), ...additional])]
 const executablePath = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync)
 const browser = await puppeteer.launch({headless: true, ...(executablePath ? {executablePath} : {}), args: ['--no-sandbox']})
@@ -29,7 +29,7 @@ try {
           if(node['@type']==='Question' && (!text.includes(normal(node.name)) || !text.includes(normal(node.acceptedAnswer?.text)))) errors.push(`FAQ not represented in visible content: ${node.name}`)
           if(typeof node.image==='string') {try{const url=new URL(node.image);if(!['https:','http:'].includes(url.protocol)||node.image.includes('.auhttps:'))errors.push('Invalid schema image URL')}catch{errors.push('Invalid schema image URL')}}
         }
-        return {path,status:response.status,title:doc.title,description:meta('description'),canonical:doc.querySelector('link[rel="canonical"]')?.href || '',robots:meta('robots'),googleBot:meta('googlebot'),h1Count:doc.querySelectorAll('h1').length,ogTitle:meta('og:title'),ogUrl:meta('og:url'),ogImage:meta('og:image'),twitterTitle:meta('twitter:title'),wordCount:text.split(' ').length,schemaTypes:[...new Set(schemaNodes.map(n=>n['@type']))],errors}
+        return {path,status:response.status,canonicalHeader:(response.headers.get('link') || '').match(/<([^>]+)>; rel="canonical"/)?.[1] || '',title:doc.title,description:meta('description'),canonical:doc.querySelector('link[rel="canonical"]')?.href || '',robots:meta('robots'),googleBot:meta('googlebot'),h1Count:doc.querySelectorAll('h1').length,ogTitle:meta('og:title'),ogUrl:meta('og:url'),ogImage:meta('og:image'),twitterTitle:meta('twitter:title'),wordCount:text.split(' ').length,schemaTypes:[...new Set(schemaNodes.map(n=>n['@type']))],errors}
       })))
     }
     return results
@@ -51,6 +51,7 @@ try {
     if(!row.robots.includes('noindex')) {
       if(new URL(row.canonical || 'https://missing.invalid').href!==new URL(`${site}${row.path}`).href) failures.push(`${row.path}: non-self canonical ${row.canonical}`)
       for(const key of ['title','description','ogTitle','ogUrl','ogImage','twitterTitle']) if(!row[key])failures.push(`${row.path}: missing ${key}`)
+      if(row.canonicalHeader && new URL(row.canonicalHeader).href!==new URL(row.canonical).href) failures.push(`${row.path}: canonical header disagrees with page markup`)
       if(row.h1Count!==1)failures.push(`${row.path}: ${row.h1Count} H1 headings`)
     }
     if(row.robots.includes('noindex') && row.googleBot && !row.googleBot.includes('noindex')) failures.push(`${row.path}: Googlebot overrides noindex`)
