@@ -101,3 +101,12 @@ test('optional furniture qualification reaches the enquiry without entering anal
   assert.equal(f.tracked.length, 1)
   assert.doesNotMatch(JSON.stringify(f.tracked), /Space planning and layout|Synthetic furniture brief/)
 })
+
+
+test('project stage reaches the enquiry but never conversion analytics', async () => {
+  let payload
+  const f = formFixture(async data => { payload = data; return { ok: true } }, { furnitureProjectQualification: true, projectStage: 'Refurbishing existing space' })
+  await f.submit()
+  assert.match(payload.message, /Furniture project stage: Refurbishing existing space/)
+  assert.doesNotMatch(JSON.stringify(f.tracked), /Refurbishing existing space/)
+})
