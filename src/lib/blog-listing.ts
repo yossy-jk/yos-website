@@ -4,6 +4,15 @@ export type BlogQuery = Record<string, string | string[] | undefined>
 interface ListingPost { slug: string; division: string }
 interface Topic { id: string; shortLabel: string; slugs: readonly string[] }
 
+export function blogQueryFromUrl(params: URLSearchParams): BlogQuery {
+  const query: BlogQuery = {}
+  for (const key of ['division', 'topic', 'page']) {
+    const values = params.getAll(key)
+    if (values.length) query[key] = values.length === 1 ? values[0] : values
+  }
+  return query
+}
+
 export function blogListingFilter(query: BlogQuery, topics: readonly Topic[]) {
   const division = typeof query.division === 'string' && (BLOG_DIVISIONS as readonly string[]).includes(query.division) ? query.division : undefined
   const topic = typeof query.topic === 'string' ? topics.find(item => item.id === query.topic) : undefined

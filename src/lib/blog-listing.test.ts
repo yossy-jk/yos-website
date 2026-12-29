@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { blogListingFilter, blogListingHref, paginateBlog } from './blog-listing.ts'
+import { blogListingFilter, blogListingHref, blogQueryFromUrl, paginateBlog } from './blog-listing.ts'
 const topics = [{ id: 'office-fitout-newcastle', shortLabel: 'Office FitOut', slugs: ['post-0', 'post-2'] }]
 const posts = Array.from({ length: 37 }, (_, i) => ({ slug: `post-${i}`, division: i % 2 ? 'cleaning' : 'furniture' }))
 test('pagination exposes every post exactly once, with no more than 12 cards per page', () => {
@@ -26,4 +26,10 @@ test('unknown filters and malformed page numbers fall back safely; valid overflo
   assert.equal(blogListingHref(blogListingFilter({ division: 'unknown', topic: '<script>', page: ['2', '3'] }, topics)), '/blog')
   assert.equal(paginateBlog(posts, blogListingFilter({ page: '5' }, topics)).outOfRange, true)
   assert.equal(blogListingHref({ division: 'furniture', page: 1 }), '/blog?division=furniture')
+})
+
+test('middleware and page agree on repeated and unrecognised query parameters', () => {
+  const query = blogQueryFromUrl(new URLSearchParams('division=furniture&division=cleaning&page=2&utm_source=test'))
+  assert.deepEqual(query, { division: ['furniture', 'cleaning'], page: '2' })
+  assert.equal(blogListingHref(blogListingFilter(query, topics)), '/blog?page=2')
 })
