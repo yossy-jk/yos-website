@@ -6,8 +6,8 @@ export const FURNITURE_SELECTION = [
     "alt": "Evo Chair",
     "width": 1920,
     "height": 1920,
-    "category": "Task seating",
-    "description": "Add a task chair to your shortlist, then compare the selected upholstery and configuration."
+    "category": "Office seating",
+    "description": "Compare the chair's dimensions, upholstery and intended use with your workplace brief."
   },
   {
     "name": "Oakley Electric Height Adjustable Back to Back Workstation",
