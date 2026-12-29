@@ -331,7 +331,7 @@
     "markdown": "/resources.md",
     "title": "Resources & Insights | Your Office Space",
     "summary": "Free tools for commercial property decisions, practical articles, workplace planning guides and approved client case studies. Some tools request contact details to unlock results or a report.",
-    "contentSha256": "17e5364922d5650506d5f3f8bd10fcd2c33fe33058ce721d4727f46099dae427",
+    "contentSha256": "51c346fc19178442e6fd22c99ba44a36e518110f683876e910c59cc49f2f830a",
     "description": "Commercial property tools, practical guides and approved client case studies to help Australian businesses plan their next workplace decision.",
     "date": "2026-12-27"
   },
@@ -435,7 +435,7 @@
     "markdown": "/blog.md",
     "title": "Blog | Your Office Space",
     "summary": "Practical insights on commercial leasing, fitout, furniture, cleaning, and the property market. No fluff.",
-    "contentSha256": "f12d5b4617cd99d53ed115ce9f371ac4c814c752b0f1e5d6a6a3054e93a962f7",
+    "contentSha256": "4fe91df7b9c3d884b6196b6e8c88526945387d73aa43d431ebd2e4c077029114",
     "description": "Newcastle workplace guides on leasing, fitout, furniture, cleaning and commercial property from Your Office Space.",
     "date": "2026-12-29"
   },
@@ -499,8 +499,16 @@
     "markdown": "/blog/office-2027-furniture-fitout-newcastle-sydney.md",
     "title": "2027 Office Furniture & Fitout | Newcastle & Sydney",
     "summary": "Joe Kelley examines how voice tools, quiet work and collaboration could change the office in 2027, with practical furniture and fitout questions for Newcastle and Sydney businesses.",
-    "contentSha256": "6328e19cd433d15c85fd4cdfc2eacec97c1b6aee1f99557755ccc9fb99a1d56e",
+    "contentSha256": "63e149788aa1571766c880284947bfd5a68cfc68b600b917067fe71252c50bc7",
     "description": "Planning your 2027 office in Newcastle or Sydney? Review desks, quiet spaces, acoustic furniture and fitout needs before committing to a layout.",
+    "date": "2026-12-29T00:00:00.000Z"
+  },
+  "/blog/office-fitouts-maitland-2027-planning-guide": {
+    "markdown": "/blog/office-fitouts-maitland-2027-planning-guide.md",
+    "title": "Office Fitouts Maitland: 2027 Planning Guide | YOS",
+    "summary": "Plan a 2027 Maitland office move or refurbishment with a clear premises brief, complete budget, coordinated furniture and an agreed client-side management scope.",
+    "contentSha256": "998fc1fc0c092987789467addbdda5fab786056d2a06044159b9c77ea42cd8b7",
+    "description": "Planning a Maitland office fitout in 2027? Compare premises, budget, furniture and project responsibilities with a practical checklist from YOS.",
     "date": "2026-12-29T00:00:00.000Z"
   },
   "/blog/office-lease-newcastle-2027-fewer-deals-better-leases": {
@@ -721,11 +729,11 @@
   },
   "/blog/central-coast-office-fitout-furniture-planning": {
     "markdown": "/blog/central-coast-office-fitout-furniture-planning.md",
-    "title": "Central Coast Office Fitout & Furniture Planning Guide | YOS",
-    "summary": "Connect your Central Coast premises, fitout budget, furniture order and delivery plan with an editable workplace brief.",
-    "contentSha256": "6830501a0c536b4a67e7cfcc4300c3e4450f3c56b4ec09fad37ee45485228390",
-    "description": "Plan a Central Coast office move or refresh. Compare fitout scope, desks, chairs, installed quotes and site access with a free editable workplace brief.",
-    "date": "2026-11-17T00:00:00.000Z"
+    "title": "Office Fitouts Central Coast: 2027 Guide | YOS",
+    "summary": "Plan a 2027 Central Coast office fitout with a clear decision calendar, whole-project budget, furniture scope and practical workplace brief.",
+    "contentSha256": "c3e46c343f1c6b92d74689fa114a5843a41b969f534ba80cd130aff66824a4b5",
+    "description": "Planning a Central Coast office fitout in 2027? Connect premises, budget, furniture and delivery decisions with YOS and a practical planning checklist.",
+    "date": "2026-12-29T00:00:00.000Z"
   },
   "/blog/best-office-furniture-companies-newcastle": {
     "markdown": "/blog/best-office-furniture-companies-newcastle.md",
