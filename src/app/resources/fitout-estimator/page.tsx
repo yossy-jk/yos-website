@@ -196,10 +196,10 @@ export default function FitoutEstimatorPage() {
             <div className="max-w-2xl">
               <h2 id="fitout-cost-answer" className="text-white font-bold text-2xl mb-4">How much does an office fit out cost?</h2>
               <p className="text-white/60 font-light leading-relaxed" style={{ fontSize: '1.05rem', lineHeight: 1.85, marginBottom: '1.5rem' }}>
-                There is no single price for an office fitout without a defined scope. Start with floor area, warm or cold shell condition, the intended specification, workstation quantities and selected rooms or extras. This estimator combines its stored planning allowances with your selections and contingency to show an indicative range excluding GST. It does not use live trade quotes or establish your final project cost.
+                An office fitout’s cost depends on the size and condition of the premises, the work required, furniture and the finishes you choose. Use the estimator below to build an indicative budget from your project details. Its allowances are a starting point, not live contractor quotes or a final project price, and results exclude GST.
               </p>
               <p className="text-white/60 font-light leading-relaxed mb-8">
-                To estimate your own office, choose furniture only or a turnkey planning scope below. Check the breakdown for gaps or double counting, then confirm the actual building condition, services, approvals, professional fees and exclusions with the project team. Read the <Link href="/blog/commercial-fitout-cost-newcastle-2026" className="text-teal underline">Newcastle fitout cost guide</Link> for benchmark context and scope comparisons. Results are available without an email address.
+                Before committing, confirm what the budget includes, particularly building services, approvals, professional fees, delivery and installation. For local cost drivers and scope comparisons, read our <Link href="/blog/commercial-fitout-cost-newcastle-2026" className="text-teal underline">Newcastle fitout cost guide</Link>.
               </p>
               <aside aria-label="Understand your fitout budget" className="border border-white/20 rounded-lg p-5 mb-8 text-white/80 leading-relaxed">
                 <p>Use $/m² as a guide. Furniture, mechanical services and other scope differences can substantially change the rate. This tool cannot assess building services or replace a coordinated design and project-specific budget.</p>
