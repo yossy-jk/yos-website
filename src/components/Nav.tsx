@@ -139,8 +139,7 @@ export default function Nav() {
         scrolled ? 'bg-near-black border-b border-white/10' : 'bg-near-black/95 backdrop-blur-md'
       }`}>
         <div
-          className="yos-nav-header max-w-screen-xl mx-auto flex justify-between items-center h-16 md:h-20"
-          style={{ paddingLeft: 'clamp(1.25rem,5vw,4rem)', paddingRight: 'clamp(1.25rem,5vw,4rem)' }}
+          className="yos-nav-header max-w-screen-xl mx-auto flex justify-between items-center h-16 md:h-20 yos-nav-header-inset"
         >
           <Link href="/" onClick={closeMobile} aria-label="Your Office Space home"
             className="yos-nav-logo relative z-50 flex shrink-0 items-center no-underline">
@@ -154,8 +153,7 @@ export default function Nav() {
               <button
                 ref={servicesButtonRef}
                 onClick={() => { setServicesOpen(v => !v); setResourcesOpen(false); setAboutOpen(false) }}
-                className="text-white/60 font-medium hover:text-white transition-colors flex items-center gap-1.5 bg-transparent border-none cursor-pointer p-0"
-                style={{ fontSize: '0.72rem', letterSpacing: '0.12em', textTransform: 'uppercase' }}
+                className="text-white/60 font-medium hover:text-white transition-colors flex items-center gap-1.5 bg-transparent border-none cursor-pointer p-0 yos-nav-trigger-type"
                 aria-expanded={servicesOpen}
                 aria-controls="desktop-services-menu"
                 aria-haspopup="true"
@@ -170,9 +168,9 @@ export default function Nav() {
               <div id="desktop-services-menu" hidden={!servicesOpen} aria-hidden={!servicesOpen}
                 className="fixed left-0 right-0 bg-near-black border-b border-white/10 shadow-2xl z-50"
                 style={{ top: `${NAV_H}px` }}>
-                  <div className="max-w-screen-xl mx-auto"
-                    style={{ padding: `0 clamp(1.5rem,5vw,4rem)` }}>
-                    <div className="flex" style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+                  <div className="max-w-screen-xl mx-auto yos-nav-panel-inset"
+                    >
+                    <div className="flex yos-nav-panel-line">
                       {SERVICE_LINKS.map((link, i) => (
                         <Link key={link.href} href={link.href} onClick={closeAll}
                           className="no-underline group flex flex-col bg-near-black hover:bg-white/[0.04] transition-colors"
@@ -181,14 +179,14 @@ export default function Nav() {
                             borderRight: i < SERVICE_LINKS.length - 1 ? '1px solid rgba(255,255,255,0.07)' : 'none',
                             minWidth: 0,
                           }}>
-                          <span className="text-white font-bold block group-hover:text-teal transition-colors"
-                            style={{ fontSize: '0.72rem', letterSpacing: '0.02em', marginBottom: '0.625rem' }}>
+                          <span className="text-white font-bold block group-hover:text-teal transition-colors yos-nav-service-title"
+                            >
                             {link.label}
                           </span>
-                          <span className="text-white/55 font-light block" style={{ fontSize: '0.72rem', lineHeight: 1.5 }}>
+                          <span className="text-white/55 font-light block yos-nav-service-description">
                             {link.tagline}
                           </span>
-                          <span className="text-teal/0 group-hover:text-teal/70 transition-colors block mt-auto pt-3" style={{ fontSize: '0.65rem', fontWeight: 600 }}>→</span>
+                          <span className="text-teal/0 group-hover:text-teal/70 transition-colors block mt-auto pt-3 yos-nav-service-arrow">→</span>
                         </Link>
                       ))}
                     </div>
@@ -205,8 +203,7 @@ export default function Nav() {
               <button
                 ref={resourcesButtonRef}
                 onClick={() => { setResourcesOpen(v => !v); setServicesOpen(false); setAboutOpen(false) }}
-                className="text-white/60 font-medium hover:text-white transition-colors flex items-center gap-1.5 bg-transparent border-none cursor-pointer p-0"
-                style={{ fontSize: '0.72rem', letterSpacing: '0.12em', textTransform: 'uppercase' }}
+                className="text-white/60 font-medium hover:text-white transition-colors flex items-center gap-1.5 bg-transparent border-none cursor-pointer p-0 yos-nav-trigger-type"
                 aria-expanded={resourcesOpen}
                 aria-controls="desktop-resources-menu"
                 aria-haspopup="true"
@@ -221,69 +218,69 @@ export default function Nav() {
               <div id="desktop-resources-menu" hidden={!resourcesOpen} aria-hidden={!resourcesOpen}
                 className="fixed left-0 right-0 bg-near-black border-b border-white/10 shadow-2xl z-50"
                 style={{ top: `${NAV_H}px` }}>
-                  <div className="max-w-screen-xl mx-auto"
-                    style={{ padding: `0 clamp(1.5rem,5vw,4rem)` }}>
-                    <div className="flex" style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+                  <div className="max-w-screen-xl mx-auto yos-nav-panel-inset"
+                    >
+                    <div className="flex yos-nav-panel-line">
 
                       {/* Col 1. Leasing Tools */}
-                      <div style={{ flex: '1 1 0', borderRight: '1px solid rgba(255,255,255,0.07)', padding: '1.75rem 1.75rem 1.75rem 0' }}>
-                        <p className="text-teal font-bold uppercase" style={{ fontSize: '0.58rem', letterSpacing: '0.25em', marginBottom: '1rem' }}>Leasing Tools</p>
-                        <div className="flex flex-col" style={{ gap: '0.1rem' }}>
+                      <div className="yos-nav-tools-column">
+                        <p className="text-teal font-bold uppercase yos-nav-group-title">Leasing Tools</p>
+                        <div className="flex flex-col yos-nav-link-list">
                           {TOOLS_LEASING.map(tool => (
                             <Link key={tool.href} href={tool.href} onClick={closeAll}
-                              className="no-underline group flex flex-col hover:bg-white/[0.04] transition-colors"
-                              style={{ padding: '0.6rem 0.875rem', borderRadius: '0.5rem' }}>
-                              <span className="text-white font-semibold block group-hover:text-teal transition-colors"
-                                style={{ fontSize: '0.75rem', marginBottom: '0.15rem' }}>
+                              className="no-underline group flex flex-col hover:bg-white/[0.04] transition-colors yos-nav-item-inset"
+                              >
+                              <span className="text-white font-semibold block group-hover:text-teal transition-colors yos-nav-tool-title"
+                                >
                                 {tool.label}
                               </span>
-                              <span className="text-white/55 font-light block" style={{ fontSize: '0.65rem', lineHeight: 1.4 }}>
+                              <span className="text-white/55 font-light block yos-nav-tool-description">
                                 {tool.tagline}
                               </span>
                             </Link>
                           ))}
                         </div>
-                        <div style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
+                        <div className="yos-nav-group-footer">
                           <Link href="/resources" onClick={closeAll}
-                            className="no-underline text-teal hover:text-teal font-semibold transition-colors"
-                            style={{ fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                            className="no-underline text-teal hover:text-teal font-semibold transition-colors yos-nav-directory-link"
+                            >
                             All tools →
                           </Link>
-                          <Link href="/videos" onClick={closeAll} className="block text-teal font-semibold no-underline" style={{ marginTop: '1rem', fontSize: '0.75rem' }}>Watch video guides →</Link>
+                          <Link href="/videos" onClick={closeAll} className="block text-teal font-semibold no-underline yos-nav-videos-link">Watch video guides →</Link>
                         </div>
                       </div>
 
                       {/* Col 2. Case studies */}
-                      <div style={{ flex: '1 1 0', borderRight: '1px solid rgba(255,255,255,0.07)', padding: '1.75rem' }}>
-                        <p className="text-teal font-bold uppercase" style={{ fontSize: '0.58rem', letterSpacing: '0.25em', marginBottom: '1rem' }}>Case Studies</p>
+                      <div className="yos-nav-cases-column">
+                        <p className="text-teal font-bold uppercase yos-nav-group-title">Case Studies</p>
                         <Link href="/case-studies" onClick={closeAll}
-                          className="no-underline group flex flex-col hover:bg-white/[0.04] transition-colors"
-                          style={{ padding: '0.6rem 0.875rem', borderRadius: '0.5rem' }}>
-                          <span className="text-white font-semibold group-hover:text-teal" style={{ fontSize: '0.75rem', marginBottom: '0.35rem' }}>Client case studies →</span>
-                          <span className="text-white/55" style={{ fontSize: '0.7rem', lineHeight: 1.6 }}>Explore client challenges, YOS’s role and documented project outcomes.</span>
+                          className="no-underline group flex flex-col hover:bg-white/[0.04] transition-colors yos-nav-item-inset"
+                          >
+                          <span className="text-white font-semibold group-hover:text-teal yos-nav-case-title">Client case studies →</span>
+                          <span className="text-white/55 yos-nav-case-description">Explore client challenges, YOS’s role and documented project outcomes.</span>
                         </Link>
                       </div>
 
                       {/* Col 3. Blog */}
-                      <div style={{ flex: '1 1 0', padding: '1.75rem 0 1.75rem 1.75rem' }}>
-                        <p className="text-teal font-bold uppercase" style={{ fontSize: '0.58rem', letterSpacing: '0.25em', marginBottom: '1rem' }}>Latest Articles</p>
-                        <div className="flex flex-col" style={{ gap: '0.1rem' }}>
+                      <div className="yos-nav-articles-column">
+                        <p className="text-teal font-bold uppercase yos-nav-group-title">Latest Articles</p>
+                        <div className="flex flex-col yos-nav-link-list">
                           {BLOG_HIGHLIGHTS.map(post => (
                             <Link key={post.href} href={post.href} onClick={closeAll}
-                              className="no-underline group flex items-start gap-2.5 hover:bg-white/[0.04] transition-colors"
-                              style={{ padding: '0.6rem 0.875rem', borderRadius: '0.5rem' }}>
-                              <span className="text-white/20 group-hover:text-teal/50 transition-colors flex-shrink-0 mt-0.5" style={{ fontSize: '0.65rem' }}>→</span>
-                              <span className="text-white/65 font-light group-hover:text-white transition-colors"
-                                style={{ fontSize: '0.75rem', lineHeight: 1.5 }}>
+                              className="no-underline group flex items-start gap-2.5 hover:bg-white/[0.04] transition-colors yos-nav-item-inset"
+                              >
+                              <span className="text-white/20 group-hover:text-teal/50 transition-colors flex-shrink-0 mt-0.5 yos-nav-article-arrow">→</span>
+                              <span className="text-white/65 font-light group-hover:text-white transition-colors yos-nav-article-title"
+                                >
                                 {post.label}
                               </span>
                             </Link>
                           ))}
                         </div>
-                        <div style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
+                        <div className="yos-nav-group-footer">
                           <Link href="/blog" onClick={closeAll}
-                            className="no-underline text-teal hover:text-teal font-semibold transition-colors"
-                            style={{ fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                            className="no-underline text-teal hover:text-teal font-semibold transition-colors yos-nav-directory-link"
+                            >
                             View all articles →
                           </Link>
                         </div>
@@ -297,12 +294,12 @@ export default function Nav() {
             <div className="relative" ref={aboutRef} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setAboutOpen(false) }}>
               <button ref={aboutButtonRef} type="button" aria-expanded={aboutOpen} aria-controls="desktop-about-menu"
                 onClick={() => { setAboutOpen(value => !value); setServicesOpen(false); setResourcesOpen(false) }}
-                className="text-white/60 font-medium hover:text-white transition-colors flex items-center gap-1.5 bg-transparent border-none cursor-pointer"
-                style={{ fontSize: '0.72rem', letterSpacing: '0.12em', textTransform: 'uppercase', minHeight: 44 }}>
+                className="text-white/60 font-medium hover:text-white transition-colors flex items-center gap-1.5 bg-transparent border-none cursor-pointer yos-nav-about-trigger"
+                >
                 About us <span aria-hidden="true">⌄</span>
               </button>
-              <div id="desktop-about-menu" hidden={!aboutOpen} className="absolute right-0 bg-near-black border border-white/20 rounded-lg shadow-2xl"
-                style={{ width: '18rem', padding: '0.5rem', top: '100%' }}>
+              <div id="desktop-about-menu" hidden={!aboutOpen} className="absolute right-0 bg-near-black border border-white/20 rounded-lg shadow-2xl yos-nav-about-panel"
+                >
                 <Link href="/about" onClick={closeAll} className="block p-4 text-white no-underline hover:bg-white/10 rounded">About YOS</Link>
                 <Link href="/about/work-with-yos" onClick={closeAll} className="block p-4 text-white no-underline hover:bg-white/10 rounded">Work or Partner with YOS</Link>
               </div>
@@ -311,8 +308,8 @@ export default function Nav() {
             {/* Plain links */}
             {NAV_LINKS_SIMPLE.map(link => (
               <Link key={link.href} href={link.href}
-                className="text-white/60 font-medium hover:text-white transition-colors no-underline"
-                style={{ fontSize: '0.72rem', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+                className="text-white/60 font-medium hover:text-white transition-colors no-underline yos-nav-trigger-type"
+                >
                 {link.label}
               </Link>
             ))}
@@ -320,8 +317,8 @@ export default function Nav() {
             <Search />
 
             <a href={`tel:${CONTACT.phone.replace(/\D/g, '')}`}
-              className="hidden 2xl:inline-flex text-white/75 font-semibold hover:text-teal transition-colors no-underline whitespace-nowrap"
-              style={{ fontSize: '0.75rem' }} aria-label={`Call Your Office Space on ${CONTACT.phone}`}>
+              className="hidden 2xl:inline-flex text-white/75 font-semibold hover:text-teal transition-colors no-underline whitespace-nowrap yos-nav-phone-type"
+               aria-label={`Call Your Office Space on ${CONTACT.phone}`}>
               {CONTACT.phone}
             </a>
 
@@ -333,8 +330,8 @@ export default function Nav() {
               </svg>
             </a>
 
-            <Link href="/contact#contact-enquiry" className="rounded-lg bg-teal text-near-black font-bold hover:bg-white transition-colors no-underline"
-              style={{ fontSize: '0.8rem', letterSpacing: '0.02em', padding: '0.9rem 1.6rem' }}>Enquire</Link>
+            <Link href="/contact#contact-enquiry" className="rounded-lg bg-teal text-near-black font-bold hover:bg-white transition-colors no-underline yos-nav-enquire-inset"
+              >Enquire</Link>
             <a href={FURNITURE_STORE_URL} className="yos-furniture-store">Furniture Store</a>
           </div>
 
@@ -360,8 +357,7 @@ export default function Nav() {
       {(servicesOpen || resourcesOpen || aboutOpen) && (
         <div className="fixed inset-0 z-40 hidden xl:block"
           style={{ background: 'rgba(0,0,0,0.5)', top: `${NAV_H}px` }}
-          onClick={closeAll}
-        />
+          onClick={closeAll} />
       )}
 
       {/* Mobile navigation: show one group at a time, with enquiry always within reach. */}
