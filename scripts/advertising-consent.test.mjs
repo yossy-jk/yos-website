@@ -21,7 +21,7 @@ test('providers are independent and Global Privacy Control overrides both',()=>{
  assert.deepEqual(plain(rules.ADVERTISING_INTEGRATIONS_ACTIVE),{google:false,meta:false})
 })
 function fixture(gpc=false,storageFails=false) {
- let stored='',cookies='_gcl_au=synthetic; _fbp=synthetic; _ga=keep'
+ let stored='',cookies='_gcl_au=synthetic; _gac_UA=synthetic; _fbp=synthetic; _ga=keep'
  const events=[],gtag=[],fbq=[],cleared=[],listeners={}
  const storage={getItem:()=>{if(storageFails)throw Error('blocked');return stored},setItem:(key,value)=>{if(storageFails)throw Error('blocked');stored=value}}
  const document={get cookie(){return cookies},set cookie(value){cleared.push(value)}}
@@ -40,6 +40,7 @@ test('withdrawal denies Google and revokes Meta and clears only advertising cook
  assert.deepEqual(plain(f.gtag),[['consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}]])
  assert.deepEqual(plain(f.fbq),[['consent','revoke']])
  assert.ok(f.cleared.some(value=>value.startsWith('_gcl_au=')))
+ assert.ok(f.cleared.some(value=>value.startsWith('_gac_UA=')))
  assert.ok(f.cleared.some(value=>value.startsWith('_fbp=')))
  assert.ok(f.cleared.every(value=>!value.startsWith('_ga=')))
 })

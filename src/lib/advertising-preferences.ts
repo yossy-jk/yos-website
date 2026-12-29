@@ -22,7 +22,7 @@ export function subscribeAdvertisingConsent(onChange: () => void) {
   }
 }
 function clearAdvertisingCookies(provider: AdvertisingProvider) {
-  const names = document.cookie.split(';').map(cookie => cookie.split('=')[0]?.trim()).filter((name): name is string => Boolean(name)).filter(name => provider === 'google' ? /^_gc[la]_/.test(name) : name === '_fbp' || name === '_fbc')
+  const names = document.cookie.split(';').map(cookie => cookie.split('=')[0]?.trim()).filter((name): name is string => Boolean(name)).filter(name => provider === 'google' ? /^(?:_gcl_|_gac_)/.test(name) : name === '_fbp' || name === '_fbc')
   for (const name of names) {
     document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`
     document.cookie = `${name}=; Max-Age=0; path=/; domain=.yourofficespace.au; SameSite=Lax`
