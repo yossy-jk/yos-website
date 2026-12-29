@@ -1096,3 +1096,35 @@ main [id] { scroll-margin-top: 6rem; }
 
 .home-relationship-name { display:flex; align-items:center; justify-content:center; min-height:7rem; height:100%; padding:1rem; text-align:center; font-size:1rem; font-weight:600; line-height:1.4; color:#1a1a1a; overflow-wrap:anywhere; }
 @media (max-width: 640px) { .home-relationship-name { min-height:5.5rem; padding:.65rem; font-size:.8rem; } }
+
+/* Shared navigation and footer presentation, kept outside repeated HTML. */
+.yos-navigation .yos-nav-header-inset { padding-left: clamp(1.25rem,5vw,4rem); padding-right: clamp(1.25rem,5vw,4rem); }
+.yos-navigation .yos-nav-trigger-type { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.yos-navigation .yos-nav-panel-inset { padding: 0 clamp(1.5rem,5vw,4rem); }
+.yos-navigation .yos-nav-panel-line { border-bottom: 1px solid rgba(255,255,255,0.07); }
+.yos-navigation .yos-nav-service-title { font-size: 0.72rem; letter-spacing: 0.02em; margin-bottom: 0.625rem; }
+.yos-navigation .yos-nav-service-description { font-size: 0.72rem; line-height: 1.5; }
+.yos-navigation .yos-nav-service-arrow { font-size: 0.65rem; font-weight: 600; }
+.yos-navigation .yos-nav-tools-column { flex: 1 1 0; border-right: 1px solid rgba(255,255,255,0.07); padding: 1.75rem 1.75rem 1.75rem 0; }
+.yos-navigation .yos-nav-group-title { font-size: 0.58rem; letter-spacing: 0.25em; margin-bottom: 1rem; }
+.yos-navigation .yos-nav-link-list { gap: 0.1rem; }
+.yos-navigation .yos-nav-item-inset { padding: 0.6rem 0.875rem; border-radius: 0.5rem; }
+.yos-navigation .yos-nav-tool-title { font-size: 0.75rem; margin-bottom: 0.15rem; }
+.yos-navigation .yos-nav-tool-description { font-size: 0.65rem; line-height: 1.4; }
+.yos-navigation .yos-nav-group-footer { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.07); }
+.yos-navigation .yos-nav-directory-link { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.yos-navigation .yos-nav-videos-link { margin-top: 1rem; font-size: 0.75rem; }
+.yos-navigation .yos-nav-cases-column { flex: 1 1 0; border-right: 1px solid rgba(255,255,255,0.07); padding: 1.75rem; }
+.yos-navigation .yos-nav-case-title { font-size: 0.75rem; margin-bottom: 0.35rem; }
+.yos-navigation .yos-nav-case-description { font-size: 0.7rem; line-height: 1.6; }
+.yos-navigation .yos-nav-articles-column { flex: 1 1 0; padding: 1.75rem 0 1.75rem 1.75rem; }
+.yos-navigation .yos-nav-article-arrow { font-size: 0.65rem; }
+.yos-navigation .yos-nav-article-title { font-size: 0.75rem; line-height: 1.5; }
+.yos-navigation .yos-nav-about-trigger { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; min-height: 44px; }
+.yos-navigation .yos-nav-about-panel { width: 18rem; padding: 0.5rem; top: 100%; }
+.yos-navigation .yos-nav-phone-type { font-size: 0.75rem; }
+.yos-navigation .yos-nav-enquire-inset { font-size: 0.8rem; letter-spacing: 0.02em; padding: 0.9rem 1.6rem; }
+footer.yos-footer-space { padding-top: clamp(4rem,8vw,7rem); padding-bottom: clamp(3rem,6vw,5rem); }
+footer .yos-footer-inset { padding-left: clamp(1.25rem,3vw,2rem); padding-right: clamp(1.25rem,3vw,2rem); }
+.yos-footer-space .public-email-link { font-size: 0.875rem; }
+footer .yos-footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 2rem; }

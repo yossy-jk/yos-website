@@ -9,10 +9,9 @@ import { CONTACT, SERVICE_LINKS } from '@/lib/constants'
 
 export default function Footer() {
   return (
-    <footer className="bg-near-black" style={{ paddingTop: 'clamp(4rem,8vw,7rem)', paddingBottom: 'clamp(3rem,6vw,5rem)' }}>
+    <footer className="bg-near-black yos-footer-space">
       <div
-        className="max-w-[1440px] mx-auto"
-        style={{ paddingLeft: 'clamp(1.25rem,3vw,2rem)', paddingRight: 'clamp(1.25rem,3vw,2rem)' }}
+        className="max-w-[1440px] mx-auto yos-footer-inset"
       >
         {/* Top grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.45fr_1fr_0.85fr_1fr] gap-10 sm:gap-x-12 lg:gap-x-16 mb-14 md:mb-16">
@@ -72,8 +71,7 @@ export default function Footer() {
           <div>
             <p className="text-white/60 font-bold uppercase tracking-[0.25em] mb-5 text-[0.65rem]">Get in touch</p>
             <div className="flex flex-col gap-3">
-              <PublicEmailLink email={CONTACT.email} className="text-white/80 font-light no-underline hover:text-white transition-colors py-1"
-                style={{ fontSize: '0.875rem' }} />
+              <PublicEmailLink email={CONTACT.email} className="text-white/80 font-light no-underline hover:text-white transition-colors py-1" />
               <a href={`tel:${CONTACT.phone.replace(/\D/g, '')}`}
                 className="text-white/80 font-light no-underline hover:text-white transition-colors py-1 text-[0.875rem]">
                 {CONTACT.phone}
@@ -86,8 +84,8 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4"
-          style={{ borderTop: '1px solid rgba(255,255,255,0.07)', paddingTop: '2rem' }}>
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 yos-footer-bottom"
+          >
           <div className="flex flex-col gap-1">
             <p className="text-white/55 font-light text-[0.78rem]">
               © {new Date().getFullYear()} Your Office Space Pty Ltd. ABN {BUSINESS_FACTS.abn}. All rights reserved.

@@ -12,6 +12,7 @@ const sitemap = await readFile(new URL('../src/app/sitemap.ts', import.meta.url)
 const schema = await readFile(new URL('../src/lib/site-schema.ts', import.meta.url), 'utf8')
 const home = await readFile(new URL('../src/app/page.tsx', import.meta.url), 'utf8')
 const nav = await readFile(new URL('../src/components/Nav.tsx', import.meta.url), 'utf8')
+const sharedStyles = await readFile(new URL('../src/app/globals.css', import.meta.url), 'utf8')
 const footer = await readFile(new URL('../src/components/Footer.tsx', import.meta.url), 'utf8')
 
 test('root layout wires deterministic route scrolling', () => {
@@ -55,8 +56,8 @@ test('desktop navigation does not replace the mobile menu before wide screens', 
 test('brand logos preserve their real aspect ratio and footer padding remains bounded', () => {
   assert.match(nav, /width=\{3148\}[\s\S]*height=\{482\}/)
   assert.match(footer, /width=\{3148\}[\s\S]*height=\{482\}/)
-  assert.match(footer, /paddingLeft: 'clamp\(1\.25rem,3vw,2rem\)'/)
-  assert.match(footer, /paddingRight: 'clamp\(1\.25rem,3vw,2rem\)'/)
+  assert.match(footer, /className="[^"]*yos-footer-inset[^"]*"/)
+  assert.match(sharedStyles, /footer \.yos-footer-inset\s*\{[^}]*padding-left: clamp\(1\.25rem,3vw,2rem\);[^}]*padding-right: clamp\(1\.25rem,3vw,2rem\);/)
 })
 
 test('default social and schema assets exist', async () => {
