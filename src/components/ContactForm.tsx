@@ -62,13 +62,14 @@ function resolveService(requested?: string): Service | '' {
 /**
  * Contact form with confirmed direct YOS inbox delivery.
  */
-export default function ContactForm({ initialService, entryPage, fixedService = false, serviceLabel, formName = 'contact_enquiry', furnitureProjectQualification = false, submitLabel = 'Send Message →', messagePlaceholder = "Tell us what you're working on..." }: {
+export default function ContactForm({ initialService, entryPage, fixedService = false, serviceLabel, formName = 'contact_enquiry', furnitureProjectQualification = false, projectStage, submitLabel = 'Send Message →', messagePlaceholder = "Tell us what you're working on..." }: {
   initialService?: string
   entryPage?: string
   fixedService?: boolean
   serviceLabel?: string
   formName?: 'contact_enquiry' | 'furniture_conversation'
   furnitureProjectQualification?: boolean
+  projectStage?: string
   submitLabel?: string
   messagePlaceholder?: string
 }) {
@@ -120,7 +121,7 @@ export default function ContactForm({ initialService, entryPage, fixedService = 
 
     const result = await sendEnquiry({
       name: fields.name, company: fields.company, email: fields.email,
-      phone: fields.phone, message: furnitureProjectQualification && projectNeed ? `Furniture project help: ${projectNeed}\n\n${fields.message}` : fields.message, entryPage,
+      phone: fields.phone, message: [furnitureProjectQualification && projectStage ? `Furniture project stage: ${projectStage}` : '', furnitureProjectQualification && projectNeed ? `Furniture project help: ${projectNeed}` : '', fields.message].filter(Boolean).join('\n\n'), entryPage,
       source: `Contact Form - ${fields.service}`, _honey: honey,
     })
     setSubmitting(false)
