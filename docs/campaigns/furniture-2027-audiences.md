@@ -29,7 +29,7 @@ Validate one event per eligible visit, consent changes, enquiry exclusion and ab
 
 ## Consent controls preparation, 30 December 2026
 
-The separate consent preview adds versioned local browser preferences, independent provider choices, 180-day expiry, missing/invalid record denial, Global Privacy Control override, same-page withdrawal and cross-tab withdrawal. Analytics opt-out remains separate and unchanged. Preferences contain only version, savedAt and two booleans. Neither advertising integration is activated. The current UI and privacy policy state that provider advertising collection is inactive.
+The separate consent preview adds versioned local browser preferences, independent provider choices, 180-day expiry, missing/invalid record denial, Global Privacy Control override, same-page withdrawal and cross-tab withdrawal. Analytics opt-out remains separate and unchanged. Preferences contain only version, savedAt and two booleans. Neither advertising integration is activated. The UI and privacy policy state that these preference controls do not activate provider advertising collection. A complete claim about all deployed tags requires the separate GTM review.
 
 No Meta pixel ID is guessed or added. No Google personalisation grant or Google signals is enabled. No provider audience, customer list or retargeting campaign is created by this code. Preview choices do not carry to the production origin.
 
@@ -38,3 +38,5 @@ Before activation, the correct GTM container must be inspected for all existing 
 Verification includes synthetic expiry/malformed record tests, independent choices, GPC, blocked storage, same-page and cross-tab revocation, and mobile/desktop accessibility. No real visitor events or enquiries are used in these tests.
 
 Primary reference: https://developers.google.com/tag-platform/security/guides/consent (reviewed 30 December 2026). Meta developer consent documentation could not be fetched in this session and must be verified during dataset qualification. Do not describe the provider integration as complete.
+
+The current Google loader is mounted inside OptionalAnalytics. Before future activation, separate the advertising-loader gate from analytics permission so an advertising choice cannot override an analytics opt-out, and an analytics choice cannot imply advertising permission. Check browser requests and provider diagnostics rather than relying on preferences alone.

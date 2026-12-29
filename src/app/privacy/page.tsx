@@ -129,7 +129,7 @@ export default function PrivacyPage() {
                 <li>To protect the website from abuse (rate limiting).</li>
                 <li>With your permission, to understand which pages and resources are useful and improve the website.</li>
               </ul>
-              <p>We don&apos;t sell your data. Advertising collection is currently inactive. Optional Google and Meta advertising preferences are separate from enquiries, email marketing and website analytics.</p>
+              <p>We don&apos;t sell your data. These preference controls do not activate advertising collection. Optional Google and Meta advertising preferences are separate from enquiries, email marketing and website analytics.</p>
             </PrivacySection>
 
             <PrivacySection title="Optional Google and Meta advertising preferences">

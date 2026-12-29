@@ -16,7 +16,7 @@ export default function AdvertisingPrivacyChoices() {
       <label className={styles.option}><input className="mt-1 h-5 w-5 shrink-0 accent-teal" type="checkbox" checked={choices.google} disabled={gpc} onChange={event => saveAdvertisingChoices({ ...choices, google: event.target.checked })} /><span><strong>Google advertising</strong><span className={styles.description}>Allow Google advertising cookies and ad-visit information to help measure YOS campaigns and show relevant YOS ads on Google services. This is separate from website analytics.</span></span></label>
       <label className={styles.option}><input className="mt-1 h-5 w-5 shrink-0 accent-teal" type="checkbox" checked={choices.meta} disabled={gpc} onChange={event => saveAdvertisingChoices({ ...choices, meta: event.target.checked })} /><span><strong>Meta advertising</strong><span className={styles.description}>Allow Meta advertising cookies and ad-visit information to help measure YOS campaigns and show relevant YOS ads on Facebook and Instagram.</span></span></label>
     </div>
-    <p className={styles.note}>Choices save when you change them. Turn either choice off here at any time. Your choices are stored in this browser for up to 180 days. Provider advertising collection is not currently active on this website.</p>
+    <p className={styles.note}>Choices save when you change them. Turn either choice off here at any time. Your choices are stored in this browser for up to 180 days. These preference controls do not activate advertising collection.</p>
     <button type="button" onClick={() => saveAdvertisingChoices({ google: false, meta: false })} className="border border-white/50 rounded-sm px-4 py-3 mt-3 font-semibold text-sm">Keep both advertising choices off</button>
   </section>
 }
