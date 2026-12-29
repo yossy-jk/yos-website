@@ -3,7 +3,7 @@
 .header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 1260px; margin: auto; padding: 1.25rem clamp(1.25rem, 4vw, 2.5rem); }
 .brand { width: clamp(140px, 22vw, 210px); height: auto; }
 .header a:last-child { font-size: .9rem; color: #145b50; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-.hero { background: #f3f0ea; padding-block: clamp(2.5rem, 6vw, 5rem); }
+.hero { background: #f3f0ea; padding-bottom: clamp(2.5rem, 6vw, 5rem); }
 .heroGrid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
 .eyebrow { color: #145b50; font-size: .78rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; margin-bottom: 1rem; }
 .hero h1 { font-size: clamp(2.7rem, 5.5vw, 4.8rem); line-height: 1.04; letter-spacing: -.04em; margin-bottom: 1.5rem; max-width: 12ch; color: #1a1a1a; }
@@ -80,3 +80,34 @@
 .main a.reviewSource { display: inline-block; margin-top: 1rem; font-size: .85rem; }
 .main a.reviewCase { display: inline-block; margin-top: .6rem; font-size: .85rem; }
 @media (max-width: 700px) { .inspirationGrid { grid-template-columns: 1fr; } .inspirationGrid img { height: 260px; } .inspirationDetail { grid-column: auto; } .inspirationDetail img { object-position: 50% 65%; } }
+
+.heroVisual { position: relative; isolation: isolate; background: #16352e; }
+.heroPhoto { object-fit: cover; object-position: 60% 50%; z-index: -2; }
+.heroVisual::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(12 29 25 / 94%) 0%, rgb(12 29 25 / 80%) 40%, rgb(12 29 25 / 15%) 100%); }
+.heroContent { min-height: 540px; padding-block: clamp(2rem, 5vw, 4rem); display: flex; flex-direction: column; justify-content: center; }
+.heroContent .eyebrow, .heroContent h1, .heroContent .intro { color: white; }
+.heroContent .eyebrow { max-width: 43ch; }
+.heroContent h1 { max-width: 12ch; margin-bottom: 1rem; }
+.heroContent .intro { max-width: 43ch; line-height: 1.5; }
+.heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-block: .5rem 1rem; }
+.main a.heroStoreLink { color: white; }
+.main .heroCaption { color: #eee; font-size: .75rem; line-height: 1.5; max-width: 55ch; margin-bottom: 0; }
+.heroLower { padding-top: clamp(2rem, 4vw, 3rem); }
+.heroLower .choiceGrid { margin-top: 0; }
+@media (max-width: 600px) {
+  .heroVisual::after { background: linear-gradient(90deg, rgb(12 29 25 / 89%), rgb(12 29 25 / 55%)); }
+  .heroPhoto { object-position: 65% 50%; }
+  .heroContent { min-height: 470px; padding-block: 2rem; }
+  .heroContent h1 { font-size: clamp(2.4rem, 10vw, 3.5rem); max-width: 13ch; }
+  .heroContent .intro { font-size: 1.05rem; }
+  .heroActions { align-items: flex-start; flex-direction: column; gap: 1rem; }
+}
+
+.heroLower .heroGrid { display: block; }
+.heroLower .choiceGrid { grid-template-columns: 1fr 1fr; scroll-margin-top: 1rem; }
+.enquiryLayout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); padding-block: 2.5rem; align-items: start; }
+.enquiryHeading { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.1; margin-block: 1rem; color: #1a1a1a; }
+.enquiryLayout .eyebrow { margin-top: 2rem; }
+.enquiryImage { width: 100%; height: auto; border-radius: .8rem; margin-top: 1rem; }
+@media (max-width: 800px) { .enquiryLayout { grid-template-columns: 1fr; } .enquiryLayout .form { grid-row: 1; } }
+@media (max-width: 600px) { .heroLower .choiceGrid { grid-template-columns: 1fr; } }
