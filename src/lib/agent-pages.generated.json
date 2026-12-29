@@ -331,7 +331,7 @@
     "markdown": "/resources.md",
     "title": "Resources & Insights | Your Office Space",
     "summary": "Free tools for commercial property decisions, practical articles, workplace planning guides and approved client case studies. Some tools request contact details to unlock results or a report.",
-    "contentSha256": "17e5364922d5650506d5f3f8bd10fcd2c33fe33058ce721d4727f46099dae427",
+    "contentSha256": "2144bbaa1142e2099b581ef6c92256f9e9d74e47e4d1c3fe509aa55196c7cd18",
     "description": "Commercial property tools, practical guides and approved client case studies to help Australian businesses plan their next workplace decision.",
     "date": "2026-12-27"
   },
@@ -435,7 +435,7 @@
     "markdown": "/blog.md",
     "title": "Blog | Your Office Space",
     "summary": "Practical insights on commercial leasing, fitout, furniture, cleaning, and the property market. No fluff.",
-    "contentSha256": "f12d5b4617cd99d53ed115ce9f371ac4c814c752b0f1e5d6a6a3054e93a962f7",
+    "contentSha256": "6096597067b39f31050c10dbeb31056d7af96051cee09e7900fd7360e70ba30f",
     "description": "Newcastle workplace guides on leasing, fitout, furniture, cleaning and commercial property from Your Office Space.",
     "date": "2026-12-29"
   },
@@ -499,8 +499,24 @@
     "markdown": "/blog/office-2027-furniture-fitout-newcastle-sydney.md",
     "title": "2027 Office Furniture & Fitout | Newcastle & Sydney",
     "summary": "Joe Kelley examines how voice tools, quiet work and collaboration could change the office in 2027, with practical furniture and fitout questions for Newcastle and Sydney businesses.",
-    "contentSha256": "6328e19cd433d15c85fd4cdfc2eacec97c1b6aee1f99557755ccc9fb99a1d56e",
+    "contentSha256": "e1fb6ff26e218493619e38d26f390b2b287b8313ea1b426150e3afc55cb6da43",
     "description": "Planning your 2027 office in Newcastle or Sydney? Review desks, quiet spaces, acoustic furniture and fitout needs before committing to a layout.",
+    "date": "2026-12-29T00:00:00.000Z"
+  },
+  "/blog/office-fitouts-maitland-2027-planning-guide": {
+    "markdown": "/blog/office-fitouts-maitland-2027-planning-guide.md",
+    "title": "Office Fitouts Maitland: 2027 Planning Guide | YOS",
+    "summary": "Plan a 2027 Maitland office move or refurbishment with a clear premises brief, complete budget, coordinated furniture and an agreed client-side management scope.",
+    "contentSha256": "d91e84149881a1c3c83339cffe9b006083f98dcf83b8850ac53feed33817f249",
+    "description": "Planning a Maitland office fitout in 2027? Compare premises, budget, furniture and project responsibilities with a practical checklist from YOS.",
+    "date": "2026-12-29T00:00:00.000Z"
+  },
+  "/blog/office-fitouts-sydney-2027-planning-guide": {
+    "markdown": "/blog/office-fitouts-sydney-2027-planning-guide.md",
+    "title": "Office Fitouts Sydney: 2027 Planning Guide | YOS",
+    "summary": "A practical 2027 guide for Sydney businesses, from the workplace brief and building access to furniture procurement, staging and client-side project management.",
+    "contentSha256": "aff4ebeba654f5f0f3ab4be8ae39355d7a333536707e26878898fff89af4f990",
+    "description": "Planning a Sydney office fitout in 2027? Check building access, budgets, furniture, staging and project responsibilities before committing. Talk to YOS.",
     "date": "2026-12-29T00:00:00.000Z"
   },
   "/blog/office-lease-newcastle-2027-fewer-deals-better-leases": {
@@ -513,17 +529,17 @@
   },
   "/blog/office-fitout-newcastle-2027-planning-guide": {
     "markdown": "/blog/office-fitout-newcastle-2027-planning-guide.md",
-    "title": "Office Fitout Newcastle 2027 Planning Guide | YOS",
+    "title": "Office Fitouts Newcastle: 2027 Planning Guide | YOS",
     "summary": "Plan your 2027 Newcastle or Hunter office fitout around attendance, premises checks, a complete budget and clear project responsibilities. Use the practical checklists before committing.",
-    "contentSha256": "cab72dda47618ba0f1df33ab76945e6bb6282fac1ef9a964b41a63a1af7f2ea7",
-    "description": "Planning an office fitout in Newcastle or the Hunter in 2027? Compare costs, space needs, furniture and project responsibilities with a practical checklist.",
-    "date": "2026-12-11T00:00:00.000Z"
+    "contentSha256": "6bbdf6cc6b890066ae9bb68a12cb4df07f1d7b06257b3d9f185247cdf2b6c73a",
+    "description": "Planning a Newcastle office fitout in 2027? Check the brief, budget, joinery, furniture and contractor scope before committing. Start with YOS.",
+    "date": "2026-12-29T00:00:00.000Z"
   },
   "/blog/office-refurbishment-vs-fitout-newcastle": {
     "markdown": "/blog/office-refurbishment-vs-fitout-newcastle.md",
     "title": "Office Refurbishment vs Fitout Newcastle | YOS",
     "summary": "Work out what to retain, what needs changing and which evidence to collect before choosing the scope of your Newcastle workplace project.",
-    "contentSha256": "d748167ff1f7ca00d73ac3d15f3208168149e1b2680ebcc6f778f725224bc6ab",
+    "contentSha256": "bc692ca094be1bf7328c71912f1ca7233c9d5e6f6a0424f16a96afe166f00b71",
     "description": "Compare office refurbishment and a larger fitout in Newcastle. Use a practical decision matrix, cost headings and free worksheet before appointing a builder.",
     "date": "2026-12-09T00:00:00.000Z"
   },
@@ -531,7 +547,7 @@
     "markdown": "/blog/small-office-fitout-newcastle.md",
     "title": "Small Office Fitout Newcastle: Planning Guide | YOS",
     "summary": "A practical guide for growing Newcastle teams: test peak attendance, calls, shared rooms, retained furniture and future desks before committing to the fitout.",
-    "contentSha256": "817e9cb5e36d040d7bf719e906c722b9fd3efcdca5f1d6397f2235654378393c",
+    "contentSha256": "2eef044ff33f5b06bf2c79798fbd08cfd6d2527bada236cdca9012cdca512224",
     "description": "Plan a small office fitout in Newcastle with practical briefs for growing teams, furniture reuse, shared rooms, budget checks and a free planning checklist.",
     "date": "2026-12-26T00:00:00.000Z"
   },
@@ -675,7 +691,7 @@
     "markdown": "/blog/landlord-tenant-fitout-works-newcastle.md",
     "title": "Landlord & Tenant Fitout Works Newcastle: Checklist | YOS",
     "summary": "Put landlord and tenant works into one clear schedule so scope gaps, delivery dependencies and unresolved lease questions are visible before commitment.",
-    "contentSha256": "2cb39d19e4ba84497285f28a4c862488528f1c70f87082debb61045f4c9a71e3",
+    "contentSha256": "3e9d32826930fbf52884169591a9d73e8c6caf6b5f6ea1200d8334a53d10665e",
     "description": "Who is doing what in your Newcastle office fitout? Clarify landlord works, tenant works, costs, access and completion evidence with a free checklist.",
     "date": "2026-11-19T00:00:00.000Z"
   },
@@ -683,7 +699,7 @@
     "markdown": "/blog/office-fitout-approvals-newcastle.md",
     "title": "Office Fitout Approvals Newcastle: Pre-Lease Checklist | YOS",
     "summary": "Prepare the right approval questions before signing a lease or committing to building work, with a Newcastle premises record and approvals checklist.",
-    "contentSha256": "5edd6baceda6d8f481df09ec0503c0e88cbbbf04d20a138d7267dadc72db322a",
+    "contentSha256": "4e1170063116962d60ccdc483ad3114c7935b8ee618f87fb33dfd0b975bb7d81",
     "description": "Planning a Newcastle office fitout? Check intended use, landlord consent, approval questions and records before committing. Download the free checklist.",
     "date": "2026-12-29T00:00:00.000Z"
   },
@@ -691,7 +707,7 @@
     "markdown": "/blog/office-fitout-design-brief-newcastle.md",
     "title": "Office Fitout Design Brief Newcastle: Free Checklist | YOS",
     "summary": "Turn workplace needs into a brief your appointed designer and contractors can use, before comparing prices or committing to a layout.",
-    "contentSha256": "090594b2b84a3cc108e027d68a25ea7b43e3adfc79f3efe241f5b79061b6d79e",
+    "contentSha256": "3cf2ab22d794a1dd55b639165249ce36c978147b93d62aec1530587d9ae91554",
     "description": "Planning an office fitout in Newcastle? Build a clear design brief covering people, rooms, services, budget and decisions. Download the free checklist.",
     "date": "2026-12-26T00:00:00.000Z"
   },
@@ -699,7 +715,7 @@
     "markdown": "/blog/office-fitout-readiness-newcastle.md",
     "title": "Office Fitout Readiness Newcastle: Premises Checklist | YOS",
     "summary": "Compare the premises you are considering against the workplace you actually need, with an evidence-and-actions checklist rather than an unsupported ready/not-ready score.",
-    "contentSha256": "029ea0df14bb54542727584359cd530fe47dff6df813b77a2ab71732c75133ec",
+    "contentSha256": "63d5b9b4f24ebf5bbef2cab14ac89b54874dcf06ea5fba749f02049ecf4bd9af",
     "description": "Before committing to a Newcastle office, check layout, existing services, landlord works and unknown costs. Use the free fitout readiness checklist.",
     "date": "2026-12-29T00:00:00.000Z"
   },
@@ -707,7 +723,7 @@
     "markdown": "/blog/office-fitout-variations-newcastle.md",
     "title": "Office Fitout Variations Newcastle: Budget Checklist | YOS",
     "summary": "Use a clear change register to distinguish requests, priced proposals, approved changes and unresolved exposure throughout your Newcastle office fitout.",
-    "contentSha256": "3bb4ea7b40a4a737f8c732d4f32d25a9b02d80e50dd66d5535a57b88017ce1eb",
+    "contentSha256": "9f0521709e38b415d668f3d20f8727607e7e1222d6669c8ed299e8579e9d7b9a",
     "description": "Keep Newcastle office fitout changes visible. Track scope revisions, proposed costs, approvals, timing and contingency with a free variation checklist.",
     "date": "2026-11-19T00:00:00.000Z"
   },
@@ -721,11 +737,11 @@
   },
   "/blog/central-coast-office-fitout-furniture-planning": {
     "markdown": "/blog/central-coast-office-fitout-furniture-planning.md",
-    "title": "Central Coast Office Fitout & Furniture Planning Guide | YOS",
-    "summary": "Connect your Central Coast premises, fitout budget, furniture order and delivery plan with an editable workplace brief.",
-    "contentSha256": "6830501a0c536b4a67e7cfcc4300c3e4450f3c56b4ec09fad37ee45485228390",
-    "description": "Plan a Central Coast office move or refresh. Compare fitout scope, desks, chairs, installed quotes and site access with a free editable workplace brief.",
-    "date": "2026-11-17T00:00:00.000Z"
+    "title": "Office Fitouts Central Coast: 2027 Guide | YOS",
+    "summary": "Plan a 2027 Central Coast office fitout with a clear decision calendar, whole-project budget, furniture scope and practical workplace brief.",
+    "contentSha256": "da3a653a11d6d6251e38795bfa22c1ffa6b5a9ed1a2d33fa766211add23f4c74",
+    "description": "Planning a Central Coast office fitout in 2027? Connect premises, budget, furniture and delivery decisions with YOS and a practical planning checklist.",
+    "date": "2026-12-29T00:00:00.000Z"
   },
   "/blog/best-office-furniture-companies-newcastle": {
     "markdown": "/blog/best-office-furniture-companies-newcastle.md",
@@ -835,7 +851,7 @@
     "markdown": "/blog/office-fitout-newcastle-planning-checklist.md",
     "title": "Office Fitout Newcastle: Planning Guide & Checklist | YOS",
     "summary": "Plan a Newcastle office fitout with a clear premises brief, whole-project budget, comparable quotes and a four-page checklist and worksheet pack.",
-    "contentSha256": "c7aee6da433e02393e0029c1aa2c0d55e72e800c6671af338ffe20dfe454d345",
+    "contentSha256": "0af7ad34e3054943fad39431ccf501a8af5c53038cbe1b8aa276cb12698d280f",
     "description": "Plan an office fitout in Newcastle NSW. Download the brief, quote comparison and handover checklist; clarify budget, approvals and project responsibilities.",
     "date": "2026-12-29T00:00:00.000Z"
   },
@@ -1107,7 +1123,7 @@
     "markdown": "/blog/hunter-valley-commercial-property-market-2026.md",
     "title": "Hunter Valley Commercial Property Market Q2 2026 | Your Office Space",
     "summary": "The Hunter Valley commercial market is tightening in mid-2026. Office vacancy is around 12% in the Newcastle CBD, industrial rents are rising, and demand from healthcare and professional services is strong.",
-    "contentSha256": "7f93f5bbbbda31ba8eb57b7512816c439966fb426137eb4a033318726c9db2ba",
+    "contentSha256": "b10b59887b3b3d8493d5472afd56f4fde28b538de41deb264ad8fcccc0d45950",
     "description": "Newcastle CBD office vacancy is around 12% and tightening. A-grade rents sit at $280-$380/sqm. Here's what the Hunter Valley market looks like right now.",
     "date": "2026-04-21T00:00:00.000Z"
   },
@@ -1139,7 +1155,7 @@
     "markdown": "/blog/office-space-per-person-australia.md",
     "title": "Office Space Per Person Australia | Your Office Space",
     "summary": "Most businesses either over-lease or under-lease. Here's a practical guide to calculating the right amount of office space per person for your team in Australia.",
-    "contentSha256": "473214ba6a1a0986bff2eda4e133aa5c0723cf56331db865eb6cfd3a7e84f3ec",
+    "contentSha256": "25df8bc7b1c5186d2c8235c2f2023d2118af3a57b4a9700beb536ce5a52901fa",
     "description": "The standard office benchmark is 10-15 sqm per person, but hybrid workplaces now work with 7-10 sqm. Here's how to calculate the right size for your team.",
     "date": "2026-04-21T00:00:00.000Z"
   },
@@ -1187,7 +1203,7 @@
     "markdown": "/blog/office-fitout-cost-guide-australia-2026.md",
     "title": "Office FitOut Budget Planning Guide Australia | YOS",
     "summary": "A useful FitOut budget explains what is included, what remains uncertain and who supplies each input. Use this guide to prepare a comparable scope for your workplace project.",
-    "contentSha256": "86692486b37aaba5af5f99808c866e1bd7e3ebbcd7a3424b21e7f2cc8d0cf605",
+    "contentSha256": "4dac852eee9a653a7b9a035fc6794ac23d481b408881c8bf4e156776e65fba1f",
     "description": "Build an office FitOut budget with clear scope, allowances, exclusions and decision owners. Compare project-specific proposals before committing to works.",
     "date": "2026-10-21T00:00:00.000Z"
   },
