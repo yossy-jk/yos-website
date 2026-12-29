@@ -331,7 +331,7 @@
     "markdown": "/resources.md",
     "title": "Resources & Insights | Your Office Space",
     "summary": "Free tools for commercial property decisions, practical articles, workplace planning guides and approved client case studies. Some tools request contact details to unlock results or a report.",
-    "contentSha256": "8f08135feeb66020ad1087ca69bcd5acb7b92d110838312d4c09b4dcdb4c681d",
+    "contentSha256": "99cdaf72bcd04117c744b075b81305b83b4c4e4f1e70c8a180d54ded160ebcfb",
     "description": "Commercial property tools, practical guides and approved client case studies to help Australian businesses plan their next workplace decision.",
     "date": "2026-12-27"
   },
@@ -435,7 +435,7 @@
     "markdown": "/blog.md",
     "title": "Blog | Your Office Space",
     "summary": "Practical insights on commercial leasing, fitout, furniture, cleaning, and the property market. No fluff.",
-    "contentSha256": "2ff0f6cd0d52396044ca423f85977f0ab379bd6a583665bc75738c9c3d0aa7e8",
+    "contentSha256": "f12d5b4617cd99d53ed115ce9f371ac4c814c752b0f1e5d6a6a3054e93a962f7",
     "description": "Newcastle workplace guides on leasing, fitout, furniture, cleaning and commercial property from Your Office Space.",
     "date": "2026-12-29"
   },
@@ -494,6 +494,14 @@
     "contentSha256": "ff9e2818c28b39fb200e225964dea7966083a06a6f2f8fcdb79e7713d4c26637",
     "description": "Office first aid compliance support in Newcastle. Review kits, first-aider coverage, training arrangements and workplace procedures with YOS.",
     "date": "2026-10-12"
+  },
+  "/blog/office-2027-furniture-fitout-newcastle-sydney": {
+    "markdown": "/blog/office-2027-furniture-fitout-newcastle-sydney.md",
+    "title": "2027 Office Furniture & Fitout | Newcastle & Sydney",
+    "summary": "Joe Kelley examines how voice tools, quiet work and collaboration could change the office in 2027, with practical furniture and fitout questions for Newcastle and Sydney businesses.",
+    "contentSha256": "137a21f44b28ce4a4675b6f3aabc7694f339cbdc34ba9936cbee562e126bbbe4",
+    "description": "Planning your 2027 office in Newcastle or Sydney? Review desks, quiet spaces, acoustic furniture and fitout needs before committing to a layout.",
+    "date": "2026-12-29T00:00:00.000Z"
   },
   "/blog/office-lease-newcastle-2027-fewer-deals-better-leases": {
     "markdown": "/blog/office-lease-newcastle-2027-fewer-deals-better-leases.md",
@@ -715,7 +723,7 @@
     "markdown": "/blog/central-coast-office-fitout-furniture-planning.md",
     "title": "Central Coast Office Fitout & Furniture Planning Guide | YOS",
     "summary": "Connect your Central Coast premises, fitout budget, furniture order and delivery plan with an editable workplace brief.",
-    "contentSha256": "71679f557f81801bce50abc7b91ad73f383964545cf947d7fa8badb8478b50ef",
+    "contentSha256": "6830501a0c536b4a67e7cfcc4300c3e4450f3c56b4ec09fad37ee45485228390",
     "description": "Plan a Central Coast office move or refresh. Compare fitout scope, desks, chairs, installed quotes and site access with a free editable workplace brief.",
     "date": "2026-11-17T00:00:00.000Z"
   },
