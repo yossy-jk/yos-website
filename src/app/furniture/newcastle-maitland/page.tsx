@@ -6,6 +6,7 @@ import Footer from '@/components/Footer'
 import FurnitureClientStrip from '@/components/FurnitureClientStrip'
 import { CLIENT_REVIEWS } from '@/lib/client-reviews'
 import styles from './page.module.css'
+import { FURNITURE_PROJECT_STAGES } from '@/lib/furniture-project-stages'
 
 const PATH = '/furniture/newcastle-maitland'
 const reviews = ['Nathan Franks', 'Jason Dowdall', 'Hollie Farcash', 'Brigette Landy'].flatMap(name => CLIENT_REVIEWS.filter(review => review.name === name))
@@ -32,13 +33,13 @@ const faqs = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Office Furniture Newcastle & Maitland | Talk to YOS',
+  title: 'Plan Your 2027 Office Furniture | Newcastle & Maitland',
   description: 'Talk with Your Office Space about furniture for your Newcastle or Maitland workplace. Planning, supply and agreed installation, starting with a conversation.',
   alternates: { canonical: `https://www.yourofficespace.au${PATH}` },
   // This focused ad destination complements the indexed /furniture service hub.
   robots: { index: false, follow: true },
   openGraph: { title: 'Office furniture, with a team to talk to', description: 'Newcastle and Maitland workplace furniture projects. Start a conversation with Your Office Space.', url: `https://www.yourofficespace.au${PATH}`, images: ['/images/case-studies/cardiff-reception/reception-overview.webp'] },
-  twitter: { card: 'summary_large_image', title: 'Office Furniture Newcastle & Maitland | Talk to YOS', description: 'Furniture projects, with a Newcastle team to talk to. Start a conversation with Your Office Space.', images: ['/images/case-studies/cardiff-reception/reception-overview.webp'] },
+  twitter: { card: 'summary_large_image', title: 'Plan Your 2027 Office Furniture | Newcastle & Maitland', description: 'Furniture projects, with a Newcastle team to talk to. Start a conversation with Your Office Space.', images: ['/images/case-studies/cardiff-reception/reception-overview.webp'] },
 }
 
 export default function FurnitureConversationPage() {
@@ -49,14 +50,14 @@ export default function FurnitureConversationPage() {
           <Image src="/images/furniture/space-liverpool-a.jpg" alt="Modern light-filled office with meeting tables, upholstered chairs and a welcoming lounge area" fill sizes="100vw" preload className={styles.heroPhoto} />
           <div className={`${styles.wrap} ${styles.heroContent}`}>
             <p className={styles.eyebrow}>Office furniture for Newcastle, Maitland and Lake Macquarie</p>
-            <h1 id="furniture-conversation-heading">Let’s talk about your workplace.</h1>
-            <p className={styles.intro}>Picture what’s possible. Get help planning and choosing furniture, or browse and order online.</p>
+            <h1 id="furniture-conversation-heading">Get a head start on your 2027 workplace.</h1>
+            <p className={styles.intro}>Picture what fits. Work with a dedicated project coordinator, explore project pricing and plan your furniture before ordering.</p>
             <div className={styles.heroActions}><a className={styles.button} href="/furniture/newcastle-maitland/enquiry">Get project help and pricing</a><a className={styles.heroStoreLink} href="https://www.yourofficefurniture.com.au/">Browse furniture online</a></div>
             <p className={styles.heroCaption}>Furniture range inspiration. Products and scope confirmed for your project.</p>
           </div>
         </div>
         <div className={`${styles.wrap} ${styles.heroLower}`}><div className={styles.heroGrid}>
-        <div><div id="furniture-conversation" className={styles.choiceGrid} aria-label="Choose how you would like to buy furniture"><article className={styles.choice}><p className={styles.eyebrow}>Project help and project pricing</p><h2>Help me plan and choose.</h2><p>Get assistance with space planning, product selection and furniture project coordination. Start with a short enquiry or book a project discovery session to access project pricing.</p><a className={styles.button} href="/furniture/newcastle-maitland/enquiry">Get project help and pricing</a><p><a href="/furniture/newcastle-maitland/enquiry#project-discovery">Or book a project discovery session</a></p><p className={styles.note}>Pricing is tailored to your products, quantities and agreed scope. No commitment to order.</p></article><article className={styles.choice}><p className={styles.eyebrow}>Browse and buy online</p><h2>I know what I need.</h2><p>Explore the furniture ranges, choose your products and order directly through our Your Office Furniture online store.</p><a className={styles.storeButton} href="https://www.yourofficefurniture.com.au/">Browse and buy furniture online</a><p className={styles.note}>No discovery session needed. Product options, availability and delivery are confirmed through the store.</p></article></div><p><strong>Your dedicated furniture project manager, at no extra service charge.</strong> Personal guidance and coordination are included when you buy furniture through us, helping you save time and make suitable choices from the start.</p></div>
+        <div id="furniture-conversation"><p className={styles.eyebrow}>Your 2027 workplace starts here</p><h2>What are you planning?</h2><p>Choose the option that fits. A rough idea is enough to start, and you can change your choice on the enquiry page.</p><div className={styles.stageGrid}>{FURNITURE_PROJECT_STAGES.map(stage => <Link key={stage.id} className={styles.stageCard} href={`/furniture/newcastle-maitland/enquiry?project=${stage.id}`}><Image src={stage.image} alt="" width={600} height={400} sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 25vw" /><span><strong>{stage.label}</strong><span>{stage.description}</span><span className={styles.stageCta}>{stage.id === 'exploring' ? 'Explore the possibilities' : 'Discuss my project'} →</span></span></Link>)}</div><div className={styles.actions}><a className={styles.button} href="/furniture/newcastle-maitland/enquiry">Get project help and pricing</a><a href="/furniture/newcastle-maitland/enquiry#project-discovery">Book a project discovery session</a><a href="https://www.yourofficefurniture.com.au/">Just browsing? Shop furniture online</a></div><p><strong>Your dedicated furniture project coordinator, at no extra service charge.</strong> Personal guidance and coordination are included when you buy furniture through us. Project pricing and planning scope are confirmed for your brief, with no commitment to order.</p><p className={styles.note}>Ask about space planning, concept plans and renders. Detailed design and renders are separately scoped. Delivery, installation and separately agreed fitout project management are quoted.</p></div>
 
       </div></div></section>
 
@@ -74,6 +75,6 @@ export default function FurnitureConversationPage() {
 
       <section className={`${styles.section} ${styles.pale}`} aria-labelledby="space-plan-heading"><div className={`${styles.wrap} ${styles.planGrid}`}><div><p className={styles.eyebrow}>Need help picturing the layout?</p><h2 id="space-plan-heading">Clarity before the furniture order.</h2><p>Ask about a free initial space plan for Newcastle and Hunter businesses that have not yet engaged a builder. We confirm suitability and scope first.</p><p className={styles.note}>An initial planning aid, not construction documentation. Detailed design, 3D renders and site checks are separately scoped.</p><Link href="/free-space-plan">See the free space plan offer</Link></div><figure><Image src="/images/space-planning/concept-aerial-view.jpg" alt="Example YOS concept render of workstations, meeting areas and shared workplace spaces" width={1600} height={1132} sizes="(max-width: 700px) 100vw, 50vw" className={styles.planImage} /><figcaption className={styles.note}>Example concept render, not a completed fitout or a promised deliverable for every request.</figcaption></figure></div></section>
       <ServiceFaq heading="Before we talk: common questions" items={faqs} />
-      <section className={`${styles.section} ${styles.closing}`}><div className={styles.wrap}><h2>A better workplace starts with a conversation.</h2><p>Newcastle, Maitland and the Hunter. Furniture-only projects are welcome.</p><div className={styles.actions}><a className={styles.button} href="/furniture/newcastle-maitland/enquiry">Ask our team to get in touch</a><a href="tel:0240920733">Call (02) 4092 0733</a></div><p><Link href="/furniture">Explore the full YOS furniture service</Link></p></div></section>
+      <section className={`${styles.section} ${styles.closing}`}><div className={styles.wrap}><h2>Get your 2027 furniture plans moving.</h2><p>Newcastle, Maitland and the Hunter. Furniture-only projects are welcome.</p><div className={styles.actions}><a className={styles.button} href="/furniture/newcastle-maitland/enquiry">Ask our team to get in touch</a><a href="tel:0240920733">Call (02) 4092 0733</a></div><p><Link href="/furniture">Explore the full YOS furniture service</Link></p></div></section>
     </main><Footer /></>
 }
