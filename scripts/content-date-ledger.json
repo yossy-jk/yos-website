@@ -136,8 +136,8 @@
   },
   "/furniture": {
     "date": "2026-12-29",
-    "hash": "1cd859a4f0e97287a971cd9d9de17b4b2b945474b8bbcdec13a78306769008fb",
-    "provenance": "2026-12-29 preview: earlier visual furniture categories, verified YOF product selection and moved approved local project evidence. Not a live-publication claim."
+    "hash": "9ca614005f270d43082da8d686c0c2e86d84a7234561a17373f77955623c8485",
+    "provenance": "2026-12-29 preview: earlier visual furniture categories, verified YOF product selection and moved approved local project evidence. Not a live-publication claim. Hero image fetch priority reviewed against the 29 December mobile PageSpeed report."
   },
   "/insights/lease-costs": {
     "date": "2026-10-22",
