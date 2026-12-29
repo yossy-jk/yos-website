@@ -24,6 +24,12 @@ try {
         const schemas=[]; const errors=[]
         doc.querySelectorAll('script[type="application/ld+json"]').forEach(script=>{try{schemas.push(JSON.parse(script.textContent))}catch{errors.push('Invalid JSON-LD')}})
         const content=(doc.querySelector('main') || doc.body).cloneNode(true);content.querySelectorAll('script,style').forEach(e=>e.remove());const text=normal(content.textContent)
+        if (path === '/blog/humanscale-office-furniture-newcastle') {
+          const citedProducts = new Set([...doc.querySelectorAll('.article-sources a[href]')].map(link => link.href))
+          for (const link of doc.querySelectorAll('main a[href^="https://www.humanscale.com/products/"]')) {
+            if (!citedProducts.has(link.href)) errors.push('Promoted manufacturer product link differs from the visible official source list')
+          }
+        }
         const schemaNodes=nodes(schemas)
         for (const node of schemaNodes) {
           if(node['@type']==='Question' && (!text.includes(normal(node.name)) || !text.includes(normal(node.acceptedAnswer?.text)))) errors.push(`FAQ not represented in visible content: ${node.name}`)
