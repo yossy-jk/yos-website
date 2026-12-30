@@ -69,6 +69,8 @@ test('Meta-only visit uses only its verified dataset once and disables automatic
   assert.equal(f.scripts.length, 1)
   assert.equal(f.scripts[0].src, 'https://connect.facebook.net/en_US/fbevents.js')
   const queue = f.window.fbq.queue
+  assert.deepEqual([...queue[0]], ['consent', 'grant'], 'A revoked native queue must not block its later grant and page view')
+  assert.equal(queue.some(command => command[0] === 'consent' && command[1] === 'revoke'), false)
   assert.equal(queue.filter(command => command[0] === 'trackSingle').length, 1)
   assert.equal(queue.find(command => command[0] === 'trackSingle')[1], '2106158563431119')
   assert.ok(queue.findIndex(command => command[0] === 'set') < queue.findIndex(command => command[0] === 'init'))
