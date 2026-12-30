@@ -2,9 +2,11 @@
 // endpoints are intercepted. No test lead, membership or page-view request reaches a provider.
 import assert from 'node:assert/strict'
 import puppeteer from 'puppeteer'
+import { existsSync } from 'node:fs'
 const base = process.env.AUDIENCE_QA_BASE || 'http://127.0.0.1:3128'
 const origin = 'https://www.yourofficespace.au'
-const browser = await puppeteer.launch({ headless: true, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--no-sandbox'] })
+const executablePath = [process.env.PUPPETEER_EXECUTABLE_PATH, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean).find(path => existsSync(path))
+const browser = await puppeteer.launch({ headless: true, executablePath, args: ['--no-sandbox'] })
 const results = []
 try {
   for (const source of ['none', 'google', 'meta', 'gpc', 'withdraw']) {
@@ -34,16 +36,18 @@ try {
           const response = await fetch(request.url())
           return request.respond({ status: response.status, contentType: 'text/javascript', body: await response.text() })
         }
-        if (/google|doubleclick|facebook|fbcdn/.test(url.hostname)) requests.push({ host: url.hostname, path: url.pathname, parameters: Object.fromEntries(url.searchParams) })
+        if (/google|doubleclick|facebook|fbcdn/.test(url.hostname)) requests.push({ host: url.hostname, path: url.pathname, parameters: { ...Object.fromEntries(url.searchParams), ...Object.fromEntries(new URLSearchParams(request.postData() || '')) } })
         return request.abort()
-      } catch { return request.abort() }
+      } catch (error) { console.error(JSON.stringify({ source, requestHost: url.hostname, error: error.message })); return request.abort() }
     })
     const query = source === 'google' ? '?gclid=synthetic_test_click_12345' : '?utm_source=meta&utm_medium=paid_social&utm_campaign=furniture_2027'
     await page.goto(origin + '/furniture/newcastle-maitland' + query, { waitUntil: 'domcontentloaded', timeout: 180000 })
     if (!['none', 'gpc'].includes(source)) await page.waitForFunction((source) => document.querySelector(source === 'google' ? 'script[src*="gtm.js"]' : 'script[src*="fbevents.js"]'), { timeout: 120000 }, source)
-    await new Promise(resolve => setTimeout(resolve, 6000))
+    const emissionDeadline = Date.now() + 120000
+    while (!['none', 'gpc'].includes(source) && Date.now() < emissionDeadline && !requests.some(r => source === 'google' ? /17900242122/.test(r.path) : r.host === 'www.facebook.com' && r.path.startsWith('/tr') && r.parameters.ev === 'PageView')) await new Promise(resolve => setTimeout(resolve, 250))
+    await new Promise(resolve => setTimeout(resolve, 1000))
     const state = await page.evaluate(() => ({ href: location.href, consent: localStorage.getItem('yos_advertising_choices_v1'), scripts: [...document.scripts].map(s => s.src).filter(Boolean), body: document.body.innerText.slice(-300), marker: sessionStorage.getItem('yos_consented_ad_visit_v1'), google: [...document.scripts].filter(script => script.src.includes('gtm.js')).length, meta: [...document.scripts].filter(script => script.src.includes('fbevents.js')).length }))
-    console.error(JSON.stringify({source, googleScripts: state.google, metaScripts: state.meta, errorCount: errors.length}))
+    console.error(JSON.stringify({source, googleScripts: state.google, metaScripts: state.meta, errorCount: errors.length, requests: requests.map(r => ({host:r.host,path:r.path,event:r.parameters.ev}))}))
     if (['none', 'gpc'].includes(source)) { assert.equal(state.google, 0); assert.equal(state.meta, 0); assert.equal(state.marker, null) }
     else if (source === 'google') { assert.equal(state.google, 1); assert.equal(state.meta, 0); assert.ok(requests.some(r => /17900242122/.test(r.path)), 'Native Google Ads membership request must be emitted') }
     else { assert.equal(state.meta, 1); assert.equal(state.google, 0); assert.ok(requests.some(r => r.host === 'www.facebook.com' && r.path.startsWith('/tr') && r.parameters.id === '2106158563431119' && r.parameters.ev === 'PageView'), 'Native Meta page-view request must be emitted') }
