@@ -1,3 +1,4 @@
+import { dismissPrivacyNotice } from './qa-privacy.mjs'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
@@ -43,6 +44,7 @@ try {
     })
     const load = async () => {
       const response = await page.goto(`${base}/cleaning`, { waitUntil: 'networkidle2' })
+      await dismissPrivacyNotice(page);
       assert.equal(response.status(), 200)
       await page.evaluate(() => [...document.querySelectorAll('button')].find(button => button.textContent.trim() === 'Essential only')?.click())
       await page.waitForSelector('#cleaning-quote-form form')
@@ -112,6 +114,7 @@ try {
   const page = await browser.newPage()
   await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }])
   await page.goto(`${base}/cleaning`, { waitUntil: 'networkidle2' })
+  await dismissPrivacyNotice(page);
   await page.mouse.move(0, 0)
   await page.waitForFunction(() => { const name = document.querySelector('.cleaning-reviews figcaption strong')?.textContent; return name && name !== 'Sophie Collinson' }, { timeout: 12000 })
   writeFileSync(path.join(out, 'results.json'), JSON.stringify({ results, automaticReviewRotation: true }, null, 2))

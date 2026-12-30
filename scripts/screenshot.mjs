@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { dismissPrivacyNotice } from './qa-privacy.mjs'
 /**
  * YOS Website Screenshot Tool — Puppeteer
  * Takes screenshots at mobile, tablet, desktop widths
@@ -76,6 +77,7 @@ async function run() {
 
       try {
         await page.goto(`${URL}${pg.path}`, { waitUntil: 'networkidle2', timeout: 20000 })
+        await dismissPrivacyNotice(page);
         await page.evaluate(() => {
           const essentialOnly = [...document.querySelectorAll('button')]
             .find(button => button.textContent?.trim() === 'Essential only')

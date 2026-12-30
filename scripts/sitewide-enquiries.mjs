@@ -1,3 +1,4 @@
+import { dismissPrivacyNotice } from './qa-privacy.mjs'
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import puppeteer from 'puppeteer'
@@ -41,6 +42,7 @@ try {
     ]) {
       console.log(`CHECK ${path} @ ${width}`)
       await page.goto(base + path, { waitUntil: 'networkidle2' })
+      await dismissPrivacyNotice(page);
       await page.waitForSelector('#contact-name')
       assert.equal(await page.$eval('input[name=service]', e => e.value), service)
       assert.equal(await page.$$eval('script[src]', elements => elements.some(e => /hsforms|hs-scripts/.test(e.src))), false)
@@ -54,10 +56,12 @@ try {
     console.log(`CHECK blog/NFP/tool @ ${width}`)
     for (const [legacy, destination] of [['furniture', '/furniture'], ['tenant-representation', '/tenant-rep'], ['lease-review', '/lease-health-check']]) {
       await page.goto(`${base}/eof-group/${legacy}`, { waitUntil: 'networkidle2' })
+      await dismissPrivacyNotice(page);
       assert.equal(new URL(page.url()).pathname, destination)
       assert.equal(await page.$$eval('script[src]', elements => elements.some(e => /hsforms|hs-scripts/.test(e.src))), false)
     }
     await page.goto(base + '/blog', { waitUntil: 'networkidle2' })
+    await dismissPrivacyNotice(page);
     await page.type('#blog-email', 'qa@example.invalid')
     status = 502
     await clickSubmit('form:has(#blog-email) button[type=submit]')
@@ -72,6 +76,7 @@ try {
     report.push({ width, path: '/blog', failurePreservesDetails: true, retryId: true })
 
     await page.goto(base + '/not-for-profit-lease-support', { waitUntil: 'networkidle2' })
+    await dismissPrivacyNotice(page);
     const closesAt = await page.$eval('#apply', element => element.getAttribute('data-application-closes-at'))
     assert.ok(Number.isFinite(Date.parse(closesAt)), 'Application deadline must be explicit.')
     if (Date.now() < Date.parse(closesAt)) {
@@ -98,6 +103,7 @@ try {
     }
 
     await page.goto(base + '/resources/office-size-calculator', { waitUntil: 'networkidle2' })
+    await dismissPrivacyNotice(page);
     await page.type('input[type=number]', '20')
     await page.evaluate(() => {
       [...document.querySelectorAll('button')].find(b => b.textContent.includes('Traditional (all in daily)')).click()
