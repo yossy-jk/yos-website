@@ -1,7 +1,7 @@
 .article01 { font-weight: 700; color: #111827; }
 .article02 { margin: 1.5rem 0 2rem; padding: 0; list-style: none; }
 .article03 { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 0.875rem; }
-.article04 { flex-shrink: 0; width: 3px; height: 1.4em; background: #00B5A5; border-radius: 2px; margin-top: 0.2em; display: block; }
+.article03::before { content: ''; flex-shrink: 0; width: 3px; height: 1.4em; background: #00B5A5; border-radius: 2px; margin-top: 0.2em; display: block; }
 .article05 { color: #4B5563; font-size: 1.0625rem; line-height: 1.8; font-weight: 300; }
 .article06 { margin: 1.5rem 0 2rem; padding: 0; list-style: none; counter-reset: yos-counter; }
 .article07 { display: flex; align-items: flex-start; gap: 1.25rem; margin-bottom: 1rem; counter-increment: yos-counter; }

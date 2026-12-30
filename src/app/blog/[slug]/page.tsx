@@ -96,7 +96,7 @@ function applyInternalLinks(text: string, currentSlug: string): React.ReactNode[
         // Skip if this would link to the current post
         if (!href.includes(currentSlug)) {
           parts.push(
-            <Link key={key++} href={href} className="text-action-teal font-medium no-underline hover:text-dark-teal transition-colors border-b border-teal/30 hover:border-teal">
+            <Link key={key++} href={href} className="yos-article-auto-link">
               {remaining.slice(0, keyword.length)}
             </Link>
           )
@@ -133,10 +133,10 @@ function inlineRender(text: string, slug: string, exactCopy = false): React.Reac
     if (token.kind === 'bold') return <strong key={i} className={layoutStyles.article01}>{token.text}</strong>
     if (token.kind === 'link') {
       const download = /^\/(?!\/).*\.(?:pdf|csv|txt)(?:[?#]|$)/i.test(token.href) && /\bdownload\b/i.test(token.text)
-      if (download) return <a key={i} href={token.href} download className="text-action-teal font-semibold underline underline-offset-4">{token.text}</a>
-      return <Link key={i} href={token.href} className="text-action-teal font-semibold underline underline-offset-4">{token.text}</Link>
+      if (download) return <a key={i} href={token.href} download className="yos-article-link">{token.text}</a>
+      return <Link key={i} href={token.href} className="yos-article-link">{token.text}</Link>
     }
-    return <span key={i}>{exactCopy ? token.text : applyInternalLinks(token.text, slug)}</span>
+    return exactCopy ? token.text : applyInternalLinks(token.text, slug)
   })
 }
 
@@ -155,7 +155,6 @@ function renderBody(body: string, slug: string, exactCopy = false, bodyButton?: 
       <ul key={key++} className={layoutStyles.article02}>
         {listBuffer.map((item, i) => (
           <li key={i} className={layoutStyles.article03}>
-            <span className={layoutStyles.article04} />
             <span className={layoutStyles.article05}>
               {inlineRender(item, slug, exactCopy)}
             </span>

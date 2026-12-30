@@ -1128,3 +1128,12 @@ footer.yos-footer-space { padding-top: clamp(4rem,8vw,7rem); padding-bottom: cla
 footer .yos-footer-inset { padding-left: clamp(1.25rem,3vw,2rem); padding-right: clamp(1.25rem,3vw,2rem); }
 .yos-footer-space .public-email-link { font-size: 0.875rem; }
 footer .yos-footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 2rem; }
+
+/* Shared link styles keep server-rendered pages compact without changing content. */
+@layer components {
+  .yos-footer-link { @apply text-white/55 font-normal no-underline hover:text-white transition-colors text-[0.875rem]; }
+  .yos-footer-label { @apply text-white/60 font-bold uppercase tracking-[0.25em] mb-5 text-[0.65rem]; }
+  .yos-footer-care-link { @apply text-white/70 text-sm no-underline hover:text-white; }
+  .yos-article-auto-link { @apply text-action-teal font-medium no-underline hover:text-dark-teal transition-colors border-b border-teal/30 hover:border-teal; }
+  .yos-article-link { @apply text-action-teal font-semibold underline underline-offset-4; }
+}

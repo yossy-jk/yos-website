@@ -29,11 +29,11 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <p className="text-white/60 font-bold uppercase tracking-[0.25em] mb-5 text-[0.65rem]">Services</p>
+            <p className="yos-footer-label">Services</p>
             <nav className="flex flex-col gap-3">
               {SERVICE_LINKS.map(link => (
                 <Link key={link.href} href={link.href}
-                  className="text-white/55 font-light no-underline hover:text-white transition-colors text-[0.875rem]">
+                  className="yos-footer-link">
                   {link.label}
                 </Link>
               ))}
@@ -41,13 +41,13 @@ export default function Footer() {
             <Link href="/commercial-construction" className="inline-flex min-h-11 items-center text-white/70 text-sm no-underline">Construction project management</Link>
             <Link href="/flourish" className="inline-flex min-h-11 items-center mt-5 text-teal font-semibold text-sm no-underline">Flourish workplace care</Link>
             <nav aria-label="Flourish services" className="flex flex-col gap-3 mt-3">
-              {FLOURISH_LINKS.map(link => <Link key={link.href} href={link.href} className="text-white/70 text-sm no-underline hover:text-white">{link.label}</Link>)}
+              {FLOURISH_LINKS.map(link => <Link key={link.href} href={link.href} className="yos-footer-care-link">{link.label}</Link>)}
             </nav>
           </div>
 
           {/* Resources */}
           <div>
-            <p className="text-white/60 font-bold uppercase tracking-[0.25em] mb-5 text-[0.65rem]">Resources</p>
+            <p className="yos-footer-label">Resources</p>
             <div className="flex flex-col gap-3">
               {[
                 { label: 'About', href: '/about' },
@@ -60,7 +60,7 @@ export default function Footer() {
                 { label: 'Contact', href: '/contact' },
               ].map(link => (
                 <Link key={link.href} href={link.href}
-                  className="text-white/55 font-light no-underline hover:text-white transition-colors text-[0.875rem]">
+                  className="yos-footer-link">
                   {link.label}
                 </Link>
               ))}
@@ -69,7 +69,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="text-white/60 font-bold uppercase tracking-[0.25em] mb-5 text-[0.65rem]">Get in touch</p>
+            <p className="yos-footer-label">Get in touch</p>
             <div className="flex flex-col gap-3">
               <PublicEmailLink email={CONTACT.email} className="text-white/80 font-light no-underline hover:text-white transition-colors py-1" />
               <a href={`tel:${CONTACT.phone.replace(/\D/g, '')}`}
