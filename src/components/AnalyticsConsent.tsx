@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
 import AdvertisingPrivacyChoices from '@/components/AdvertisingPrivacyChoices'
 import PrivacyEntryNotice from '@/components/PrivacyEntryNotice'
+import AdvertisingAudiences from '@/components/AdvertisingAudiences'
 import { saveAdvertisingChoices } from '@/lib/advertising-preferences'
 
 import { type Consent, STORAGE_KEY, CONSENT_EVENT, getAnalyticsConsent as getConsentSnapshot, setMemoryConsent } from '@/lib/analytics-consent'
@@ -85,6 +86,7 @@ export default function AnalyticsConsent() {
 
   return (
     <>
+      {hydrated && <AdvertisingAudiences />}
       {/* Analytics is on by default (opt-out). It stays off when declined or when the browser sends Global Privacy Control. */}
       {consent !== 'declined' && measurementPermitted && !paymentReceipt && <OptionalAnalytics />}
 

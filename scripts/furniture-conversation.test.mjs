@@ -7,7 +7,7 @@ import ts from 'typescript'
 // Execute the real form handler with synthetic state and delivery responses.
 // No browser network, provider call or real contact data is used.
 function formFixture(sendEnquiry, props = {}) {
-  const states = [], refs = [], tracked = []
+  const states = [], refs = [], tracked = [], audienceSuppressions = []
   let stateIndex = 0, refIndex = 0
   const exports = {}
   const jsx = (type, props) => ({ type, props })
@@ -23,6 +23,7 @@ function formFixture(sendEnquiry, props = {}) {
     './ContactForm.module.css': { default: {} },
     '@/lib/enquiry': { sendEnquiry },
     '@/lib/analytics': { trackConversion: (...args) => tracked.push(args) },
+    '@/lib/audience-runtime': { markAcceptedFurnitureEnquiry: () => audienceSuppressions.push(true) },
   }
   vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } }).outputText, {
     exports, require: name => { assert.ok(modules[name], name); return modules[name] },
@@ -35,7 +36,7 @@ function formFixture(sendEnquiry, props = {}) {
     descendants(tree).find(node => node.props?.name === name).props.onChange({ target: { value } }); tree = render()
   }
   let lastSubmit = tree.props.onSubmit
-  return { submit: () => { lastSubmit = render().props.onSubmit ?? lastSubmit; return lastSubmit({ preventDefault() {} }) }, tracked, render, chooseNeed: value => { descendants(render()).find(node => node.props?.name === 'projectNeed').props.onChange({ target: { value } }) } }
+  return { submit: () => { lastSubmit = render().props.onSubmit ?? lastSubmit; return lastSubmit({ preventDefault() {} }) }, tracked, audienceSuppressions, render, chooseNeed: value => { descendants(render()).find(node => node.props?.name === 'projectNeed').props.onChange({ target: { value } }) } }
 }
 
 test('concurrent and repeated accepted submissions generate one furniture lead without contact details', async () => {
@@ -45,7 +46,7 @@ test('concurrent and repeated accepted submissions generate one furniture lead w
   const pending = f.submit(); await f.submit()
   assert.equal(sends, 1)
   resolve({ ok: true, preview: false, reference: 'synthetic-reference' }); await pending; await f.submit()
-  assert.equal(sends, 1); assert.equal(f.tracked.length, 1)
+  assert.equal(sends, 1); assert.equal(f.tracked.length, 1); assert.equal(f.audienceSuppressions.length, 1)
   assert.equal(f.tracked[0][0], 'generate_lead')
   assert.equal(f.tracked[0][1].form_name, 'furniture_conversation')
   assert.equal(f.tracked[0][1].service, 'Furniture')
@@ -56,13 +57,13 @@ test('concurrent and repeated accepted submissions generate one furniture lead w
 test('failed enquiry can retry and does not emit a lead before acceptance', async () => {
   let sends = 0
   const f = formFixture(async () => ({ ok: ++sends > 1 }))
-  await f.submit(); assert.equal(f.tracked.length, 0)
+  await f.submit(); assert.equal(f.tracked.length, 0); assert.equal(f.audienceSuppressions.length, 0)
   await f.submit(); assert.equal(sends, 2); assert.equal(f.tracked.length, 1)
 })
 
 test('preview acceptance never creates a production lead', async () => {
   const f = formFixture(async () => ({ ok: true, preview: true }))
-  await f.submit(); assert.equal(f.tracked.length, 0)
+  await f.submit(); assert.equal(f.tracked.length, 0); assert.equal(f.audienceSuppressions.length, 0)
 })
 
 test('enquiry attribution accepts the public campaign path and strips private query data', async () => {

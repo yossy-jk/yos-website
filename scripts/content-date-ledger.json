@@ -201,8 +201,8 @@
   },
   "/privacy": {
     "date": "2026-12-30",
-    "hash": "d3870f3413edc877de687fc69da1eaa050f19a0f88d82ed3b156033f6ee38a86",
-    "provenance": "2026-12-30: review draft of separate Google and Meta advertising preferences, with both integrations inactive."
+    "hash": "815c07bc3b334c3624f83d8ac270ed7e251ff157634b4cb9f162c8165e60a67c",
+    "provenance": "Reviewed consented visitor-audience data flows and withdrawal wording."
   },
   "/refer": {
     "date": "2026-10-15",
