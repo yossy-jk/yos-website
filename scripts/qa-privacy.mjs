@@ -4,6 +4,8 @@ import assert from 'node:assert/strict'
 // First-visit and consent interactions have their own regression checks.
 export async function dismissPrivacyNotice(page) {
   if (!['127.0.0.1', 'localhost'].includes(new URL(page.url()).hostname)) return false
+  // Respect the active modal and its inert background; do not click through it.
+  if (await page.$('[aria-modal="true"]')) return false
   let close
   try { close = await page.waitForSelector('button[aria-label="Close privacy notice without allowing advertising"]', { visible: true, timeout: 1000 }) }
   catch (error) { if (error.name === 'TimeoutError') return false; throw error }
