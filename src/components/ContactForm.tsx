@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { sendEnquiry } from '@/lib/enquiry'
 import { trackConversion } from '@/lib/analytics'
+import { markAcceptedFurnitureEnquiry } from '@/lib/audience-runtime'
 
 const SERVICES = [
   'Leasing',
@@ -127,6 +128,7 @@ export default function ContactForm({ initialService, entryPage, fixedService = 
     setSubmitting(false)
     const emailAccepted = result.ok
     if (emailAccepted) {
+      if (!result.preview && fields.service === 'Furniture') markAcceptedFurnitureEnquiry()
       if (!result.preview) trackConversion('generate_lead', {
         service: fields.service,
         form_name: formName,

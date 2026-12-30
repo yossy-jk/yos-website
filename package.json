@@ -60,7 +60,7 @@
     "test:agent-markdown": "node --experimental-strip-types --test scripts/agent-markdown.test.mjs",
     "test:stamp-duty": "node --no-warnings --experimental-strip-types --test src/lib/stamp-duty.test.ts",
     "test:blog-listing": "node --no-warnings --experimental-strip-types --test src/lib/blog-listing.test.ts",
-    "test:advertising-consent": "node --test scripts/advertising-consent.test.mjs scripts/privacy-notice.test.mjs"
+    "test:advertising-consent": "node --test scripts/advertising-consent.test.mjs scripts/privacy-notice.test.mjs scripts/audience-runtime.test.mjs"
   },
   "dependencies": {
     "@fal-ai/client": "^1.10.1",
