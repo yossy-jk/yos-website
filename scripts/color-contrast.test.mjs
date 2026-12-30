@@ -93,7 +93,8 @@ test('blog cards use readable metadata, action links, and category badges', () =
   assert.match(blogLibrarySource, /'cleaning': 'bg-action-teal text-white'/)
   assert.match(blogLibrarySource, /'general': 'bg-readable-grey text-white'/)
   assert.doesNotMatch(blogArticleSource, /#9CA3AF|rgba\(255,255,255,0\.35\)/)
-  assert.match(blogArticleSource, /text-action-teal font-medium/)
+  assert.match(blogArticleSource, /className="yos-article-auto-link"/)
+  assert.match(globalsSource, /\.yos-article-auto-link\s*\{[^}]*@apply text-action-teal font-medium/)
   assert.match(contactFormSource, /text-readable-grey text-xs/)
 })
 
