@@ -96,3 +96,13 @@ test('withdrawal revokes the active provider, removes the visit marker and reloa
     else assert.equal(f.commands.at(-1)[2].ad_storage, 'denied')
   }
 })
+test('Meta download completion rechecks withdrawal before releasing native consent', () => {
+  const choices = { google: false, meta: true }
+  const f = fixture(meta, choices)
+  f.runtime.syncAudienceMembership()
+  f.scripts[0].onload()
+  assert.equal(f.window.fbq.queue.at(-1)[1], 'grant')
+  choices.meta = false
+  f.scripts[0].onload()
+  assert.equal(f.window.fbq.queue.at(-1)[1], 'revoke')
+})

@@ -55,6 +55,10 @@ function startMeta() {
   pixel()?.('init', META_ID)
   const script = document.createElement('script')
   script.async = true; script.src = 'https://connect.facebook.net/en_US/fbevents.js'
+  script.onload = () => {
+    // Recheck permission after download before releasing the native consent lock.
+    pixel()?.('consent', currentAdvertisingChoices().meta && safeContext('meta') && !knownEnquiry() ? 'grant' : 'revoke')
+  }
   document.head.appendChild(script)
 }
 
