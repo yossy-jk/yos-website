@@ -2,6 +2,7 @@
 import formStyles from './ContactForm.module.css'
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import FurnitureConversationBooking from './FurnitureConversationBooking'
 import { sendEnquiry } from '@/lib/enquiry'
 import { trackConversion } from '@/lib/analytics'
 import { markAcceptedFurnitureEnquiry } from '@/lib/audience-runtime'
@@ -149,6 +150,7 @@ export default function ContactForm({ initialService, entryPage, fixedService = 
         <p className="text-action-teal font-black text-lg mb-2">{receipt.preview ? 'Preview completed.' : 'Message received.'}</p>
         <p className="text-charcoal font-light text-sm">{receipt.preview ? 'This preview has not sent an email.' : 'Thank you. The YOS team will review what you need and contact you about the next step.'}</p>
         {receipt.reference && <p className="contact-reference">Enquiry reference: {receipt.reference}</p>}
+        {formName === 'furniture_conversation' && <FurnitureConversationBooking entryPage={entryPage} compact />}
         <p style={{ marginTop: 16 }}>Need to add something? <a href="tel:0240920733">Call (02) 4092 0733</a>{receipt.reference ? ' and quote your reference.' : '.'}</p>
       </div>
     )

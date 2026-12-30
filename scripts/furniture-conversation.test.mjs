@@ -21,6 +21,7 @@ function formFixture(sendEnquiry, props = {}) {
     },
     'next/link': { default: 'a' },
     './ContactForm.module.css': { default: {} },
+    './FurnitureConversationBooking': { __esModule: true, default: 'furniture-discovery' },
     '@/lib/enquiry': { sendEnquiry },
     '@/lib/analytics': { trackConversion: (...args) => tracked.push(args) },
     '@/lib/audience-runtime': { markAcceptedFurnitureEnquiry: () => audienceSuppressions.push(true) },
@@ -110,4 +111,20 @@ test('project stage reaches the enquiry but never conversion analytics', async (
   await f.submit()
   assert.match(payload.message, /Furniture project stage: Refurbishing existing space/)
   assert.doesNotMatch(JSON.stringify(f.tracked), /Refurbishing existing space/)
+})
+
+
+test('accepted furniture enquiries offer discovery booking without emitting another lead', async () => {
+  const descendants = node => !node || typeof node !== 'object' ? [] : [node, ...[node.props?.children].flat(Infinity).flatMap(descendants)]
+  const f = formFixture(async () => ({ ok: true, reference: 'synthetic-reference' }))
+  assert.equal(descendants(f.render()).filter(node => node.type === 'furniture-discovery').length, 0)
+  await f.submit()
+  const booking = descendants(f.render()).find(node => node.type === 'furniture-discovery')
+  assert.equal(booking.props.entryPage, '/furniture/newcastle-maitland')
+  assert.equal(f.tracked.length, 1)
+  assert.equal(f.tracked[0][0], 'generate_lead')
+
+  const other = formFixture(async () => ({ ok: true }), { formName: 'contact_enquiry' })
+  await other.submit()
+  assert.equal(descendants(other.render()).filter(node => node.type === 'furniture-discovery').length, 0)
 })

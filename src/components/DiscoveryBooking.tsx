@@ -5,7 +5,7 @@ import { DISCOVERY_BOOKING_URL } from '@/lib/constants'
 
 const EMBED_URL = 'https://bookings.cloud.microsoft/owa/calendar/YourOfficeSpaceDiscovery2@NETORG18778963.onmicrosoft.com/bookings/?ismsaljsauthenabled'
 
-export default function DiscoveryBooking({ label = 'Book a Clarity Call' }: { label?: string }) {
+export default function DiscoveryBooking({ label = 'Book a Clarity Call', compact = false }: { label?: string; compact?: boolean }) {
   const [open, setOpen] = useState(false)
   const modal = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLAnchorElement>(null)
@@ -29,13 +29,13 @@ export default function DiscoveryBooking({ label = 'Book a Clarity Call' }: { la
   return (
     <div className="discovery-booking" data-discovery-booking>
       <p className="discovery-booking-title">Prefer to choose a time?</p>
-      <p className="discovery-booking-intro">Book a 15-minute initial discovery meeting on Microsoft Teams to discuss your workplace needs, timing and next step.</p>
+      {!compact && <p className="discovery-booking-intro">Book a 15-minute initial discovery meeting on Microsoft Teams to discuss your workplace needs, timing and next step.</p>}
       <a ref={trigger} className="discovery-booking-link" href={DISCOVERY_BOOKING_URL} target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" onClick={event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
         event.preventDefault()
         setOpen(true)
       }}>{label}</a>
-      <p className="discovery-booking-note">Choose an available time in Joe Kelley’s Microsoft Bookings calendar and complete Microsoft’s confirmation to book your appointment.</p>
+      {!compact && <p className="discovery-booking-note">Choose an available time in Joe Kelley’s Microsoft Bookings calendar and complete Microsoft’s confirmation to book your appointment.</p>}
       {open && (
         <dialog ref={modal} className="discovery-dialog" aria-labelledby={titleId} aria-describedby={descriptionId} onCancel={event => { event.preventDefault(); setOpen(false) }} onClose={() => setOpen(false)}>
           <div className="discovery-dialog-header">
