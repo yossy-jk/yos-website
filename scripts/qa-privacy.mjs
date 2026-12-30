@@ -11,8 +11,12 @@ export async function dismissPrivacyNotice(page) {
   catch (error) { if (error.name === 'TimeoutError') return false; throw error }
   const readAdvertising = () => { try { return localStorage.getItem('yos_advertising_choices_v1') } catch { return null } }
   const before = await page.evaluate(readAdvertising)
+  // The homepage guide can open while the notice selector is resolving.
+  // Never click through its newly inert background or wait for a blocked click.
+  if (await page.$('[aria-modal="true"]')) return false
   await close.click()
-  await page.waitForSelector('#privacy-entry-heading', { hidden: true })
+  await page.waitForFunction(() => !document.querySelector('#privacy-entry-heading') || Boolean(document.querySelector('[aria-modal="true"]')))
+  if (await page.$('#privacy-entry-heading')) return false
   assert.equal(await page.evaluate(readAdvertising), before, 'Closing the notice must not grant advertising permission')
   return true
 }
