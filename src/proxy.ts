@@ -53,6 +53,9 @@ export function proxy(req: NextRequest) {
   // first-page Markdown. Keep its canonical in sync and serve its actual HTML.
   if (['GET', 'HEAD'].includes(req.method) && (pathname === '/blog' || alias === '/blog')) {
     const archivePath = blogListingHref(blogListingFilter(blogQueryFromUrl(req.nextUrl.searchParams), BLOG_CLUSTERS))
+    if (pathname === '/blog' && req.nextUrl.searchParams.getAll('topic').length === 1 && req.nextUrl.searchParams.get('topic') === 'commercial-cleaning-newcastle') {
+      return NextResponse.redirect(new URL(archivePath, req.url), 308)
+    }
     if (archivePath !== '/blog') {
       if (alias !== null) return new NextResponse('Not found', { status: 404, headers: { 'X-Robots-Tag': 'noindex' } })
       const response = NextResponse.next()
