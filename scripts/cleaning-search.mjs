@@ -1,3 +1,4 @@
+import { dismissPrivacyNotice } from './qa-privacy.mjs'
 import puppeteer from 'puppeteer'
 import axe from 'axe-core'
 import assert from 'node:assert/strict'
@@ -23,6 +24,7 @@ try {
       else request.continue()
     })
     const response = await page.goto(base + path, { waitUntil: 'networkidle2' })
+    await dismissPrivacyNotice(page);
     assert.equal(response.status(), 200)
     await page.evaluate(() => document.fonts.ready)
     const data = await page.evaluate(() => ({

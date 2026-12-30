@@ -1,3 +1,4 @@
+import { dismissPrivacyNotice } from './qa-privacy.mjs'
 import puppeteer from 'puppeteer'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
@@ -37,6 +38,7 @@ try{
  }
  await preparePage(1440)
  await page.goto(base,{waitUntil:'domcontentloaded'})
+ await dismissPrivacyNotice(page);
  const report=await page.evaluate(async seeds=>{
   const xml=await (await fetch('/sitemap.xml')).text();const sitemap=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
   const queue=[...new Set([...seeds,...sitemap])],rows=[],docs=new Map(),checked=new Set();
@@ -78,6 +80,7 @@ try{
   })
   const logoRequest=logoPage.waitForRequest(isLogo,{timeout:30000})
   await logoPage.goto(base+'/furniture',{waitUntil:'domcontentloaded'})
+  await dismissPrivacyNotice(logoPage);
   await logoPage.evaluate(()=>document.fonts.ready)
   const logoImage=await logoPage.$('img[alt="Dynamic Business Technologies client logo"]')
   assert.ok(logoImage,'The confirmed boardroom project logo is present')
@@ -107,6 +110,7 @@ try{
   // All pages permit only same-origin GETs. Forms and external services stay untouched.
   for(const legacy of ['/lease-review','/leaseintel','/eof-group/lease-review']) {
    const response=await page.goto(base+legacy,{waitUntil:'networkidle2'})
+   await dismissPrivacyNotice(page);
    assert.equal(new URL(page.url()).pathname,'/lease-health-check',`${legacy}: must reach the consolidated Health Check`)
    assert.equal(response.request().redirectChain()[0]?.response()?.status(),308,`${legacy}: permanent redirect required`)
    assert.ok(await page.$('main form input'),`${legacy}: Health Check form is available`)
@@ -122,6 +126,7 @@ try{
    }
    console.log(`CHECK ${route} → ${href} @ ${width}px`)
    await page.goto(base+route,{waitUntil:'networkidle2'})
+   await dismissPrivacyNotice(page);
    await settleLayout()
    await dismissConsent()
    let selector=`main a[href=${JSON.stringify(href)}]`
@@ -162,6 +167,7 @@ try{
   }
   // Shared navigation and search must lead to the correct public page/form at both sizes.
   await page.goto(base,{waitUntil:'networkidle2'})
+  await dismissPrivacyNotice(page);
   await dismissConsent()
   if(width<1280) {
    await page.click('button[aria-label="Open menu"]')
@@ -173,6 +179,7 @@ try{
   await page.waitForFunction(()=>location.pathname==='/contact'&&location.hash==='#contact-enquiry'&&document.querySelector('#contact-name')?.getBoundingClientRect().top<900)
   assert.equal(await page.$eval('input[name="service"]',e=>e.value),'')
   await page.goto(base,{waitUntil:'networkidle2'})
+  await dismissPrivacyNotice(page);
   const search=await page.evaluateHandle(()=>[...document.querySelectorAll('button[aria-label="Search"]')].find(e=>e.getBoundingClientRect().width>0))
   await search.asElement().click()
   await page.type('input[aria-label="Search services, tools and articles"]','plant')
@@ -181,10 +188,12 @@ try{
   await page.waitForFunction(()=>location.pathname==='/flourish/office-plant-hire-newcastle')
   interactions.push({width,action:'Navigation enquiry and search destinations'})
   await page.goto(base+'/contact?service=cleaning#contact-enquiry',{waitUntil:'networkidle2'})
+  await dismissPrivacyNotice(page);
   assert.equal(await page.$eval('input[name="service"]',e=>e.value),'Cleaning')
   assert.ok(await page.$eval('#contact-name',e=>e.getBoundingClientRect().top<900))
   await page.screenshot({path:`${out}/contact-${width}.png`})
   await page.goto(base+'/market-snapshot',{waitUntil:'networkidle2'})
+  await dismissPrivacyNotice(page);
   await dismissConsent()
   await page.evaluate(()=>document.querySelector('dialog[open] button[aria-label="Close"]')?.click())
   const updatesTrigger=await page.$('main button[data-market-updates-trigger]')

@@ -200,9 +200,9 @@
     "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
   },
   "/privacy": {
-    "date": "2026-12-16",
-    "hash": "094c194a9d9559b2e568dc4ff9d681c88f03743b3e209c4a26ed4028c6822781",
-    "provenance": "Existing page source Git date, not build time. Metadata and imports excluded from change signature."
+    "date": "2026-12-30",
+    "hash": "d3870f3413edc877de687fc69da1eaa050f19a0f88d82ed3b156033f6ee38a86",
+    "provenance": "2026-12-30: review draft of separate Google and Meta advertising preferences, with both integrations inactive."
   },
   "/refer": {
     "date": "2026-10-15",

@@ -1,3 +1,4 @@
+import { dismissPrivacyNotice } from './qa-privacy.mjs'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
@@ -31,6 +32,7 @@ try {
     await page.setRequestInterception(true)
     page.on('request', request => request.method() === 'POST' ? request.abort() : request.continue())
     await page.goto(base, { waitUntil: 'networkidle2' })
+    await dismissPrivacyNotice(page);
     const store = await page.$eval('.yos-mobile-quick-actions .yos-furniture-store', element => ({ href: element.href, top: element.getBoundingClientRect().top, bottom: element.getBoundingClientRect().bottom, height: element.getBoundingClientRect().height }))
     assert.equal(store.href, 'https://www.yourofficefurniture.com.au/')
     assert.ok(store.top >= 72 && store.bottom <= 128 && store.height >= 44, 'Furniture Store is visible and tappable in the mobile header.')
@@ -103,6 +105,7 @@ try {
       await page.waitForFunction(() => location.pathname === '/contact' && location.hash === '#contact-enquiry' && document.querySelector('#contact-name')?.getBoundingClientRect().top < innerHeight)
     }
     await page.goto(base, { waitUntil: 'networkidle2' })
+    await dismissPrivacyNotice(page);
     await openMenu()
     await page.setViewport({ width: 1440, height: 900 })
     await page.waitForFunction(() => document.querySelector('#mobile-navigation-menu').hidden && !document.querySelector('main').inert)

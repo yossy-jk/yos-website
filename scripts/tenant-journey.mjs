@@ -1,3 +1,4 @@
+import { dismissPrivacyNotice } from './qa-privacy.mjs'
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync, existsSync } from "node:fs";
@@ -77,6 +78,7 @@ try {
     });
     for (const route of routes) {
       const res = await p.goto(base + route, { waitUntil: "networkidle2" });
+      await dismissPrivacyNotice(p);
       assert.equal(res.status(), 200, route);
       assert.equal(await p.$$eval("h1", (x) => x.length), 1, route);
       assert.ok(
@@ -120,6 +122,7 @@ try {
         });
     }
     await p.goto(base + "/tenant-rep", { waitUntil: "networkidle2" });
+    await dismissPrivacyNotice(p);
     assert.equal(await p.$('[data-tenant-deferred="time"] input'), null);
     assert.equal(await p.$('[data-tenant-deferred="health"] input'), null);
     await p.$eval('[data-tenant-deferred="time"]', (e) => e.scrollIntoView({ block: "center" }));
@@ -135,6 +138,7 @@ try {
     await p.addScriptTag({ content: axe.source });
     assert.deepEqual(await p.evaluate(async () => (await axe.run(document.querySelector("main"))).violations.map(v => v.id)), []);
     await p.goto(base + "/tenant-rep/packages", { waitUntil: "networkidle2" });
+    await dismissPrivacyNotice(p);
     await p.type("#tenant-area", "250");
     assert.equal(
       await p.$eval(".tenant-package.is-selected h3", (e) => e.textContent),
@@ -144,6 +148,7 @@ try {
     await p.goto(base + "/tools/time-cost-calculator", {
       waitUntil: "networkidle2",
     });
+    await dismissPrivacyNotice(p);
     await p.$eval("#hourly-false", (e) =>
       e.scrollIntoView({ block: "center" }),
     );
@@ -159,6 +164,7 @@ try {
     await p.goto(base + "/tools/lease-cost-calculator", {
       waitUntil: "networkidle2",
     });
+    await dismissPrivacyNotice(p);
     await p.click("form button[type=submit]");
     await p.waitForSelector(".tenant-result-main");
     assert.equal(
@@ -167,6 +173,7 @@ try {
     );
     assert.equal(posts.length, 0);
     await p.goto(base + "/tools/critical-dates", { waitUntil: "networkidle2" });
+    await dismissPrivacyNotice(p);
     await p.evaluate(() => {
       const e = document.querySelector("#lease-start");
       const setter = Object.getOwnPropertyDescriptor(
@@ -184,6 +191,7 @@ try {
     );
     assert.ok(decodeURIComponent(href).includes("DTSTART;VALUE=DATE:20290414"));
     await p.goto(base + "/tenant-rep/guarantee", { waitUntil: "networkidle2" });
+    await dismissPrivacyNotice(p);
     await p.click("form button[type=submit]");
     await p.waitForFunction(() =>
       [...document.querySelectorAll("dd")].some(
@@ -200,6 +208,7 @@ try {
         "/lease-health-check?utm_source=linkedin&utm_campaign=lease-costs&package=platinum",
       { waitUntil: "networkidle2" },
     );
+    await dismissPrivacyNotice(p);
     assert.equal(await p.$("#health_check-name"), null, "Contact details belong at the end");
     await p.select("#health-intent", "buy");
     await p.click("form button[type=submit]");
@@ -266,6 +275,7 @@ try {
     await p.waitForFunction(() => document.querySelector('h3[tabindex="-1"]')?.textContent.includes("Your request was received"));
     unavailable = false;
     await p.goto(base + "/refer", { waitUntil: "networkidle2" });
+    await dismissPrivacyNotice(p);
     await p.type("#referral-name", "QA Referrer");
     await p.type("#referral-email", "qa@example.invalid");
     await p.type("#referral-referredBusiness", "Referred Business");
@@ -289,6 +299,7 @@ try {
   const sitemap = await p.content();
   assert.ok(sitemap.includes("/tenant-rep/packages"));
   const draft = await p.goto(base + "/insights/lease-costs/cost-of-diy-office-search");
+  await dismissPrivacyNotice(p);
   assert.equal(draft.status(), 404, "Unpublished article templates must not go live");
   writeFileSync(
     out + "/report.json",
