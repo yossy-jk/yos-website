@@ -12,6 +12,9 @@ try {
   for (const source of ['none', 'google', 'meta', 'gpc', 'withdraw']) {
     const context = await browser.createBrowserContext()
     const page = await context.newPage()
+    // Representative regular-browser UA for isolated SDK QA; measurement remains blocked.
+    // Meta intentionally suppresses the default HeadlessChrome test UA.
+    await page.setUserAgent((await browser.userAgent()).replace('HeadlessChrome/', 'Chrome/'))
     const requests = [], errors = []
     await page.evaluateOnNewDocument((source) => {
       localStorage.setItem('yos_analytics_consent', 'declined')
