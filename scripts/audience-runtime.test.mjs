@@ -106,3 +106,15 @@ test('Meta download completion rechecks withdrawal before releasing native conse
   f.scripts[0].onload()
   assert.equal(f.window.fbq.queue.at(-1)[1], 'revoke')
 })
+
+
+test('Google aggregate ad parameters qualify only with a valid click context and cannot cross into Meta', () => {
+  const aggregate = '&gad_source=1&gad_campaignid=24685116907'
+  assert.equal(policy.audienceEntrySource(google + aggregate), 'google')
+  assert.equal(policy.audienceEntrySource(google.replace('gclid=', 'gbraid=') + aggregate), 'google')
+  for (const suffix of ['&gad_source=email@example.invalid', '&gad_campaignid=private_project', '&gad_source=', '&gad_campaignid=123456789012345678901', '&gad_source=1&gad_source=2']) {
+    assert.equal(policy.audienceEntrySource(google + suffix), null)
+  }
+  assert.equal(policy.audienceEntrySource(landing + '?gad_source=1&gad_campaignid=24685116907'), null)
+  assert.equal(policy.audienceEntrySource(meta + aggregate), null)
+})

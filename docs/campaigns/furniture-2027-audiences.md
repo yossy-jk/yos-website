@@ -12,7 +12,7 @@
 
 Separate, versioned Google and Meta choices are required. Missing, expired, malformed or withdrawn consent, Global Privacy Control and non-production origins fail closed. An analytics acceptance is not advertising permission. Advertising permission cannot override an analytics opt-out. Closing the notice grants nothing.
 
-Google entry context is the exact furniture campaign landing page with an opaque gclid, gbraid or wbraid. Optional source and medium must match google/cpc, and any campaign label must be furniture_2027. These markers are acquisition context, not proof of billed advertising attribution. Do not interpret a synthetic diagnostic marker as a real ad click.
+Google entry context is the exact furniture campaign landing page with an opaque gclid, gbraid or wbraid. Optional gad_source and gad_campaignid values must be bounded numeric identifiers; they never qualify a visit without a valid click marker and are not stored in the session marker. Google documents these automatically appended aggregate parameters at https://support.google.com/google-ads/answer/16193746. Optional source and medium must match google/cpc, and any campaign label must be furniture_2027. These markers are acquisition context, not proof of billed advertising attribution. Do not interpret a synthetic diagnostic marker as a real ad click.
 
 Meta entry context is that exact landing page with utm_source=meta, utm_medium=paid_social and utm_campaign=furniture_2027. An optional opaque fbclid is allowed. Conflicting platforms, duplicate parameters, other query keys or fragments fail qualification. Meta also refuses query-bearing referrers. No organic browsing history is backfilled.
 

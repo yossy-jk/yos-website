@@ -43,7 +43,7 @@ try {
         return request.abort()
       } catch (error) { console.error(JSON.stringify({ source, requestHost: url.hostname, error: error.message })); return request.abort() }
     })
-    const query = source === 'google' ? '?gclid=synthetic_test_click_12345' : '?utm_source=meta&utm_medium=paid_social&utm_campaign=furniture_2027'
+    const query = source === 'google' ? '?gclid=synthetic_test_click_12345&gad_source=1&gad_campaignid=24685116907' : '?utm_source=meta&utm_medium=paid_social&utm_campaign=furniture_2027'
     await page.goto(origin + '/furniture/newcastle-maitland' + query, { waitUntil: 'domcontentloaded', timeout: 180000 })
     if (!['none', 'gpc'].includes(source)) await page.waitForFunction((source) => document.querySelector(source === 'google' ? 'script[src*="gtm.js"]' : 'script[src*="fbevents.js"]'), { timeout: 120000 }, source)
     const emissionDeadline = Date.now() + 120000
