@@ -17,7 +17,7 @@ jobs:
   verify:
     name: Security, accessibility, brand, lint, audit and build
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       PUPPETEER_SKIP_DOWNLOAD: 'true'
     steps:
@@ -78,6 +78,7 @@ jobs:
           QA_BASE=http://127.0.0.1:3102 QA_OUT=screenshots/tenant-journey npm run test:tenant-journey-ui
           QA_BASE=http://127.0.0.1:3102 node scripts/lease-check-flow.mjs
           QA_BASE=http://127.0.0.1:3102 node scripts/catalogue-flow.mjs
+          AUDIENCE_QA_BASE=http://127.0.0.1:3102 node scripts/audience-native-ui.mjs > screenshots/audience-native-qa.json
           node scripts/screenshot.mjs http://127.0.0.1:3102
 
       - name: Upload visual QA evidence

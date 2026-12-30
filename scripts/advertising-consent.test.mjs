@@ -18,7 +18,7 @@ test('providers are independent and Global Privacy Control overrides both',()=>{
  const record=rules.serialiseAdvertisingChoices({google:true,meta:false},now)
  assert.deepEqual(plain(rules.parseAdvertisingChoices(record,now)),{google:true,meta:false})
  assert.deepEqual(plain(rules.parseAdvertisingChoices(record,now,true)),{google:false,meta:false})
- assert.deepEqual(plain(rules.ADVERTISING_INTEGRATIONS_ACTIVE),{google:false,meta:false})
+ assert.deepEqual(plain(rules.ADVERTISING_INTEGRATIONS_ACTIVE),{google:true,meta:true})
 })
 function fixture(gpc=false,storageFails=false) {
  let stored='',cookies='_gcl_au=synthetic; _gac_UA=synthetic; _fbp=synthetic; _ga=keep'

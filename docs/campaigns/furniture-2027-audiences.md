@@ -1,50 +1,41 @@
-# Furniture 2027 visitor audiences, prepared for review
+# YOS furniture campaign visitor audiences
 
-Status: proposed rules only. No audience, pixel, advertising consent setting or live campaign has been changed by this branch.
+## Verified destinations
 
-Keep Meta and Google visitors in separate audiences. Audience membership does not itself prove a qualified lead. No guaranteed audience delivery or minimum audience size is assumed.
+- YOS only: https://www.yourofficespace.au/furniture/newcastle-maitland.
+- Google Ads account 112-730-8680. Audience 9529008239, YOS Furniture 2027 - Google ad visitors - 30 days. Dedicated remarketing-only destination AW-17900242122/oTTjCI-bhtgdEMqJwNdC. It is not the primary furniture enquiry conversion and sends no invented value or revenue.
+- Meta portfolio Your Office Group, 1184685237710114. Ad account 1680580427146501. Dataset 2106158563431119, YOS Website - Consented Advertising. Audience YOS 2027 - Meta ad visitors - 30 days, 30-day retention, from this dedicated source.
+- Meta creation and audience success confirmations were observed on 30 December 2026. Automatic Conversions API was unchecked at creation. Automatic matching, automatic events and automatic page/product details are off. Only yourofficespace.au and its subdomains are allowed as event sources.
+- Your Office Furniture is on hold. No YOF code, Shopify pixel, catalogue, audience or customer data is included.
 
-## Meta audience
+## Consent and entry qualification
 
-Name: YOS Furniture 2027, Meta ad visitors, 30 days.
-Destination: /furniture/newcastle-maitland with utm_source=meta, utm_medium=paid_social, utm_campaign=furniture_2027.
-Rule: an advertising-consented, platform-supported campaign visit event for that exact campaign. Confirm the Meta dataset and account before implementation. Do not include organic visitors or all website visitors by default.
-Exclude accepted furniture enquiries where the corresponding consented event is available. A calendar click is not an enquiry or completed booking.
+Separate, versioned Google and Meta choices are required. Missing, expired, malformed or withdrawn consent, Global Privacy Control and non-production origins fail closed. An analytics acceptance is not advertising permission. Advertising permission cannot override an analytics opt-out. Closing the notice grants nothing.
 
-## Google audience
+Google entry context is the exact furniture campaign landing page with an opaque gclid, gbraid or wbraid. Optional gad_source and gad_campaignid values must be bounded numeric identifiers; they never qualify a visit without a valid click marker and are not stored in the session marker. Google documents these automatically appended aggregate parameters at https://support.google.com/google-ads/answer/16193746. Optional source and medium must match google/cpc, and any campaign label must be furniture_2027. These markers are acquisition context, not proof of billed advertising attribution. Do not interpret a synthetic diagnostic marker as a real ad click.
 
-Name: YOS Furniture 2027, Google ad visitors, 30 days.
-Use the actual linked Google Ads campaign identity and GA4 session campaign/source criteria, not the presence of a query parameter alone. Preserve existing auto-tagging. Do not change the live campaign URLs or tracking templates as part of this preview.
-Exclude accepted furniture enquiries where the consented corresponding event is available. Do not count button clicks as confirmed enquiries.
+Meta entry context is that exact landing page with utm_source=meta, utm_medium=paid_social and utm_campaign=furniture_2027. An optional opaque fbclid is allowed. Conflicting platforms, duplicate parameters, other query keys or fragments fail qualification. Meta also refuses query-bearing referrers. No organic browsing history is backfilled.
 
-## Consent and verification prerequisites
+Only after provider permission does the browser retain a fixed provider label, visit time and queued-event state for at most 30 minutes. It does not retain raw click IDs or complete URLs in the audience marker. Native advertising tools may receive the qualified campaign URL and click ID. No form fields, contact details, free-text briefs or project selections are passed as event payloads. All other query fields fail entry qualification.
 
-The existing GoogleAnalytics component denies ad_storage, ad_user_data and ad_personalization, and disables Google signals and personalisation signals. AnalyticsConsent updates analytics_storage only. An analytics acceptance must not be repurposed as advertising consent.
+Google uses the existing single GTM runtime, with its separate verified Ads destination. The existing empty published GTM container is not replaced with older unpublished draft tags. Meta uses its verified dataset, automatic configuration off before initialisation, and one targeted PageView per qualifying visit. No no-script pixel is installed.
 
-Before collection: provide a separate optional advertising consent choice, explain Meta and Google advertising purposes and withdrawal in the privacy notice, verify the correct Ads, GA4, GTM and Meta dataset accounts, inspect actual GTM tags for duplication, and test both acceptance and rejection. Decline or withdrawal must stop advertising collection. No email, phone, name, free-text brief or project selection goes into audience events. No retrospective identification or backfill of anonymous browsing.
+Withdrawal removes pending advertising commands, revokes provider permission, clears accessible advertising cookies and reloads any active advertising runtime. Private-page navigation also shuts down an active audience runtime. Consent is checked before every membership command and on a five-second expiry/GPC timer.
 
-Use a fixed allowlisted campaign marker if a campaign event is needed. Do not store or forward raw query strings, fragments or personal information. Campaign markers indicate acquisition context, not verified advertising attribution on their own.
+## Enquiries and campaign activation
 
-Validate one event per eligible visit, consent changes, enquiry exclusion and absence of events on previews. Only then create the separate provider audiences and verify membership diagnostics. Retargeting ad activation and any Meta budget are separate decisions; this branch does not change the Google budget or launch Meta ads.
+An accepted, non-preview furniture enquiry sets a local no-contact-details suppression marker and clears the visit marker. Failed delivery, preview forms and calendar clicks do not do this. No fake lead conversion is emitted for audience membership.
 
-## Consent controls preparation, 30 December 2026
+This local suppression stops future membership events; it does not retroactively remove an existing provider member. Before any retargeting ad is launched, configure and verify provider-side accepted-enquiry exclusions or an approved suppression process. Do not claim that clearing browser cookies removes historical provider data.
 
-The separate consent preview adds versioned local browser preferences, independent provider choices, 180-day expiry, missing/invalid record denial, Global Privacy Control override, same-page withdrawal and cross-tab withdrawal. Analytics opt-out remains separate and unchanged. Preferences contain only version, savedAt and two booleans. Neither advertising integration is activated. The UI and privacy policy state that these preference controls do not activate provider advertising collection. A complete claim about all deployed tags requires the separate GTM review.
+Both visitor audiences remain unused by ads. Creating or populating them does not authorise new ad campaigns, customer-list uploads, lookalikes or budget changes. No retargeting ads are enabled by this release.
 
-No Meta pixel ID is guessed or added. No Google personalisation grant or Google signals is enabled. No provider audience, customer list or retargeting campaign is created by this code. Preview choices do not carry to the production origin.
+## Validation and release
 
-Before activation, the correct GTM container must be inspected for all existing ad tags and duplicate loaders. Google recommends a GTM consent template with setDefaultConsentState and updateConsentState, not treating queued gtag updates as the entire GTM enforcement mechanism. The existing Google loader is unchanged; the preview never grants advertising consent. Future provider integration must load and send only after its own permission, honour private-route exclusions and GPC, and stop collection on expiry and withdrawal. Meta account, dataset and actual deployed pixel behaviour remain unverified pending sign-in.
+Automated tests execute the actual source and form handler with synthetic state. They cover independent providers, consent/GPC/expiry, wrong source, malicious URLs, duplicate prevention, analytics opt-out, accepted-enquiry suppression and preview exclusions.
 
-Verification includes synthetic expiry/malformed record tests, independent choices, GPC, blocked storage, same-page and cross-tab revocation, and mobile/desktop accessibility. No real visitor events or enquiries are used in these tests.
+scripts/audience-native-ui.mjs tests native vendor libraries in an isolated browser against a local production build. Every measurement request is intercepted, so synthetic browser QA cannot create real provider members or conversions. Native-request evidence is distinct from provider ingestion and eventual audience size. A live diagnostic check after deployment must be recorded separately; platform population and eligibility may be delayed or below privacy thresholds.
 
-Primary reference: https://developers.google.com/tag-platform/security/guides/consent (reviewed 30 December 2026). Meta developer consent documentation could not be fetched in this session and must be verified during dataset qualification. Do not describe the provider integration as complete.
+Deploy only after the required repository checks pass. Verify the published privacy controls and native tag identities, then inspect provider diagnostics. Rollback: revert the audience-runtime release; the independent consent controls from PR #247 remain available. Revoke any active SDK before leaving a live integration off. Never publish unrelated GTM draft tags as a rollback or repair.
 
-The current Google loader is mounted inside OptionalAnalytics. Before future activation, separate the advertising-loader gate from analytics permission so an advertising choice cannot override an analytics opt-out, and an analytics choice cannot imply advertising permission. Check browser requests and provider diagnostics rather than relying on preferences alone.
-
-## Compact first-visit notice, review revision
-
-The notice offers equally prominent Accept all and Reject optional actions, plus Manage choices and an accessible close button. Closing or managing the notice acknowledges only that the notice was seen; it never grants advertising permission. Explicit Accept all records analytics plus Google and Meta choices; Reject optional denies all three. Existing analytics opt-out behaviour is retained until a visitor makes a choice, and GPC remains overriding. No provider is activated by this revision.
-
-The owner requested automatic analytics and advertising. Automatic advertising permission has not been implemented or represented as compliant merely because a popup is shown. The proposed review version uses explicit advertising choices. Any alternative opt-out approach requires assessment of actual data flows, applicable visitor jurisdictions and provider policies before implementation. Google requires prior consent for personalised advertising for EEA, UK and Swiss users. OAIC guidance says notice alone does not establish consent.
-
-References: https://www.oaic.gov.au/privacy/your-privacy-rights/your-personal-information/consent-to-the-handling-of-personal-information and https://www.google.com/about/company/user-consent-policy-help/ (reviewed 30 December 2026).
+Primary references reviewed: https://developers.google.com/tag-platform/security/guides/consent and https://developers.facebook.com/documentation/meta-pixel/advanced. Native setup snippets and current dataset options were additionally checked in the authenticated provider interfaces.

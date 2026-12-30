@@ -1,4 +1,4 @@
-// Provider consent is distinct from analytics. No advertising integrations are activated here.
+// Provider consent is distinct from analytics. Runtime collection has separate origin and campaign gates.
 export const ADVERTISING_STORAGE_KEY = 'yos_advertising_choices_v1'
 export const ADVERTISING_CONSENT_EVENT = 'yos-advertising-consent-changed'
 export const ADVERTISING_POLICY_VERSION = 1
@@ -20,5 +20,5 @@ export function serialiseAdvertisingChoices(choices: AdvertisingChoices, now = D
   return JSON.stringify({ version: ADVERTISING_POLICY_VERSION, savedAt: now, google: choices.google === true, meta: choices.meta === true })
 }
 
-// Deliberately inactive until the provider accounts, GTM consent template and tags are reviewed.
-export const ADVERTISING_INTEGRATIONS_ACTIVE = { google: false, meta: false } as const
+// Provider identities are verified. Consent alone never qualifies an organic visit.
+export const ADVERTISING_INTEGRATIONS_ACTIVE = { google: true, meta: true } as const
