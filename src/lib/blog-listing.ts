@@ -14,6 +14,11 @@ export function blogQueryFromUrl(params: URLSearchParams): BlogQuery {
 }
 
 export function blogListingFilter(query: BlogQuery, topics: readonly Topic[]) {
+  // Cleaning's topic archive duplicates its complete service division.
+  // Keep one collection URL as new cleaning articles are published.
+  if (query.topic === 'commercial-cleaning-newcastle') {
+    query = { ...query, topic: undefined, division: 'cleaning' }
+  }
   const division = typeof query.division === 'string' && (BLOG_DIVISIONS as readonly string[]).includes(query.division) ? query.division : undefined
   const topic = typeof query.topic === 'string' ? topics.find(item => item.id === query.topic) : undefined
   const requestedPage = typeof query.page === 'string' && /^[1-9]\d*$/.test(query.page) && Number.isSafeInteger(Number(query.page)) ? Number(query.page) : 1
