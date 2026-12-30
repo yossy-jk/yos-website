@@ -48,10 +48,11 @@ function startMeta() {
     fbq.queue = []; fbq.push = fbq; fbq.loaded = true; fbq.version = '2.0'
     target.fbq = fbq; target._fbq = fbq
   }
-  pixel()?.('consent', 'revoke')
+  // This SDK is created only after explicit Meta permission. A queued revoke would
+  // pause native queue processing before its later grant can be reached.
+  pixel()?.('consent', 'grant')
   pixel()?.('set', 'autoConfig', false, META_ID)
   pixel()?.('init', META_ID)
-  pixel()?.('consent', 'grant')
   const script = document.createElement('script')
   script.async = true; script.src = 'https://connect.facebook.net/en_US/fbevents.js'
   document.head.appendChild(script)
