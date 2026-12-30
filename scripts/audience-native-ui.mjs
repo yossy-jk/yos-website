@@ -40,6 +40,7 @@ try {
     })
     const query = source === 'google' ? '?gclid=synthetic_test_click_12345' : '?utm_source=meta&utm_medium=paid_social&utm_campaign=furniture_2027'
     await page.goto(origin + '/furniture/newcastle-maitland' + query, { waitUntil: 'domcontentloaded', timeout: 180000 })
+    if (!['none', 'gpc'].includes(source)) await page.waitForFunction((source) => document.querySelector(source === 'google' ? 'script[src*="gtm.js"]' : 'script[src*="fbevents.js"]'), { timeout: 120000 }, source)
     await new Promise(resolve => setTimeout(resolve, 6000))
     const state = await page.evaluate(() => ({ href: location.href, consent: localStorage.getItem('yos_advertising_choices_v1'), scripts: [...document.scripts].map(s => s.src).filter(Boolean), body: document.body.innerText.slice(-300), marker: sessionStorage.getItem('yos_consented_ad_visit_v1'), google: [...document.scripts].filter(script => script.src.includes('gtm.js')).length, meta: [...document.scripts].filter(script => script.src.includes('fbevents.js')).length }))
     console.error(JSON.stringify({source, googleScripts: state.google, metaScripts: state.meta, errorCount: errors.length}))
