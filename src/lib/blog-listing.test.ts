@@ -33,3 +33,13 @@ test('middleware and page agree on repeated and unrecognised query parameters', 
   assert.deepEqual(query, { division: ['furniture', 'cleaning'], page: '2' })
   assert.equal(blogListingHref(blogListingFilter(query, topics)), '/blog?page=2')
 })
+
+
+test('cleaning topic alias uses the division archive and preserves valid pagination', () => {
+  const query = { topic: 'commercial-cleaning-newcastle', page: '2' }
+  const filter = blogListingFilter(query, topics)
+  assert.equal(blogListingHref(filter), '/blog?division=cleaning&page=2')
+  assert.equal(filter.topic, undefined)
+  assert.equal(query.topic, 'commercial-cleaning-newcastle')
+  assert.ok(paginateBlog(posts, filter).items.every(post => post.division === 'cleaning'))
+})

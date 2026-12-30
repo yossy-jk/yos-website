@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { BLOG_CLUSTERS, getBlogCluster, type BlogClusterId } from '@/lib/blog-clusters'
 import { getPublicPosts } from '@/lib/blog'
 import styles from './BlogTopicGuides.module.css'
+import { blogListingFilter, blogListingHref } from '@/lib/blog-listing'
 
 export default function BlogTopicGuides({ clusterId, compact = false }: { clusterId?: BlogClusterId; compact?: boolean }) {
   const clusters = clusterId ? BLOG_CLUSTERS.filter(cluster => cluster.id === clusterId) : BLOG_CLUSTERS
@@ -20,7 +21,7 @@ export default function BlogTopicGuides({ clusterId, compact = false }: { cluste
             <p>{cluster.description}</p>
             {!clusterId && <Link href={cluster.serviceHref} className={styles.service}>{cluster.serviceLabel}</Link>}
             {links(first)}
-            {compact && remaining.length > 0 && <p><Link prefetch={false} href={`/blog?topic=${cluster.id}#articles`}>Browse all {cluster.shortLabel.toLowerCase()} articles</Link></p>}
+            {compact && remaining.length > 0 && <p><Link prefetch={false} href={`${blogListingHref(blogListingFilter({ topic: cluster.id }, BLOG_CLUSTERS))}#articles`}>Browse all {cluster.shortLabel.toLowerCase()} articles</Link></p>}
             {!compact && remaining.length > 0 && <details><summary>More {cluster.shortLabel.toLowerCase()} guides ({remaining.length})</summary>{links(remaining)}</details>}
             {clusterId && <Link href={`/blog#${cluster.id}`} className={styles.directoryLink}>Browse the {cluster.shortLabel.toLowerCase()} collection</Link>}
           </div>
